@@ -1,0 +1,2904 @@
+{
+  "study": {
+    "source": "evaluations/slumbot-river-consistency-5100000",
+    "parent": "evaluations/river-call-reward-4900000/candidate.json",
+    "parent_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+    "registration": "During live source collection, before hand 4000. The full source trial and its fixed 10000-deal bankroll analysis continue.",
+    "discovery_and_fit": [
+      1,
+      7000
+    ],
+    "development_validation": [
+      7001,
+      9000
+    ],
+    "one_time_offline_test": [
+      9001,
+      10000
+    ],
+    "independence": "Keep full hands in one chronological split. Access the last 1000 hands for corrective-model scoring only after eligible candidates and their settings are frozen. Previously fitted parent and range are shared fixed inputs. New training labels must derive from this source or documented synthetic situations.",
+    "diagnosis": "Count favourable and unfavourable examples, amount at risk, action probability and phase of play. Distinguish payout attribution from identified action-value differences. Opponent reveals are labels only.",
+    "training": "Develop a penalty-weighted policy from the observed mistakes and independently check its direction on synthetic hands. Fit and seal a supervised probability alternative before opening the final 1000 if feasible. Use it as a fallback when the first policy lacks a supported gain. Report positive-action losses as well as losses avoided.",
+    "offline_decision": "Point improvement and its paired block interval across 1000 total deals. Treat an interval overlapping zero or failure of synthetic direction checks as insufficient support for the penalty candidate and activate the supervised fallback. Report probability scoring separately from chip return.",
+    "confirmation": "6000 independent Slumbot server deals starting at policy seed 5300000. Freeze all active arms, assignment and estimators before playing. Compare with the exact source policy, report realised returns and randomised contrasts. On eligible states also report an identifiable matched comparison when valid.",
+    "interpretation": "An improvement versus the source policy is distinct from closing the absolute performance gap. A claim of a positive win rate requires a positive lower confidence bound on fresh hands. If the methods do not establish a solution, use targeted primary-source research to explain the remaining evidence and prepare the morning plan."
+  },
+  "frozen": {
+    "design_sha256": "bd6d569dd990c82bb9c8d502ae7f7d50f6869f72e416ea652a9734aca4c6a14f",
+    "discovery_cases_sha256": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+    "validation_sha256": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+    "synthetic_train_sha256": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+    "training_deals": 7000,
+    "validation_deals": 2000,
+    "training_spots": 991,
+    "validation_spots": 291,
+    "models": {
+      "penalty": "ba85f10e15b662e2980df953dc1d89e56a8ffc0a5aecb94b8b846d6fc0de5fda",
+      "supervised": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+      "unit": "99481a7857bcb53c096cfcfe293274dacd26382c29396df4ac5c4995909cc965"
+    },
+    "code_sha256": {
+      "overnight_math.py": "fc8a4163ac075082a7712a6bc2e3fc999fe509c12650549745388bcd6a520716",
+      "overnight_policy.py": "4f4bdf5d278c4b6c448bf4885fde98b770b5a6162ead607b2d4744c6c750008f",
+      "overnight_diagnostics.py": "ae535198000402a3572390a17b8dccf2c7329dc4a8d7324b331d36af69d777aa",
+      "train_overnight_repair.py": "12bd63728401dcdd203f47ecf453530bc9d661bbb582f76475ac4c78253e5939"
+    },
+    "validation_trials": [
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.012,
+        "scale": 0.5,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.020460391652953724,
+          "weak_call_shift": -0.005583586402164953,
+          "bb_per_spot": 0.08693065988316198,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -0.5686403054089127,
+            "ci95": [
+              -2.7200164023301356,
+              1.5827357915123104
+            ]
+          },
+          "expected_added_calls": 3.5289528487544954,
+          "expected_removed_calls": 1.0638656058330351,
+          "helped_bb": 36.3833388356161,
+          "hurt_bb": 47.75614494379436
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.06,
+        "scale": 0.5,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.012963862793223473,
+          "weak_call_shift": -0.005048039513160571,
+          "bb_per_spot": 0.06872608112890613,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": 0.013221644008686695,
+            "ci95": [
+              -0.8415409286231872,
+              0.8679842166405605
+            ]
+          },
+          "expected_added_calls": 2.3520521660773515,
+          "expected_removed_calls": 0.7390853979509909,
+          "helped_bb": 21.459440142737,
+          "hurt_bb": 21.195007262563266
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.012,
+        "scale": 2.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.036621010420189136,
+          "weak_call_shift": -0.007280658379764387,
+          "bb_per_spot": 0.24003617762240173,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -1.6583379247018424,
+            "ci95": [
+              -7.864649524267793,
+              4.5479736748641075
+            ]
+          },
+          "expected_added_calls": 7.567456667154776,
+          "expected_removed_calls": 0.7597375114055555,
+          "helped_bb": 103.55946099456031,
+          "hurt_bb": 136.72621948859717
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.06,
+        "scale": 2.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.029090778263846,
+          "weak_call_shift": -0.006689670151352773,
+          "bb_per_spot": 0.20416627541887145,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -1.3767139143356184,
+            "ci95": [
+              -7.435462015972681,
+              4.682034187301444
+            ]
+          },
+          "expected_added_calls": 6.278727729552716,
+          "expected_removed_calls": 0.6655786765778586,
+          "helped_bb": 97.86265291017122,
+          "hurt_bb": 125.39693119688361
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.012,
+        "scale": 8.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.059723262907942574,
+          "weak_call_shift": -0.008915004391596508,
+          "bb_per_spot": 0.5509591018182192,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -4.024682490111482,
+            "ci95": [
+              -15.911292725549956,
+              7.861927745326991
+            ]
+          },
+          "expected_added_calls": 12.583662166107612,
+          "expected_removed_calls": 0.9493116114919598,
+          "helped_bb": 196.18240630222692,
+          "hurt_bb": 276.6760561044565
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.06,
+        "scale": 8.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.05311208316172619,
+          "weak_call_shift": -0.008355102793184969,
+          "bb_per_spot": 0.47780017849829254,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -3.5440080597904897,
+            "ci95": [
+              -14.999721013108832,
+              7.911704893527854
+            ]
+          },
+          "expected_added_calls": 11.406479159196508,
+          "expected_removed_calls": 0.7897809131011599,
+          "helped_bb": 182.86401786711912,
+          "hurt_bb": 253.74417906292888
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.012,
+        "scale": 32.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.10342396604285554,
+          "weak_call_shift": -0.009285546211761057,
+          "bb_per_spot": 1.112989644353843,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -9.71796955886683,
+            "ci95": [
+              -27.774946369714478,
+              8.339007251980817
+            ]
+          },
+          "expected_added_calls": 20.74765757042083,
+          "expected_removed_calls": 0.8470828512558777,
+          "helped_bb": 276.2015978847753,
+          "hurt_bb": 470.56098906211196
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.06,
+        "scale": 32.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.08955419871938711,
+          "weak_call_shift": -0.009356252638042689,
+          "bb_per_spot": 0.9884019100707703,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -7.8996797244819295,
+            "ci95": [
+              -24.519336067061026,
+              8.719976618097165
+            ]
+          },
+          "expected_added_calls": 17.93828663455374,
+          "expected_removed_calls": 0.8559319769217227,
+          "helped_bb": 259.1687313640054,
+          "hurt_bb": 417.16232585364395
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.012,
+        "scale": 128.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.13122254687859827,
+          "weak_call_shift": -0.007275882080165746,
+          "bb_per_spot": 1.545409951567966,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -14.954803108735074,
+            "ci95": [
+              -39.28503462498574,
+              9.375428407515596
+            ]
+          },
+          "expected_added_calls": 27.161243128119608,
+          "expected_removed_calls": 0.8537257986197817,
+          "helped_bb": 340.0396432290219,
+          "hurt_bb": 639.1357054037235
+        }
+      },
+      {
+        "attempt": 1,
+        "kind": "penalty",
+        "ridge": 0.06,
+        "scale": 128.0,
+        "development": {
+          "n": 256,
+          "strong": 159,
+          "weak": 44,
+          "strong_call_shift": 0.1284824947861716,
+          "weak_call_shift": -0.010813441276990209,
+          "bb_per_spot": 1.4782075669192762,
+          "direction_pass": true
+        },
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": -14.89315943193725,
+            "ci95": [
+              -37.937108053847844,
+              8.150789189973345
+            ]
+          },
+          "expected_added_calls": 25.259264565888483,
+          "expected_removed_calls": 0.8705361672787068,
+          "helped_bb": 312.3669007963968,
+          "hurt_bb": 610.2300894351417
+        }
+      },
+      {
+        "kind": "supervised",
+        "ridge": 0.003,
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": 5.985664079984335,
+            "ci95": [
+              -6.140009757171316,
+              18.111337917139984
+            ]
+          },
+          "expected_added_calls": 4.140256427049252,
+          "expected_removed_calls": 6.641822426138441,
+          "helped_bb": 256.12044963853396,
+          "hurt_bb": 136.4071680388472,
+          "brier_parent": 0.40200016408958333,
+          "brier_candidate": 0.3535794198790187,
+          "brier_reduction": {
+            "mean": 0.048420744210564616,
+            "ci95": [
+              0.02578097468194193,
+              0.0710605137391873
+            ]
+          }
+        }
+      },
+      {
+        "kind": "supervised",
+        "ridge": 0.03,
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": 6.560513727280894,
+            "ci95": [
+              -5.561653981294765,
+              18.682681435856555
+            ]
+          },
+          "expected_added_calls": 4.408612823973705,
+          "expected_removed_calls": 6.304801336658005,
+          "helped_bb": 256.3769319451418,
+          "hurt_bb": 125.16665739952393,
+          "brier_parent": 0.40200016408958333,
+          "brier_candidate": 0.35520117940095675,
+          "brier_reduction": {
+            "mean": 0.04679898468862656,
+            "ci95": [
+              0.027175516637491057,
+              0.06642245273976206
+            ]
+          }
+        }
+      },
+      {
+        "kind": "supervised",
+        "ridge": 0.15,
+        "validation": {
+          "deals": 2000,
+          "spots": 291,
+          "hands_with_spots": 279,
+          "vs_parent_bb100": {
+            "mean": 6.103562029319113,
+            "ci95": [
+              -5.4314959532326945,
+              17.63862001187092
+            ]
+          },
+          "expected_added_calls": 5.294964102361728,
+          "expected_removed_calls": 5.580857197608769,
+          "helped_bb": 243.0126207140158,
+          "hurt_bb": 120.94138012763355,
+          "brier_parent": 0.40200016408958333,
+          "brier_candidate": 0.36156709540264154,
+          "brier_reduction": {
+            "mean": 0.04043306868694174,
+            "ci95": [
+              0.025322947363831887,
+              0.0555431900100516
+            ]
+          }
+        }
+      }
+    ],
+    "synthetic_checks": [
+      {
+        "attempt": 1,
+        "test_seed": 5200003,
+        "result": {
+          "n": 512,
+          "strong": 308,
+          "weak": 94,
+          "strong_call_shift": 0.011211410725996055,
+          "weak_call_shift": -0.006183618858608566,
+          "bb_per_spot": 0.0595647450343082,
+          "direction_pass": true
+        }
+      }
+    ],
+    "synthetic_test": {
+      "penalty": {
+        "n": 512,
+        "strong": 308,
+        "weak": 94,
+        "strong_call_shift": 0.011211410725996055,
+        "weak_call_shift": -0.006183618858608566,
+        "bb_per_spot": 0.0595647450343082,
+        "direction_pass": true
+      },
+      "supervised": {
+        "n": 512,
+        "strong": 308,
+        "weak": 94,
+        "strong_call_shift": 0.002354951371481786,
+        "weak_call_shift": -0.01605218165616033,
+        "bb_per_spot": -0.45704865603279865,
+        "direction_pass": false
+      },
+      "unit": {
+        "n": 512,
+        "strong": 308,
+        "weak": 94,
+        "strong_call_shift": 0.01938979021602809,
+        "weak_call_shift": -0.007233567177430417,
+        "bb_per_spot": 0.20393510615261404,
+        "direction_pass": true
+      }
+    }
+  },
+  "models": {
+    "penalty": {
+      "format": "river-closing-repair-v1",
+      "features": [
+        "intercept",
+        "equity_edge",
+        "price_size",
+        "facing_raise",
+        "button",
+        "range_minus_uniform",
+        "equity_by_price",
+        "prior_turn_call",
+        "pot_odds"
+      ],
+      "parent_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+      "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+      "kind": "penalty",
+      "coef": [
+        0.08423247653112263,
+        0.9802310970007672,
+        -0.3439910594293021,
+        -0.1865275935522577,
+        -0.09823712175447592,
+        -0.3461964780524124,
+        -0.5927678239526152,
+        -0.046238561595591775,
+        0.07756947349091674
+      ],
+      "strength": 0.65,
+      "temperature_equity": 0.08,
+      "ridge": 0.06,
+      "synthetic_scale": 0.5,
+      "price_extra": 3.0,
+      "design_sha256": "bd6d569dd990c82bb9c8d502ae7f7d50f6869f72e416ea652a9734aca4c6a14f",
+      "discovery_cases_sha256": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+      "validation_sha256": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+      "synthetic_train_sha256": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+      "training_deals": 7000,
+      "validation_deals": 2000,
+      "training_spots": 991,
+      "validation_spots": 291
+    },
+    "supervised": {
+      "format": "river-closing-repair-v1",
+      "features": [
+        "intercept",
+        "equity_edge",
+        "price_size",
+        "facing_raise",
+        "button",
+        "range_minus_uniform",
+        "equity_by_price",
+        "prior_turn_call",
+        "pot_odds"
+      ],
+      "parent_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+      "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+      "kind": "supervised",
+      "coef": [
+        [
+          0.07945129100427398,
+          -0.42544853050336257
+        ],
+        [
+          0.03594870400378306,
+          0.19452734197168023
+        ],
+        [
+          -0.6017520086683427,
+          -0.1418162713247715
+        ],
+        [
+          -0.28462113944080303,
+          -0.3783175824637064
+        ],
+        [
+          -0.3206857712022565,
+          -0.26645928629283216
+        ],
+        [
+          -0.3543637995357152,
+          -0.012553554150779862
+        ],
+        [
+          -0.29998142112581344,
+          0.0015276661418880035
+        ],
+        [
+          0.07617583454631162,
+          -0.4581671726010032
+        ],
+        [
+          -0.1724152054110713,
+          0.11706135225560818
+        ]
+      ],
+      "strength": 0.65,
+      "temperature_equity": 0.08,
+      "ridge": 0.003,
+      "design_sha256": "bd6d569dd990c82bb9c8d502ae7f7d50f6869f72e416ea652a9734aca4c6a14f",
+      "discovery_cases_sha256": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+      "validation_sha256": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+      "synthetic_train_sha256": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+      "training_deals": 7000,
+      "validation_deals": 2000,
+      "training_spots": 991,
+      "validation_spots": 291
+    },
+    "unit": {
+      "format": "river-closing-repair-v1",
+      "features": [
+        "intercept",
+        "equity_edge",
+        "price_size",
+        "facing_raise",
+        "button",
+        "range_minus_uniform",
+        "equity_by_price",
+        "prior_turn_call",
+        "pot_odds"
+      ],
+      "parent_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+      "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+      "kind": "penalty",
+      "coef": [
+        -0.05727530901905919,
+        0.8847507578014954,
+        -0.04423039227482547,
+        -0.046736575846524644,
+        -0.024093629996968718,
+        -0.6304022100644433,
+        0.0199332933739656,
+        -0.033029950405805274,
+        -0.012134254173975411
+      ],
+      "strength": 0.65,
+      "temperature_equity": 0.08,
+      "ridge": 0.06,
+      "synthetic_scale": 0.5,
+      "price_extra": 0.0,
+      "design_sha256": "bd6d569dd990c82bb9c8d502ae7f7d50f6869f72e416ea652a9734aca4c6a14f",
+      "discovery_cases_sha256": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+      "validation_sha256": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+      "synthetic_train_sha256": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+      "training_deals": 7000,
+      "validation_deals": 2000,
+      "training_spots": 991,
+      "validation_spots": 291
+    }
+  },
+  "holdout": {
+    "hands": 1000,
+    "first": 9001,
+    "scores": {
+      "penalty": {
+        "deals": 1000,
+        "spots": 147,
+        "hands_with_spots": 140,
+        "vs_parent_bb100": {
+          "mean": 0.9578972153332252,
+          "ci95": [
+            0.5927300582608244,
+            1.3230643724056261
+          ]
+        },
+        "expected_added_calls": 1.2313138925843847,
+        "expected_removed_calls": 0.3530834415271783,
+        "helped_bb": 13.308279786882414,
+        "hurt_bb": 3.729307633550161
+      },
+      "supervised": {
+        "deals": 1000,
+        "spots": 147,
+        "hands_with_spots": 140,
+        "vs_parent_bb100": {
+          "mean": 7.092983908406289,
+          "ci95": [
+            -3.792010534351645,
+            17.977978351164225
+          ]
+        },
+        "expected_added_calls": 2.0359057591376137,
+        "expected_removed_calls": 2.4033425505358363,
+        "helped_bb": 86.25689167474147,
+        "hurt_bb": 15.327052590678562,
+        "brier_parent": 0.3791520572813835,
+        "brier_candidate": 0.33291880997198237,
+        "brier_reduction": {
+          "mean": 0.04623324730940117,
+          "ci95": [
+            0.0014896504516008977,
+            0.09097684416720145
+          ]
+        }
+      },
+      "unit": {
+        "deals": 1000,
+        "spots": 147,
+        "hands_with_spots": 140,
+        "vs_parent_bb100": {
+          "mean": -0.2110387427717728,
+          "ci95": [
+            -3.0681508689341954,
+            2.64607338339065
+          ]
+        },
+        "expected_added_calls": 1.9220144776012666,
+        "expected_removed_calls": 0.29312815763162614,
+        "helped_bb": 17.356629855683444,
+        "hurt_bb": 19.467017283401173
+      }
+    },
+    "fresh_arms": [
+      "parent",
+      "penalty"
+    ],
+    "freeze_sha256": "9576a7c642357886fa875fa5d8f3c54ee2812f8be44457e52111ed6aa5aa30b7",
+    "cases_sha256": "5953ed16a31f46679bc80783a0e5ff5c6a200b175f7c16ab167178dcad447dd5"
+  },
+  "fresh": {
+    "hands": 6000,
+    "decisions": 19199,
+    "eligible_river_spots": 931,
+    "direct": {
+      "parent": {
+        "hands": 3000,
+        "seats": {
+          "big_blind": 1500,
+          "button_sb": 1500
+        },
+        "net_bb": -2714.0,
+        "raw_bb100": -90.46666666666667,
+        "absolute": {
+          "mean": -90.46666666666665,
+          "ci": [
+            -150.75022425623203,
+            -30.18310907710127
+          ],
+          "confidence": 0.95
+        },
+        "positive_blocks": 15,
+        "absolute_family": {
+          "mean": -90.46666666666665,
+          "ci": [
+            -150.75022425623203,
+            -30.18310907710127
+          ],
+          "confidence": 0.95
+        }
+      },
+      "penalty": {
+        "hands": 3000,
+        "seats": {
+          "big_blind": 1500,
+          "button_sb": 1500
+        },
+        "net_bb": -1801.5,
+        "raw_bb100": -60.05,
+        "absolute": {
+          "mean": -60.04999999999999,
+          "ci": [
+            -130.45635367387885,
+            10.356353673878864
+          ],
+          "confidence": 0.95
+        },
+        "positive_blocks": 21,
+        "absolute_family": {
+          "mean": -60.04999999999999,
+          "ci": [
+            -130.45635367387885,
+            10.356353673878864
+          ],
+          "confidence": 0.95
+        },
+        "vs_parent": {
+          "mean": 30.416666666666682,
+          "ci": [
+            -65.61566198276931,
+            126.44899531610268
+          ],
+          "confidence": 0.95
+        },
+        "vs_parent_family": {
+          "mean": 30.416666666666682,
+          "ci": [
+            -65.61566198276931,
+            126.44899531610268
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    "matched": {
+      "penalty": {
+        "vs_parent": {
+          "mean": 1.0005488297016818,
+          "ci": [
+            0.7382375292641434,
+            1.2628601301392202
+          ],
+          "confidence": 0.95
+        },
+        "vs_parent_family": {
+          "mean": 1.0005488297016818,
+          "ci": [
+            0.7382375292641434,
+            1.2628601301392202
+          ],
+          "confidence": 0.95
+        }
+      }
+    },
+    "sha256": {
+      "design.json": "8abaf3dde67d2c05069f31399c5dee3be75a06f25d3919909bade0e0c57ebf6d",
+      "manifest.json": "9848003320d7c558789110256d4a075be89c5f988d70834e658b422fed76ac5a",
+      "hands.csv": "09fce411dd18e0a3bbf47bc6d415cc931f76c0e31edc226b857ee94ba920eece",
+      "blocks.csv": "ab4a59d29204d262be83eb3c4a14a358ac674da8e58a5441c5a3ed783308f56c",
+      "river.csv": "fb632bb880c38335cd0de068d399c4ed8e4de56da595e55e8b47a53f40bc5e83",
+      "hands-00001.jsonl.gz": "bd000540f1daf7c75d92e109b3efd78aa4f4d639d6665571413fb39d5183a3b8"
+    }
+  },
+  "fresh_design": {
+    "hands": 6000,
+    "first_seed": 5300000,
+    "block_size": 120,
+    "parent_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "assignment": "Within each 120-deal block and each seat, separately shuffle each complete cycle of active arms using the fixed design seed. Pick the arm from the seat and occurrence count only.",
+    "primary": "Direct settled BB/100, per-seat means averaged equally in each block. Two-sided paired t intervals across 50 concurrent block contrasts against the parent.",
+    "multiple": "Report ordinary 95% and Bonferroni-adjusted family intervals for both challengers when active.",
+    "secondary": "Realised unstandardized bankroll; exact matched river interventions on all reached states. Call/fold both terminate. Report calibration targets after settlement separately.",
+    "models": "Frozen 4900000 parent plus frozen penalty candidate. Add the presealed supervised fallback if the 1000-hand gate requires it.",
+    "independence": "All server-assigned deals are new; no source hands or synthetic cases count toward the 6000."
+  },
+  "fresh_manifest": {
+    "design_sha256": "8abaf3dde67d2c05069f31399c5dee3be75a06f25d3919909bade0e0c57ebf6d",
+    "holdout_sha256": "ee9bd2de9b7e465e44ce73c460fddf19430e4f0b2c962f20e7c0ad7081b0b8ae",
+    "source_trial": "slumbot-river-consistency-5100000",
+    "arms": [
+      "parent",
+      "penalty"
+    ],
+    "weights": {
+      "parent": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+      "penalty": "ba85f10e15b662e2980df953dc1d89e56a8ffc0a5aecb94b8b846d6fc0de5fda"
+    },
+    "runner_sha256": "49d6470ef25741c75375897cb8fe358bc8ea47fcc52ac642895e22502d36889f",
+    "policy_code_sha256": "4f4bdf5d278c4b6c448bf4885fde98b770b5a6162ead607b2d4744c6c750008f"
+  },
+  "upstream": {
+    "estimates": {
+      "discovery": {
+        "flat": {
+          "cases": 396,
+          "hands": 7000,
+          "mean": 10.628571428571428,
+          "ci": [
+            -8.79719949127916,
+            30.05434234842202
+          ],
+          "saved_bb": 2885.5,
+          "missed_bb": 2141.5
+        },
+        "flat_10plus": {
+          "cases": 79,
+          "hands": 7000,
+          "mean": 7.792857142857143,
+          "ci": [
+            -9.235320134970118,
+            24.821034420684406
+          ],
+          "saved_bb": 1662.0,
+          "missed_bb": 1116.5
+        },
+        "flat_facing_raise": {
+          "cases": 116,
+          "hands": 7000,
+          "mean": 9.928571428571429,
+          "ci": [
+            -1.3348613637290505,
+            21.192004220871908
+          ],
+          "saved_bb": 1375.5,
+          "missed_bb": 680.5
+        },
+        "check": {
+          "cases": 675,
+          "hands": 7000,
+          "mean": 6.7,
+          "ci": [
+            -1.2523297557020259,
+            14.652329755702027
+          ],
+          "saved_bb": 1287.0,
+          "missed_bb": 818.0
+        }
+      },
+      "blind": {
+        "flat": {
+          "cases": 57,
+          "hands": 1000,
+          "mean": 61.5,
+          "ci": [
+            -4.367889620099319,
+            127.36788962009932
+          ],
+          "saved_bb": 792.0,
+          "missed_bb": 177.0
+        },
+        "flat_10plus": {
+          "cases": 14,
+          "hands": 1000,
+          "mean": 38.1,
+          "ci": [
+            -20.6681650492554,
+            96.8681650492554
+          ],
+          "saved_bb": 500.0,
+          "missed_bb": 119.0
+        },
+        "flat_facing_raise": {
+          "cases": 13,
+          "hands": 1000,
+          "mean": 40.0,
+          "ci": [
+            -12.134966136068464,
+            92.13496613606847
+          ],
+          "saved_bb": 400.0,
+          "missed_bb": -0.0
+        },
+        "check": {
+          "cases": 78,
+          "hands": 1000,
+          "mean": 20.85,
+          "ci": [
+            -22.180582723834455,
+            63.88058272383446
+          ],
+          "saved_bb": 294.0,
+          "missed_bb": 85.5
+        }
+      },
+      "fresh": {
+        "flat": {
+          "cases": 388,
+          "hands": 6000,
+          "mean": 10.725,
+          "ci": [
+            -10.136946954099225,
+            31.586946954099226
+          ],
+          "saved_bb": 2816.5,
+          "missed_bb": 2173.0
+        },
+        "flat_10plus": {
+          "cases": 85,
+          "hands": 6000,
+          "mean": 10.316666666666665,
+          "ci": [
+            -5.202514940065214,
+            25.835848273398543
+          ],
+          "saved_bb": 1490.5,
+          "missed_bb": 871.5
+        },
+        "flat_facing_raise": {
+          "cases": 131,
+          "hands": 6000,
+          "mean": -0.26666666666666705,
+          "ci": [
+            -12.570001618016354,
+            12.036668284683019
+          ],
+          "saved_bb": 1140.5,
+          "missed_bb": 1156.5
+        },
+        "check": {
+          "cases": 587,
+          "hands": 6000,
+          "mean": -5.458333333333332,
+          "ci": [
+            -12.72002648894025,
+            1.8033598222735865
+          ],
+          "saved_bb": 673.5,
+          "missed_bb": 1001.0
+        }
+      },
+      "supervised_live": {
+        "flat": {
+          "cases": 289,
+          "hands": 5000,
+          "mean": 4.25,
+          "ci": [
+            -9.645526179240937,
+            18.14552617924094
+          ],
+          "saved_bb": 1560.5,
+          "missed_bb": 1348.0
+        },
+        "flat_10plus": {
+          "cases": 61,
+          "hands": 5000,
+          "mean": 1.19,
+          "ci": [
+            -7.947780589128623,
+            10.327780589128622
+          ],
+          "saved_bb": 622.0,
+          "missed_bb": 562.5
+        },
+        "flat_facing_raise": {
+          "cases": 80,
+          "hands": 5000,
+          "mean": 5.34,
+          "ci": [
+            -2.1475874946207822,
+            12.827587494620783
+          ],
+          "saved_bb": 675.5,
+          "missed_bb": 408.5
+        },
+        "check": {
+          "cases": 507,
+          "hands": 5000,
+          "mean": 9.94,
+          "ci": [
+            0.1044439608632235,
+            19.775556039136774
+          ],
+          "saved_bb": 1059.5,
+          "missed_bb": 562.5
+        }
+      }
+    },
+    "hindsight_ceiling": {
+      "source": {
+        "spots": 1429,
+        "mean": 80.87770708561591,
+        "ci": [
+          65.22735184722751,
+          96.52806232400431
+        ],
+        "avoidable_call_losses_bb": 5100.105719639288,
+        "missed_profitable_calls_bb": 2987.6649889223036
+      },
+      "fresh": {
+        "spots": 931,
+        "mean": 80.07604395451308,
+        "ci": [
+          55.840603118405944,
+          104.31148479062023
+        ],
+        "avoidable_call_losses_bb": 2981.9748416494945,
+        "missed_profitable_calls_bb": 1822.5877956212908
+      }
+    },
+    "supervised_by_price": {
+      "blind": {
+        "all": {
+          "spots": 147,
+          "brier_before": 0.3791520572813835,
+          "brier_after": 0.33291880997198237,
+          "brier_reduction": 0.04623324730940117,
+          "brier_reduction_ci95": [
+            0.0014896504516008977,
+            0.09097684416720145
+          ],
+          "matched_bb100": 7.092983908406289,
+          "matched_ci95": [
+            -3.7920105343516433,
+            17.97797835116422
+          ],
+          "rule_only": {
+            "mean": 5.75610147853472,
+            "ci": [
+              -2.5958579973258296,
+              14.10806095439527
+            ],
+            "helped_bb": 78.07530166184391,
+            "hurt_bb": 20.514286876496698
+          },
+          "calibration_only": {
+            "mean": 1.336882429871569,
+            "ci": [
+              -3.1151617029665557,
+              5.788926562709693
+            ],
+            "helped_bb": 39.30010402811223,
+            "hurt_bb": 25.931279729396536
+          }
+        },
+        "under10": {
+          "spots": 83,
+          "brier_before": 0.36408893420848437,
+          "brier_after": 0.32298573720790114,
+          "brier_reduction": 0.04110319700058317,
+          "brier_reduction_ci95": [
+            -0.0049516916050140886,
+            0.08715808560618044
+          ],
+          "matched_bb100": 1.5618518599755025,
+          "matched_ci95": [
+            0.5522446091444357,
+            2.571459110806569
+          ],
+          "rule_only": {
+            "mean": 1.5130551574733644,
+            "ci": [
+              0.15852198627890757,
+              2.8675883286678214
+            ],
+            "helped_bb": 21.179277189406946,
+            "hurt_bb": 6.048725614673301
+          },
+          "calibration_only": {
+            "mean": 0.04879670250213768,
+            "ci": [
+              -0.354127859634112,
+              0.45172126463838735
+            ],
+            "helped_bb": 5.846917579165094,
+            "hurt_bb": 5.358950554143717
+          }
+        },
+        "10to49": {
+          "spots": 52,
+          "brier_before": 0.4021491749709853,
+          "brier_after": 0.3792171412927574,
+          "brier_reduction": 0.022932033678227895,
+          "brier_reduction_ci95": [
+            -0.061647736001665746,
+            0.10751180335812154
+          ],
+          "matched_bb100": -0.5421106841140426,
+          "matched_ci95": [
+            -1.7844560089732382,
+            0.700234640745153
+          ],
+          "rule_only": {
+            "mean": 0.7220903339449107,
+            "ci": [
+              -1.121456655831563,
+              2.5656373237213845
+            ],
+            "helped_bb": 16.162244920484405,
+            "hurt_bb": 8.941341581035298
+          },
+          "calibration_only": {
+            "mean": -1.2642010180589534,
+            "ci": [
+              -3.311235753131607,
+              0.7828337170137001
+            ],
+            "helped_bb": 7.167035656702265,
+            "hurt_bb": 19.8090458372918
+          }
+        },
+        "50plus": {
+          "spots": 12,
+          "brier_before": 0.3836844818806619,
+          "brier_after": 0.20099646086685205,
+          "brier_reduction": 0.18268802101380988,
+          "brier_reduction_ci95": [
+            0.03465109772298422,
+            0.3307249443046355
+          ],
+          "matched_bb100": 6.073242732544831,
+          "matched_ci95": [
+            -4.937123057055002,
+            17.083608522144665
+          ],
+          "rule_only": {
+            "mean": 3.5209559871164453,
+            "ci": [
+              -5.698979092711833,
+              12.740891066944723
+            ],
+            "helped_bb": 40.73377955195255,
+            "hurt_bb": 5.524219680788101
+          },
+          "calibration_only": {
+            "mean": 2.552286745428385,
+            "ci": [
+              -0.3627649829855568,
+              5.467338473842327
+            ],
+            "helped_bb": 26.286150792244868,
+            "hurt_bb": 0.763283337961022
+          }
+        }
+      },
+      "fresh": {
+        "all": {
+          "spots": 931,
+          "brier_before": 0.3233999804165379,
+          "brier_after": 0.29250648996404605,
+          "brier_reduction": 0.030893490452491876,
+          "brier_reduction_ci95": [
+            0.018683373874952988,
+            0.043103607030030765
+          ],
+          "matched_bb100": 9.56647118695177,
+          "matched_ci95": [
+            4.026885409005191,
+            15.106056964898348
+          ],
+          "rule_only": {
+            "mean": 5.998637207836022,
+            "ci": [
+              1.730807981274598,
+              10.266466434397445
+            ],
+            "helped_bb": 597.4709808923376,
+            "hurt_bb": 237.55274842217634
+          },
+          "calibration_only": {
+            "mean": 3.5678339791157474,
+            "ci": [
+              0.12380635901950088,
+              7.0118615992119935
+            ],
+            "helped_bb": 416.1135419236387,
+            "hurt_bb": 202.04350317669378
+          }
+        },
+        "under10": {
+          "spots": 544,
+          "brier_before": 0.3243616850083524,
+          "brier_after": 0.3033497819847432,
+          "brier_reduction": 0.0210119030236091,
+          "brier_reduction_ci95": [
+            0.0065615702315252634,
+            0.03546223581569294
+          ],
+          "matched_bb100": 1.5006440614142142,
+          "matched_ci95": [
+            1.2041916177252583,
+            1.7970965051031702
+          ],
+          "rule_only": {
+            "mean": 1.4655842618726194,
+            "ci": [
+              1.115851204898563,
+              1.8153173188466758
+            ],
+            "helped_bb": 138.03703162440073,
+            "hurt_bb": 50.10197591204357
+          },
+          "calibration_only": {
+            "mean": 0.035059799541595056,
+            "ci": [
+              -0.23517084160270524,
+              0.30529044068589534
+            ],
+            "helped_bb": 39.56817992175261,
+            "hurt_bb": 37.4645919492569
+          }
+        },
+        "10to49": {
+          "spots": 317,
+          "brier_before": 0.31130435731092104,
+          "brier_after": 0.27644604361385283,
+          "brier_reduction": 0.034858313697068176,
+          "brier_reduction_ci95": [
+            0.010588092795460056,
+            0.0591285345986763
+          ],
+          "matched_bb100": 0.4182154662079902,
+          "matched_ci95": [
+            -0.6897586107053104,
+            1.5261895431212908
+          ],
+          "rule_only": {
+            "mean": 0.6326059206461307,
+            "ci": [
+              -0.4074773659412769,
+              1.6726892072335384
+            ],
+            "helped_bb": 105.03055042555856,
+            "hurt_bb": 67.0741951867907
+          },
+          "calibration_only": {
+            "mean": -0.21439045443814048,
+            "ci": [
+              -1.8306936563418381,
+              1.401912747465557
+            ],
+            "helped_bb": 107.95687795113804,
+            "hurt_bb": 120.8203052174265
+          }
+        },
+        "50plus": {
+          "spots": 70,
+          "brier_before": 0.3707020550813019,
+          "brier_after": 0.28096949901764506,
+          "brier_reduction": 0.08973255606365683,
+          "brier_reduction_ci95": [
+            0.022419803658435947,
+            0.1570453084688777
+          ],
+          "matched_bb100": 7.647611659329565,
+          "matched_ci95": [
+            2.298160338311492,
+            12.997062980347637
+          ],
+          "rule_only": {
+            "mean": 3.9004470253172716,
+            "ci": [
+              -0.30243592602529557,
+              8.10332997665984
+            ],
+            "helped_bb": 354.4033988423783,
+            "hurt_bb": 120.37657732334206
+          },
+          "calibration_only": {
+            "mean": 3.7471646340122944,
+            "ci": [
+              0.8271900084316277,
+              6.667139259592961
+            ],
+            "helped_bb": 268.58848405074804,
+            "hurt_bb": 43.75860601001041
+          }
+        }
+      },
+      "supervised_live": {
+        "all": {
+          "spots": 716,
+          "brier_before": 0.34603963575481966,
+          "brier_after": 0.306803771812386,
+          "brier_reduction": 0.03923586394243368,
+          "brier_reduction_ci95": [
+            0.02468152304261744,
+            0.053790204842249924
+          ],
+          "matched_bb100": 7.780869084221487,
+          "matched_ci95": [
+            2.892030849789742,
+            12.66970731865323
+          ],
+          "rule_only": {
+            "mean": 5.382926459367341,
+            "ci": [
+              1.5007148711776988,
+              9.265138047556983
+            ],
+            "helped_bb": 414.92939369046644,
+            "hurt_bb": 145.7830707220994
+          },
+          "calibration_only": {
+            "mean": 2.3979426248541453,
+            "ci": [
+              -0.5494459816047783,
+              5.345331231313069
+            ],
+            "helped_bb": 250.10634392260627,
+            "hurt_bb": 130.20921267989903
+          }
+        },
+        "under10": {
+          "spots": 419,
+          "brier_before": 0.3353821880737278,
+          "brier_after": 0.30041052257085044,
+          "brier_reduction": 0.03497166550287745,
+          "brier_reduction_ci95": [
+            0.019362152792450207,
+            0.050581178213304684
+          ],
+          "matched_bb100": 1.1564222596530893,
+          "matched_ci95": [
+            0.8185457281047303,
+            1.4942987912014485
+          ],
+          "rule_only": {
+            "mean": 0.7072560724924318,
+            "ci": [
+              0.2992092494435535,
+              1.1153028955413102
+            ],
+            "helped_bb": 89.06104948611748,
+            "hurt_bb": 53.698245861495884
+          },
+          "calibration_only": {
+            "mean": 0.44916618716065765,
+            "ci": [
+              0.20666480817946742,
+              0.6916675661418479
+            ],
+            "helped_bb": 43.19649512879096,
+            "hurt_bb": 20.738185770758072
+          }
+        },
+        "10to49": {
+          "spots": 237,
+          "brier_before": 0.36375225659113414,
+          "brier_after": 0.32272773765913476,
+          "brier_reduction": 0.04102451893199932,
+          "brier_reduction_ci95": [
+            0.007439403359906643,
+            0.074609634504092
+          ],
+          "matched_bb100": 0.7461936824162528,
+          "matched_ci95": [
+            -0.09225599164551201,
+            1.5846433564780176
+          ],
+          "rule_only": {
+            "mean": 0.22129463975793762,
+            "ci": [
+              -1.085156649807221,
+              1.5277459293230962
+            ],
+            "helped_bb": 82.16581704500877,
+            "hurt_bb": 71.1010850571119
+          },
+          "calibration_only": {
+            "mean": 0.5248990426583152,
+            "ci": [
+              -1.138972137686805,
+              2.188770223003435
+            ],
+            "helped_bb": 107.67613791719549,
+            "hurt_bb": 81.43118578427972
+          }
+        },
+        "50plus": {
+          "spots": 60,
+          "brier_before": 0.3504992930910022,
+          "brier_after": 0.28855029725445175,
+          "brier_reduction": 0.06194899583655045,
+          "brier_reduction_ci95": [
+            0.00488233901566152,
+            0.11901565265743938
+          ],
+          "matched_bb100": 5.878253142152143,
+          "matched_ci95": [
+            1.1343678375356783,
+            10.62213844676861
+          ],
+          "rule_only": {
+            "mean": 4.454375747116972,
+            "ci": [
+              0.776920452287738,
+              8.131831041946205
+            ],
+            "helped_bb": 243.70252715934024,
+            "hurt_bb": 20.983739803491638
+          },
+          "calibration_only": {
+            "mean": 1.423877395035172,
+            "ci": [
+              -0.8082355818572615,
+              3.6559903719276052
+            ],
+            "helped_bb": 99.23371087661984,
+            "hurt_bb": 28.039841124861223
+          }
+        }
+      }
+    },
+    "attribution_design_sha256": "851cf2607c52e14547f36c9e9a6e830e9d1f005bca9c26aba977b33022014d02",
+    "cases_sha256": "277f538fb6511ff44a25b91498e187d13ef4328147d495fcdb71dba747b134f1",
+    "source_sha256": "2f86b9a6c5350f0e0af722c07b0ba85a8040e49b63b1fb752fcf7494ba72ec6f",
+    "fresh_sha256": "fa8565c697e005c63664065afbdd927c3e4605cf764532bff06c7e54e2630626",
+    "interpretation": "Exploratory single-intervention contrasts. Each alternative terminates immediately. The reached mixture is the logged arm distribution. Subgroups and overlapping strategies are not additive."
+  },
+  "attribution_design": {
+    "purpose": "Attribute the supervised policy improvement to recalibrating the probabilities separately from applying a pot-odds action rule.",
+    "registered": "After the 6000-deal initial trial was audited and before consulting any results in the separate 5000-deal supervised trial.",
+    "candidate": "Use the already sealed supervised weights without refitting.",
+    "comparator": "Apply the same supervised action rule, parent log odds, 0.08 equity temperature and 0.65 mixing strength, with every calibration coefficient set to zero. The probability forecast then equals the previously deployed range forecast.",
+    "primary": "On the 5000 additional deals, sum the call-probability difference between fitted and zero-coefficient rules multiplied by the revealed closing call-minus-fold payoff. Score unaffected deals as zero. Compute a two-sided 95 percent t interval across 50 consecutive 100-deal blocks.",
+    "secondary": "Decompose the effect in under-10, 10-to-under-50, and at-least-50 BB price bands. Report the rule-only effect against the source policy as well. Price-band intervals are exploratory.",
+    "interpretation": "The earlier independent 6000 deals motivated this decomposition and are exploratory for attribution. Neither rule changes raise probability. The 5000-deal primary compares closing choices on the same hands while the deployed supervised agent produces the absolute bankroll."
+  },
+  "tables": {
+    "overnight_discovery.csv": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+    "overnight_calibration.csv": "ad5adf298610e13dab99ddfac70c7d0fa89b348b7ae505724e717b2f1f49db90",
+    "overnight_outcomes.csv": "889c83cd13ab88a2af74a1c37027f5c8f48261d1f72a8c9c0e16c0f63c94b783",
+    "overnight_lines.csv": "8fa96febe0667dc4ef603597db1d490604a75fe6f23e7b30d227a0b6a1559513",
+    "overnight_validation.csv": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+    "overnight_holdout.csv": "5953ed16a31f46679bc80783a0e5ff5c6a200b175f7c16ab167178dcad447dd5",
+    "overnight_fresh_hands.csv": "09fce411dd18e0a3bbf47bc6d415cc931f76c0e31edc226b857ee94ba920eece",
+    "overnight_fresh_river.csv": "fb632bb880c38335cd0de068d399c4ed8e4de56da595e55e8b47a53f40bc5e83",
+    "overnight_fresh_blocks.csv": "ab4a59d29204d262be83eb3c4a14a358ac674da8e58a5441c5a3ed783308f56c",
+    "overnight_branches.csv": "7564222af9a45dce5313596084aa6821188263c62de3289db5bb479a2acd104c",
+    "overnight_responses.csv": "4ea798469b1daa99f99b54d4f1e845fddaa9adb1bb24b93ae475566cd6878ade",
+    "overnight_upstream.csv": "277f538fb6511ff44a25b91498e187d13ef4328147d495fcdb71dba747b134f1",
+    "overnight_allins.csv": "c1680c832e82d68de3f2e33b42e93f01190d983a1a18cf172b6c059518d69c5c",
+    "overnight_synthetic_train.csv": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+    "overnight_synthetic_development.csv": "721fb278ea0edff0ba8375a2e807bf003f70b670ad69f1e60d6330131a73f296",
+    "overnight_synthetic_test.csv": "b94736caea202bbb61fc695c10d2fee9f3f9891fac182a24fcb1d36f9621510f",
+    "overnight_fallback_hands.csv": "7109136ce391529254d9681493a371bf36909aa777b28b50aeebb82e9d3b7d3c",
+    "overnight_fallback_river.csv": "4f9d4cc0c6327cc0d419bfe28d81422b5ab18a864fd06d42fdbb5e863c73974c"
+  },
+  "card_control": {
+    "design": "Retrospective method check; only the sealed 10000-deal training ledger and distinct 6000-deal randomized confirmation were used. The original primary endpoint is unchanged.",
+    "sources": {
+      "training": {
+        "directory": "slumbot-river-consistency-5100000",
+        "deals": 10000,
+        "first_seed": 5100000,
+        "sha256": {
+          "hands-00001.jsonl.gz": "66194b14714bde34f9b1fc6a8426f92f244778c38a7e5ce16f869870a1af860c",
+          "manifest.json": "4b858755c0fabe6fbe9e3eb0cb7c91c8e3079601078cf021bd898a14ff8ec50d",
+          "blocks.csv": "da503a6e3b885db5d68ec748667096003745da227df5af6d8d59220a749ae1da",
+          "summary.json": "2f86b9a6c5350f0e0af722c07b0ba85a8040e49b63b1fb752fcf7494ba72ec6f"
+        }
+      },
+      "evaluation": {
+        "directory": "overnight-confirmation-5300000",
+        "deals": 6000,
+        "first_seed": 5300000,
+        "sha256": {
+          "hands-00001.jsonl.gz": "bd000540f1daf7c75d92e109b3efd78aa4f4d639d6665571413fb39d5183a3b8",
+          "manifest.json": "9848003320d7c558789110256d4a075be89c5f988d70834e658b422fed76ac5a",
+          "blocks.csv": "ab4a59d29204d262be83eb3c4a14a358ac674da8e58a5441c5a3ed783308f56c",
+          "summary.json": "fa8565c697e005c63664065afbdd927c3e4605cf764532bff06c7e54e2630626"
+        }
+      }
+    },
+    "fit": "Each seat separately: minimise sum of squared residuals on net BB minus the training seat mean, using two 169-class one-hot vectors (hero and opponent) and lambda times the sum of squared weights.",
+    "ridge_lambda": 50.0,
+    "classes": [
+      "22",
+      "32o",
+      "32s",
+      "33",
+      "42o",
+      "42s",
+      "43o",
+      "43s",
+      "44",
+      "52o",
+      "52s",
+      "53o",
+      "53s",
+      "54o",
+      "54s",
+      "55",
+      "62o",
+      "62s",
+      "63o",
+      "63s",
+      "64o",
+      "64s",
+      "65o",
+      "65s",
+      "66",
+      "72o",
+      "72s",
+      "73o",
+      "73s",
+      "74o",
+      "74s",
+      "75o",
+      "75s",
+      "76o",
+      "76s",
+      "77",
+      "82o",
+      "82s",
+      "83o",
+      "83s",
+      "84o",
+      "84s",
+      "85o",
+      "85s",
+      "86o",
+      "86s",
+      "87o",
+      "87s",
+      "88",
+      "92o",
+      "92s",
+      "93o",
+      "93s",
+      "94o",
+      "94s",
+      "95o",
+      "95s",
+      "96o",
+      "96s",
+      "97o",
+      "97s",
+      "98o",
+      "98s",
+      "99",
+      "A2o",
+      "A2s",
+      "A3o",
+      "A3s",
+      "A4o",
+      "A4s",
+      "A5o",
+      "A5s",
+      "A6o",
+      "A6s",
+      "A7o",
+      "A7s",
+      "A8o",
+      "A8s",
+      "A9o",
+      "A9s",
+      "AA",
+      "AJo",
+      "AJs",
+      "AKo",
+      "AKs",
+      "AQo",
+      "AQs",
+      "ATo",
+      "ATs",
+      "J2o",
+      "J2s",
+      "J3o",
+      "J3s",
+      "J4o",
+      "J4s",
+      "J5o",
+      "J5s",
+      "J6o",
+      "J6s",
+      "J7o",
+      "J7s",
+      "J8o",
+      "J8s",
+      "J9o",
+      "J9s",
+      "JJ",
+      "JTo",
+      "JTs",
+      "K2o",
+      "K2s",
+      "K3o",
+      "K3s",
+      "K4o",
+      "K4s",
+      "K5o",
+      "K5s",
+      "K6o",
+      "K6s",
+      "K7o",
+      "K7s",
+      "K8o",
+      "K8s",
+      "K9o",
+      "K9s",
+      "KJo",
+      "KJs",
+      "KK",
+      "KQo",
+      "KQs",
+      "KTo",
+      "KTs",
+      "Q2o",
+      "Q2s",
+      "Q3o",
+      "Q3s",
+      "Q4o",
+      "Q4s",
+      "Q5o",
+      "Q5s",
+      "Q6o",
+      "Q6s",
+      "Q7o",
+      "Q7s",
+      "Q8o",
+      "Q8s",
+      "Q9o",
+      "Q9s",
+      "QJo",
+      "QJs",
+      "QQ",
+      "QTo",
+      "QTs",
+      "T2o",
+      "T2s",
+      "T3o",
+      "T3s",
+      "T4o",
+      "T4s",
+      "T5o",
+      "T5s",
+      "T6o",
+      "T6s",
+      "T7o",
+      "T7s",
+      "T8o",
+      "T8s",
+      "T9o",
+      "T9s",
+      "TT"
+    ],
+    "multiplicities_of_1326": [
+      6,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      12,
+      4,
+      6
+    ],
+    "centered_weights_bb": {
+      "big_blind": {
+        "hero": [
+          -2.7518693886756993,
+          -1.3424999326318008,
+          1.2726074878650109,
+          0.8562792190788783,
+          -0.2832890073642045,
+          -0.5809780766713842,
+          -1.5744919242193773,
+          0.4232523489136427,
+          1.287353333750286,
+          -1.8216225703823694,
+          0.7002271723810892,
+          1.0709374152952555,
+          0.6707089938116737,
+          -0.5071251783705041,
+          -0.28220763572326424,
+          0.36394715756258866,
+          -0.2215595445177926,
+          -2.3383840449417055,
+          1.791046654643481,
+          0.41954547199498216,
+          -0.015243134848242135,
+          -0.6144383794808798,
+          -0.334292268048062,
+          0.5876130600485261,
+          1.5899170840827388,
+          -0.4614486420385454,
+          0.6502595339866128,
+          0.37677190828156204,
+          0.6931970906970949,
+          -0.3200129341346184,
+          0.03663564287362764,
+          0.14830589415315876,
+          0.25373835029361863,
+          1.9550905052571173,
+          0.5902685899663369,
+          0.1619336954183956,
+          0.4582513111346578,
+          -0.01581490479303488,
+          0.5142863976189449,
+          1.0071015360250366,
+          0.10007218987917527,
+          -2.3192532679146196,
+          -0.1792978481765752,
+          0.7285077999332479,
+          -1.0598687529401634,
+          0.04950036923334747,
+          -0.06330278616282958,
+          0.5441384066341585,
+          -2.5735120280686425,
+          0.16494905992418757,
+          0.34052780035683167,
+          0.6400392219242117,
+          1.2729536136730801,
+          0.17760818292909253,
+          -0.20611250468204226,
+          -1.5728419410753567,
+          1.4948791720322756,
+          -0.41961955084199987,
+          0.6177319298334525,
+          0.005156598215039929,
+          0.5197903447176134,
+          0.22548189019883785,
+          0.8531070842711967,
+          -4.317796809449973,
+          1.0903051911731136,
+          1.022001605633953,
+          -0.06506866515132373,
+          -3.3395551214681904,
+          -0.5167395704793445,
+          0.7554198649862978,
+          -4.731161458540672,
+          0.09546756844905555,
+          0.9235873195978318,
+          1.1446570388447672,
+          0.9781629943910602,
+          0.40671938563366816,
+          -0.7870098271813215,
+          1.1290209272388547,
+          1.2406034796863754,
+          -0.4052017814896869,
+          2.160609818618563,
+          -0.6918924692099859,
+          1.8366601532126707,
+          -0.9956759459537236,
+          1.8633843355943231,
+          0.5519913159196495,
+          -1.523270680997023,
+          -4.182569412733477,
+          0.3928692119174011,
+          0.2639419907799526,
+          0.3744320411412583,
+          3.185649572679975,
+          1.4835886533885387,
+          -1.2244476196344098,
+          0.6874415962061099,
+          -0.4815948277753337,
+          1.6425179284089029,
+          0.3510969558491076,
+          -0.0981575893007628,
+          0.1467651885561567,
+          0.3643489710385589,
+          0.731295959439663,
+          1.4685534648666,
+          0.33985612740189164,
+          0.5285562477025334,
+          1.4526181862166698,
+          -1.746842310325552,
+          0.8477906475943069,
+          0.3366093230026739,
+          -0.38380112364824004,
+          0.22654717227220197,
+          0.4410293460279142,
+          -1.3086111586686062,
+          1.392993036948076,
+          0.21490801388201078,
+          0.4890270908374269,
+          0.5644646813980806,
+          1.713700001833472,
+          1.015906060859051,
+          -0.026757537275108503,
+          -0.21393191020620841,
+          0.3048309307632088,
+          -3.8300247422904827,
+          1.0443700028828788,
+          1.950439247255451,
+          -0.48020991881933506,
+          1.9330845796433598,
+          -0.32168819733378196,
+          -0.2164288107643669,
+          1.1470555022926265,
+          -2.6245271877169896,
+          0.011991905815754433,
+          0.7045510412640934,
+          -0.7681215127794969,
+          0.5449998144320283,
+          0.7401743730496732,
+          0.2110866585057909,
+          -1.5228465289326987,
+          -0.03445427853046651,
+          0.8319404811923569,
+          -0.0759673986529813,
+          -0.7426877994481058,
+          1.1531139650044206,
+          0.6956631637809759,
+          -0.6408506592407405,
+          0.7541832281965959,
+          -0.5714404883293966,
+          2.0627916773141597,
+          0.8846217127776296,
+          0.18539625879802096,
+          -0.2752151665537108,
+          0.8348889670419439,
+          -0.31155723671787805,
+          -3.7536132972163765,
+          -1.372029835589867,
+          0.21963464594584162,
+          0.43297156531974346,
+          -0.30420171509628124,
+          0.5493934511106825,
+          0.21538788841830725,
+          0.10027268125558687,
+          0.43733785146007986,
+          -0.5684204922949132,
+          1.1227595060062845,
+          0.7138931022774997,
+          0.28527230027478667,
+          -0.7628575657656038,
+          1.2957163334286166,
+          0.4665307662533279
+        ],
+        "opponent": [
+          1.096176572711963,
+          0.3564050254240555,
+          0.8104721133254046,
+          0.025626985374996497,
+          0.4736229824133209,
+          0.38579653284048565,
+          1.1403814749790864,
+          0.38771764996966085,
+          -0.016511168192137354,
+          0.38332085640699093,
+          0.17606859426767013,
+          0.5945526567252242,
+          -2.537072789734437,
+          1.5773055613360505,
+          1.468457026415,
+          -2.371170090593745,
+          0.5341898143219029,
+          0.3522892083170923,
+          -0.6562529708757883,
+          0.6603244139799727,
+          0.11612252820212211,
+          0.6214699144725824,
+          -1.7567941049630547,
+          0.32802057319477285,
+          -0.884830772969489,
+          0.5688633849574287,
+          0.34134330255765327,
+          0.4449697444126046,
+          1.3762107813866664,
+          0.4353227194849013,
+          0.2268578973265843,
+          0.6372149186840493,
+          -0.34886348994369804,
+          1.4106125330886843,
+          -1.2009934296380347,
+          -0.8185844040796069,
+          0.5883012002670815,
+          0.395856502183743,
+          0.464867272700607,
+          1.0530188815257764,
+          4.415913344381146,
+          -0.09932842679036369,
+          0.8813668539031508,
+          0.2140412495754178,
+          0.30130770333786305,
+          0.8845086175682705,
+          0.7291391505504281,
+          -3.105002755547031,
+          -1.0159079349538203,
+          0.449640778343645,
+          0.531959046905403,
+          0.6141209015497966,
+          0.4549792658254612,
+          -0.9415401881147737,
+          -0.0017174745443007816,
+          0.49171655694031047,
+          0.2764898983898104,
+          0.3221288340013052,
+          0.05061510788946651,
+          -0.049449820665131254,
+          0.15716904217827254,
+          -2.669730224650941,
+          -0.06037221344587605,
+          -6.480703871591468,
+          -0.19794569632439937,
+          -0.3201480928140749,
+          -0.15239804494187847,
+          -3.4922213648162073,
+          0.6939783424271568,
+          0.8703029265346472,
+          -0.8739267447694029,
+          0.9367831284613075,
+          1.0270119893337857,
+          -0.32292120005792724,
+          -3.827612161468833,
+          -0.6027026222321095,
+          0.9480861619440133,
+          -0.5613253544748315,
+          1.3174055940885951,
+          0.028204246514749107,
+          -1.019874055139965,
+          -2.501572331706539,
+          1.0956019698511956,
+          -3.0442457917309005,
+          -0.8308669048371684,
+          -7.4227617354672795,
+          -1.734739545957179,
+          -1.0952611724586965,
+          -0.8182115105093883,
+          0.36200050250520716,
+          -0.03289620711358425,
+          0.9915139414891467,
+          0.4929569848916745,
+          1.5019423675800652,
+          0.024213344749371674,
+          1.5833095052100017,
+          1.035811635656004,
+          0.6883034819492388,
+          0.5026537784536853,
+          1.6661179525329126,
+          -1.2810394817404744,
+          0.8231254296306155,
+          0.12791885048793583,
+          -0.8169446690325641,
+          0.030691644085679703,
+          -3.205857472958848,
+          -2.7095712460825974,
+          -0.4582745847448607,
+          0.9692010212553726,
+          2.06760479318035,
+          -0.7147509787087991,
+          0.6208978812825827,
+          -2.2815275613922767,
+          -0.22392999035133554,
+          3.1543213035660638,
+          1.06197318374013,
+          0.7004316332475973,
+          0.012957441721456686,
+          1.0102518408930514,
+          -2.056442945570105,
+          0.8949492884203778,
+          -0.645764232493583,
+          -0.7515514009394613,
+          -0.1127300145603923,
+          -1.069312499361525,
+          0.4061186882174366,
+          -1.50105305260293,
+          0.4055470657443814,
+          -1.2630259981661869,
+          0.3922177177913055,
+          -1.2094958428571208,
+          2.8743748543562173,
+          1.7039940311865833,
+          0.41078388745823624,
+          0.6695403832803433,
+          -1.2627455724726324,
+          -0.4193998647236884,
+          1.0138972018964887,
+          -0.008679633030246353,
+          1.4620935409217006,
+          1.1851777178258158,
+          1.1617071882918946,
+          -0.8217817550114959,
+          0.06664311377688058,
+          -0.7543858048888057,
+          0.8265661259524086,
+          -0.6309388853155993,
+          -0.23485135486274789,
+          -0.4126086141282709,
+          -3.8616315025435974,
+          -0.5912235766848775,
+          -0.9907360429729432,
+          1.3309564314916282,
+          -0.09246768293267899,
+          -2.591750102716466,
+          0.7634822993411177,
+          0.20584556505143475,
+          -0.047504351987669335,
+          1.2141365419641654,
+          1.0492874276665989,
+          1.360171143462296,
+          -1.290420404912559,
+          0.5404124749298601,
+          0.1429352331679994,
+          1.3567216453263633,
+          -1.6031650316207238,
+          0.8126342577900465,
+          -1.844664968549335,
+          -2.744953613977116
+        ]
+      },
+      "button_sb": {
+        "hero": [
+          -0.714824131172823,
+          0.17760719760091853,
+          -0.4858443301525479,
+          1.946695319577163,
+          -0.30208572053602023,
+          -0.5524022564256549,
+          0.8208051198716013,
+          0.5633162432862923,
+          -1.1134323375268507,
+          0.18896062380593892,
+          -0.003291586147177006,
+          0.49209057388566546,
+          0.3103113159539469,
+          0.059455553357756034,
+          0.44266212678953976,
+          -3.0170639571262923,
+          -0.36977761699582934,
+          0.2808049003409996,
+          -0.2961997057916783,
+          0.49139556266349976,
+          -0.8313350810931434,
+          0.21055340425439975,
+          -0.048030862762851304,
+          -0.3913804186306873,
+          2.69370737083206,
+          -0.29250663190885495,
+          -0.023389815859757065,
+          -0.19102020405465703,
+          0.2072439633671344,
+          0.14975617066459151,
+          0.13252381539934996,
+          -0.46320422886657253,
+          1.2276690907624848,
+          0.30671442194959464,
+          -0.23543141991715283,
+          0.7368841902501486,
+          -0.23762545038314936,
+          -0.2643229845399235,
+          -0.6383200388499907,
+          0.3169239265562569,
+          -0.43758127675040703,
+          -0.02228780037654303,
+          0.44421569661799204,
+          -0.12315754354607213,
+          0.09975027690922919,
+          1.3482925714104526,
+          -1.2275813376390552,
+          0.47714049121875485,
+          3.0294834770335703,
+          -0.34780731194955106,
+          -0.08904291236694085,
+          -0.5918800923274485,
+          -0.5716807951327592,
+          0.7609529534857952,
+          -1.4141843874874822,
+          -0.5477338492282117,
+          0.31597002582228745,
+          -0.051527480320321825,
+          0.0031481809259038263,
+          -0.32688908640804676,
+          0.6467450433452248,
+          0.14350593453240354,
+          0.4474952436362525,
+          -1.4343426745452896,
+          -4.155326239851087,
+          1.050544346961536,
+          -1.4069459388887477,
+          -0.29800541275352205,
+          -4.7493108423011865,
+          -1.4471795586501444,
+          0.3666502033731424,
+          0.18830126155994414,
+          0.7695128323076187,
+          -0.47910730265445567,
+          1.4491446473480345,
+          -1.157312555360616,
+          0.37403791297388156,
+          2.104367430061417,
+          -2.053065258380403,
+          -2.6301197471716375,
+          2.1612890523849404,
+          1.4988528800388727,
+          1.387422978143634,
+          1.8079392833875725,
+          3.477312968051453,
+          -0.051356727995948606,
+          1.1222308689083536,
+          0.05276696976605554,
+          2.8533355149538484,
+          0.02761448945282255,
+          0.16333987967713542,
+          0.39647665905088864,
+          0.24635833755750264,
+          -0.8451097037379459,
+          0.03862718636571047,
+          0.7111487990330805,
+          1.3672560738959791,
+          -1.6375952791745634,
+          0.24339447678377102,
+          0.026081449447989333,
+          -0.4029887606853403,
+          1.5436524826890183,
+          -1.464029679239852,
+          -2.5006600124720446,
+          0.3757861391176366,
+          -0.7650993370989783,
+          -1.3551785640399883,
+          0.5614742981251092,
+          -0.0220218858788601,
+          0.4186315168813207,
+          0.7996276899609658,
+          0.07392161592171469,
+          0.5153076998120412,
+          2.8871782053538126,
+          0.544427452097049,
+          -0.3786709109195023,
+          -2.657904951857709,
+          0.2111826384829004,
+          1.500093961265993,
+          0.008728697043341921,
+          2.6440030043790532,
+          0.5607305716412204,
+          1.3936448044281726,
+          0.1444449647545382,
+          1.7403172932363002,
+          1.4106060446641104,
+          -0.21151937347959748,
+          0.6523453751876513,
+          -0.562019850322508,
+          0.7038198817223869,
+          1.3702763558337816,
+          0.42330928433624104,
+          -0.4057438694907881,
+          -0.7221531973909356,
+          -0.2709412677951411,
+          0.8885453323715541,
+          0.062139659495674446,
+          -0.8754732751196038,
+          0.320746023444629,
+          -2.3096930375265354,
+          0.5614559143094789,
+          -0.40716869962575164,
+          -1.6077189188154795,
+          -0.8367136888821574,
+          0.40701753403501784,
+          1.0642109159002267,
+          -2.6885843226227455,
+          0.14146327502972245,
+          1.1936826619530592,
+          1.9610177709337127,
+          -0.21535755128666767,
+          0.4843000132253186,
+          -0.35301821729543525,
+          0.5122001112344302,
+          -0.37420583768884386,
+          0.9302995879050461,
+          0.02803725488755089,
+          -0.08222942054636063,
+          -0.5112383674529891,
+          0.4546393784724876,
+          -0.019562675159165113,
+          0.7155680349469655,
+          -0.1913236796767337,
+          0.060870567939841524,
+          -0.008881243462063426,
+          0.6647669516608198,
+          1.0462302429170274,
+          -0.39181262440855025,
+          0.40015695841175153
+        ],
+        "opponent": [
+          0.45053473614406697,
+          0.6172754607029103,
+          1.1521317538793159,
+          -0.14049532159709935,
+          0.8770962120444596,
+          -0.20595760277801883,
+          0.9499586288175077,
+          0.5158986700668564,
+          -0.19426931320975438,
+          2.0529081741287034,
+          -0.5683928906728596,
+          0.5861560984995438,
+          1.412651643903505,
+          0.8922896346787348,
+          0.32738806307571283,
+          -1.7633129824743274,
+          0.4940940920380252,
+          0.767838319211176,
+          0.21246072894415996,
+          0.6577871910493946,
+          1.1097998075619013,
+          0.307348837913465,
+          0.5484799875083848,
+          -4.937419092606971,
+          -1.854786411361329,
+          0.6702177660026349,
+          -0.5708745160222095,
+          0.6185657964291287,
+          -0.004085696074602713,
+          1.2403638469889924,
+          -0.33326234971220503,
+          0.7620800208413308,
+          -0.5860007722530375,
+          0.08175886908380961,
+          1.4822054199322783,
+          -1.0240967652163702,
+          0.7074985276521406,
+          0.2222125996307654,
+          0.5385254157572645,
+          0.42172418670669226,
+          0.7875670177368048,
+          0.28676108914613885,
+          -0.19873132333174365,
+          0.04113035168588178,
+          1.353014616038361,
+          -1.3064793377502895,
+          -0.0633218020878975,
+          -0.750230553223546,
+          1.095495854830904,
+          0.6547266729853398,
+          0.2508941019230057,
+          0.045630806981714706,
+          0.7031285210855927,
+          0.2641862602021806,
+          0.2385132672148788,
+          0.2884353593866855,
+          -0.033769038001670665,
+          -0.05829495496076874,
+          0.10206566607463027,
+          0.7843373625310643,
+          -0.07997625109016382,
+          -0.3491339527756331,
+          -0.5506175018765672,
+          -1.1144693732914228,
+          -0.3315268710318408,
+          -1.84866783488746,
+          1.9979582289908389,
+          0.28419990691069513,
+          -0.7859346160452294,
+          1.3858675075156512,
+          -1.9480974270502862,
+          0.2888352955151088,
+          -0.11272621927223517,
+          -0.34892480089047073,
+          0.26818615567514104,
+          -0.8048507877524498,
+          -0.5281612824241173,
+          -3.191109711085958,
+          0.6138581586333729,
+          -0.5274726186815288,
+          -2.9254779787557994,
+          0.6135536654394567,
+          -1.897410376078935,
+          -2.3376899352874423,
+          -1.3154492809131724,
+          -3.274630488387664,
+          -5.116460798499409,
+          -1.771564117751627,
+          -2.2697601617831404,
+          1.3004672956519094,
+          -2.3851764506189546,
+          1.6637485108442165,
+          -0.4301321246651863,
+          1.7231049951684834,
+          -0.18462313390277352,
+          0.43602967132391707,
+          0.03456903263104791,
+          -1.3700394894740542,
+          0.31775209134454796,
+          1.6993260712694127,
+          -0.8702455283364514,
+          2.015014691234707,
+          0.6964877513924206,
+          -0.8261445775631677,
+          1.0729071188693273,
+          -3.2532611508627802,
+          1.9417693826608518,
+          -3.1125841668257865,
+          2.6196605342308885,
+          -1.6790156719924025,
+          0.057737466628618866,
+          0.16431932555630252,
+          0.679873667005241,
+          0.3910961588133833,
+          0.17350812318666298,
+          -0.5340564990859262,
+          -0.01896266889780418,
+          -2.166803319562845,
+          0.5980644672632274,
+          -0.6507448452383697,
+          0.4309089939698714,
+          -1.6719413961859195,
+          0.18748770093033568,
+          0.07881885709024164,
+          -0.3876927122416121,
+          -3.3300944442193625,
+          -1.4838019299930336,
+          -3.2487385710912426,
+          1.2146031317030237,
+          -2.0431656586501834,
+          0.2910474122432614,
+          0.715255692080573,
+          0.3755825791302548,
+          0.5678583347761932,
+          -1.3327963941499232,
+          0.30383923290296017,
+          -0.5423033453554142,
+          0.6673274562259297,
+          0.1911505273230088,
+          -0.13074916353858976,
+          -1.4492013492398497,
+          0.5822190614259632,
+          -0.6948803050461889,
+          0.46519460839584786,
+          -0.2605679482037386,
+          -0.8724687032289855,
+          -0.263381495092373,
+          -2.842931535427868,
+          1.2521214112119108,
+          -2.9355282886509904,
+          -0.13233489544242624,
+          -0.49065656345148007,
+          -2.4676183112405567,
+          0.0637722833633812,
+          -1.2551600001707695,
+          -0.059385312657083716,
+          1.3399858189088873,
+          0.5913206648852087,
+          2.551896229921047,
+          0.3976780603285434,
+          0.41707998045132916,
+          -0.8062548979355333,
+          0.33867149993479473,
+          1.0526719317705657,
+          -0.11790840055849262,
+          0.10545804400620198,
+          0.5751600795456335,
+          6.042906523506354,
+          -2.620640351606778
+        ]
+      }
+    },
+    "zero_expectation": "Given the seat, each player's initial two cards have a uniform marginal over 1326 combinations. Each set of class coefficients is centred under that exact marginal. Linearity gives E[hero weight + opponent weight | seat, arm]=0 under the seat-only randomized assignment; the two holdings need not be independent. Opponent cards are retrospective reveals on every deal, including folds.",
+    "expected_control_bb_by_seat": {
+      "big_blind": 9.518696346328106e-18,
+      "button_sb": -3.593746478405139e-17
+    },
+    "estimator": "Actual net BB minus the centred control, coefficient one. Within each 120-deal block average both seats equally per arm. Use a two-sided t49 interval for the mean of the 50 penalty-minus-parent block contrasts, in BB per 100 hands played by each policy.",
+    "raw": {
+      "arm_means_bb100": {
+        "parent": -90.46666666666665,
+        "penalty": -60.04999999999999
+      },
+      "contrast": {
+        "mean": 30.416666666666682,
+        "ci": [
+          -65.61566198276931,
+          126.44899531610268
+        ],
+        "confidence": 0.95
+      },
+      "block_sd_bb100": 337.9077804429786
+    },
+    "adjusted": {
+      "arm_means_bb100": {
+        "parent": -94.84617589466781,
+        "penalty": -56.67549930045841
+      },
+      "contrast": {
+        "mean": 38.1706765942094,
+        "ci": [
+          -58.70940668428109,
+          135.05075987269987
+        ],
+        "confidence": 0.95
+      },
+      "block_sd_bb100": 340.89076428907265
+    },
+    "adjusted_to_raw_variance_ratio": 1.0177335392595597,
+    "blocks": [
+      {
+        "block": 1,
+        "raw_bb100": -413.33333333333326,
+        "adjusted_bb100": -435.1415106668083
+      },
+      {
+        "block": 2,
+        "raw_bb100": 295.83333333333326,
+        "adjusted_bb100": 313.3526250971624
+      },
+      {
+        "block": 3,
+        "raw_bb100": -336.6666666666667,
+        "adjusted_bb100": -334.48512372630114
+      },
+      {
+        "block": 4,
+        "raw_bb100": -93.33333333333329,
+        "adjusted_bb100": -100.7120898106979
+      },
+      {
+        "block": 5,
+        "raw_bb100": -196.66666666666669,
+        "adjusted_bb100": -146.33471037583104
+      },
+      {
+        "block": 6,
+        "raw_bb100": -180.83333333333331,
+        "adjusted_bb100": -206.96647494857828
+      },
+      {
+        "block": 7,
+        "raw_bb100": -128.33333333333337,
+        "adjusted_bb100": -93.47546065820141
+      },
+      {
+        "block": 8,
+        "raw_bb100": -632.5,
+        "adjusted_bb100": -600.8343032137664
+      },
+      {
+        "block": 9,
+        "raw_bb100": -301.66666666666663,
+        "adjusted_bb100": -271.338231703147
+      },
+      {
+        "block": 10,
+        "raw_bb100": 226.6666666666667,
+        "adjusted_bb100": 237.5871239266428
+      },
+      {
+        "block": 11,
+        "raw_bb100": -303.33333333333337,
+        "adjusted_bb100": -310.4352526989919
+      },
+      {
+        "block": 12,
+        "raw_bb100": 396.66666666666663,
+        "adjusted_bb100": 414.21794229824
+      },
+      {
+        "block": 13,
+        "raw_bb100": -304.16666666666663,
+        "adjusted_bb100": -324.4856263131917
+      },
+      {
+        "block": 14,
+        "raw_bb100": 5.833333333333332,
+        "adjusted_bb100": -18.504873046775387
+      },
+      {
+        "block": 15,
+        "raw_bb100": 367.5,
+        "adjusted_bb100": 339.6822685469224
+      },
+      {
+        "block": 16,
+        "raw_bb100": 248.33333333333337,
+        "adjusted_bb100": 304.40997276496694
+      },
+      {
+        "block": 17,
+        "raw_bb100": 384.16666666666674,
+        "adjusted_bb100": 388.0341144197059
+      },
+      {
+        "block": 18,
+        "raw_bb100": 764.9999999999999,
+        "adjusted_bb100": 770.7049132934304
+      },
+      {
+        "block": 19,
+        "raw_bb100": 19.166666666666657,
+        "adjusted_bb100": 71.33776861642205
+      },
+      {
+        "block": 20,
+        "raw_bb100": 15.833333333333329,
+        "adjusted_bb100": 136.65825418433153
+      },
+      {
+        "block": 21,
+        "raw_bb100": 449.16666666666663,
+        "adjusted_bb100": 454.9345927542235
+      },
+      {
+        "block": 22,
+        "raw_bb100": -82.5,
+        "adjusted_bb100": -108.9470061618683
+      },
+      {
+        "block": 23,
+        "raw_bb100": 270.8333333333333,
+        "adjusted_bb100": 291.38248786280064
+      },
+      {
+        "block": 24,
+        "raw_bb100": -100.83333333333333,
+        "adjusted_bb100": -125.66737479108374
+      },
+      {
+        "block": 25,
+        "raw_bb100": -284.16666666666663,
+        "adjusted_bb100": -290.9169675523591
+      },
+      {
+        "block": 26,
+        "raw_bb100": 269.1666666666667,
+        "adjusted_bb100": 225.59873180167745
+      },
+      {
+        "block": 27,
+        "raw_bb100": -725.0,
+        "adjusted_bb100": -735.7833983428043
+      },
+      {
+        "block": 28,
+        "raw_bb100": 55.0,
+        "adjusted_bb100": 70.23558850419427
+      },
+      {
+        "block": 29,
+        "raw_bb100": -81.66666666666669,
+        "adjusted_bb100": -62.29134220960145
+      },
+      {
+        "block": 30,
+        "raw_bb100": 29.16666666666667,
+        "adjusted_bb100": 9.702021214036968
+      },
+      {
+        "block": 31,
+        "raw_bb100": 207.50000000000003,
+        "adjusted_bb100": 162.8591124116866
+      },
+      {
+        "block": 32,
+        "raw_bb100": -53.333333333333314,
+        "adjusted_bb100": -61.49328854392749
+      },
+      {
+        "block": 33,
+        "raw_bb100": -199.16666666666663,
+        "adjusted_bb100": -209.86884989303087
+      },
+      {
+        "block": 34,
+        "raw_bb100": 304.16666666666663,
+        "adjusted_bb100": 327.62749744887435
+      },
+      {
+        "block": 35,
+        "raw_bb100": 955.0,
+        "adjusted_bb100": 982.8023508685895
+      },
+      {
+        "block": 36,
+        "raw_bb100": 267.5,
+        "adjusted_bb100": 315.1138953382275
+      },
+      {
+        "block": 37,
+        "raw_bb100": -59.999999999999986,
+        "adjusted_bb100": -45.61139785384026
+      },
+      {
+        "block": 38,
+        "raw_bb100": -61.66666666666668,
+        "adjusted_bb100": -50.85607556485489
+      },
+      {
+        "block": 39,
+        "raw_bb100": 533.3333333333334,
+        "adjusted_bb100": 540.7955008153242
+      },
+      {
+        "block": 40,
+        "raw_bb100": 81.66666666666666,
+        "adjusted_bb100": 68.20572807434938
+      },
+      {
+        "block": 41,
+        "raw_bb100": -258.33333333333337,
+        "adjusted_bb100": -248.2352641855977
+      },
+      {
+        "block": 42,
+        "raw_bb100": 226.66666666666666,
+        "adjusted_bb100": 238.65727804234993
+      },
+      {
+        "block": 43,
+        "raw_bb100": 296.6666666666667,
+        "adjusted_bb100": 263.6324323848044
+      },
+      {
+        "block": 44,
+        "raw_bb100": 144.16666666666669,
+        "adjusted_bb100": 150.36133082433778
+      },
+      {
+        "block": 45,
+        "raw_bb100": 198.33333333333331,
+        "adjusted_bb100": 216.17518518502982
+      },
+      {
+        "block": 46,
+        "raw_bb100": -751.6666666666666,
+        "adjusted_bb100": -749.4278380581834
+      },
+      {
+        "block": 47,
+        "raw_bb100": -222.5,
+        "adjusted_bb100": -177.37112106389924
+      },
+      {
+        "block": 48,
+        "raw_bb100": 73.33333333333336,
+        "adjusted_bb100": 63.34012617087798
+      },
+      {
+        "block": 49,
+        "raw_bb100": 171.66666666666666,
+        "adjusted_bb100": 152.21893350879017
+      },
+      {
+        "block": 50,
+        "raw_bb100": 34.16666666666667,
+        "adjusted_bb100": 108.08963473581257
+      }
+    ]
+  },
+  "fallback": {
+    "hands": 5000,
+    "decisions": 15848,
+    "net_bb": -4059.0,
+    "absolute": {
+      "mean": -81.18,
+      "ci": [
+        -131.29884851103975,
+        -31.06115148896025
+      ],
+      "confidence": 0.95
+    },
+    "matched": {
+      "deals": 5000,
+      "spots": 716,
+      "hands_with_spots": 688,
+      "vs_parent_bb100": {
+        "mean": 7.780869084221487,
+        "ci95": [
+          2.892030849789742,
+          12.66970731865323
+        ]
+      },
+      "expected_added_calls": 9.582470641305404,
+      "expected_removed_calls": 14.192873434590734,
+      "helped_bb": 504.56098843943613,
+      "hurt_bb": 115.51753422836177,
+      "brier_parent": 0.34603963575481966,
+      "brier_candidate": 0.306803771812386,
+      "brier_reduction": {
+        "mean": 0.03923586394243368,
+        "ci95": [
+          0.02468152304261744,
+          0.053790204842249924
+        ]
+      }
+    },
+    "sha256": {
+      "design.json": "eb61bc48b6952924f877c5cf66b0102f0062193263ca51d555d111041b36b8fc",
+      "manifest.json": "e684727976601cc6d95457553d0228353310c55bce6d98fd6217b2b9a0d5d2a4",
+      "hands.csv": "7109136ce391529254d9681493a371bf36909aa777b28b50aeebb82e9d3b7d3c",
+      "river.csv": "4f9d4cc0c6327cc0d419bfe28d81422b5ab18a864fd06d42fdbb5e863c73974c",
+      "hands-00001.jsonl.gz": "3c1a0fcfe42655647d7e57963fa50eb0d19d927d83106054bdc0b711b12d7f6a"
+    }
+  },
+  "fallback_design": {
+    "hands": 5000,
+    "first_policy_seed": 5400000,
+    "block_size": 100,
+    "checkpoint": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+    "parent": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+    "range": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "holdout_sha256": "ee9bd2de9b7e465e44ce73c460fddf19430e4f0b2c962f20e7c0ad7081b0b8ae",
+    "first_manifest": "9848003320d7c558789110256d4a075be89c5f988d70834e658b422fed76ac5a",
+    "trigger": "If the initial 6000 hands omit supervised, deploy it if penalty does not show positive absolute return plus an improvement on either its direct or matched comparison, by their lower interval limits.",
+    "primary": "All 5000 new Slumbot deals use the previously sealed supervised candidate. Absolute net BB/100 with two-sided t49 interval over 50 consecutive blocks of 100 deals.",
+    "secondary": "Reprice the supervised call/fold shift against the exact source policy on the same reached situations. Paired deal-block estimates, action gains and losses, Brier before/after and a paired score interval.",
+    "analysis": "A positive lower absolute limit establishes a winning rate on this separately dealt trial. Declare the gap unresolved otherwise and deliver the research plan. No further tuning."
+  },
+  "fallback_manifest": {
+    "design": "eb61bc48b6952924f877c5cf66b0102f0062193263ca51d555d111041b36b8fc",
+    "first_audit": "fa8565c697e005c63664065afbdd927c3e4605cf764532bff06c7e54e2630626",
+    "policy": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+    "runner": "abf4bdb42f2937a2bc8dde6d4df9a89528c65ad269024580cb8c5b6b40a18a54",
+    "collector": "5272d0ebf4474393f6cdec4f8f02698023c2f799133a73272124bd3f41986a12"
+  }
+}

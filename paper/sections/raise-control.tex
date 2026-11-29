@@ -1,0 +1,136 @@
+\series{IV \enspace The raise-control experiment}
+\parthead{sec:raise}{From a losing line to a public intervention}
+The most frequent action that first committed 50 BB in the previous out-of-scope losses was a raise. Looking at the winners in the same retrospective population changes the question. There were 62 such raises, of which 32 ended in losses of at least 50 BB. Calling instead can sacrifice value when the opponent pays a stronger hand or when a bluff would have forced a fold.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule First action crossing 50 BB & Hands & Loss $\ge50$ BB & Net (BB)\\\midrule
+\Tabellekapital\bottomrule\end{tabular}\end{center}
+This table describes the previous guarded sample and conditions on never reaching its fold head. That condition includes future actions. The new controller instead activates at the first currently legal postflop decision where a minimum raise \emph{could} take our cumulative contribution across 50 BB. The trigger can fire on a hand the parent would fold. A subsequent opportunity is excluded even if we declined the first raise.
+
+Let $s$ be our investment from the start of the hand, $b$ our current street payment, and $m$ the minimum legal raise-to target on this street, all in BB. The rule requires that call and raise are both legal and
+\[
+ s < 50 \le s+(m-b).
+\]
+Both the raise bounds and the existence of an earlier eligible decision are reconstructed from the public action history. In a river pot in which each player previously invested 5 BB, an opponent's opening 22.5 BB bet makes the minimum raise-to 45 BB. Our total would become $5+45=50$ BB. A 22 BB bet instead gives $5+44=49$ BB and misses the threshold. An opponent shove with no legal raise also misses the intervention.
+
+The threshold fixes \emph{where} the model can act. It does not encode the conclusion that a call is profitable. The fitted score controls the size of a reduction in raise probability, and the expected chip value of that change is evaluated separately.
+
+\parthead{sec:raiseestim}{Two streets with future betting and one without}
+At the first eligible decision, write the reference probabilities of raise and call as $p_R,p_C$. The controller moves probability $\Delta=q(x)M$ from raise to call. All other probabilities are preserved. We use
+\[
+ M=\begin{cases}\min(p_R,p_C), & \text{flop or turn},\\ p_R,&\text{river}.\end{cases}
+ \qquad 0<q(x)<0.75 .
+\]
+On early streets, a flat call can lead to a new wager. We observe only the subsequent actions on the played branch. If $X$ denotes the recorded hand payoff and $s$ the sunk investment, a unit-transfer score for a reference action $A$ is
+\begin{equation}
+ g=M\left[\frac{\Ind\{A=C\}}{p_C}-\frac{\Ind\{A=R\}}{p_R}\right](X+s).
+ \label{eq:ips}
+\end{equation}
+A zero-probability branch contributes zero. Conditional on a state with both probabilities positive, $\E[g\mid I]=M[Q(C,I)-Q(R,I)]$. The $s$ term cancels in expectation. Taking $M\le\min(p_R,p_C)$ bounds each incremental importance ratio by $q<0.75$. If one branch has effectively vanished, the controller can move little mass on that street.
+
+On the river a flat call closes the hand. For observed showdown share $y$, visible pot $P$ and price $c$, its hand-start payoff is $V_C=y(P+c)-s-c$. Whenever the parent actually raises we can settle this alternative on the same board:
+\[
+ g=\Ind\{A=R\}(V_C-X),\qquad \E[g\mid I]=p_R[Q(C,I)-Q(R,I)] .
+\]
+The equality uses the policy's action draw being independent of the hidden cards conditional on its information and a common environment. The opponent's behaviour after the actual raise is included in $X$. The alternative ends at the call. In both regimes the expected policy difference is $100\,\E[q(x)g]$, assigning zero to unexposed deals. The one-opportunity restriction avoids a product of importance ratios.
+
+\parthead{sec:raisefit}{Six coefficients for the first large raise}
+The first 3,000 guarded hands supplied 140 eligible decisions, including 74 folds, 46 raises and 20 calls. Folds belong in the reached-state sample with zero unit-transfer score. The six public inputs comprise an intercept, centred uniform equity, river and turn indicators, centred $c/(P+c)$, and an indicator that the preceding wager was a raise. Both centred fractions use $2z-1$.
+
+We regress the unit score in BB on these inputs, with a fixed ridge penalty of 12, including the intercept:
+\[
+ \hat\beta=(X^\top X+12I)^{-1}X^\top g,\qquad
+ q(x)=0.75\,\sigma(x^\top\hat\beta/15).
+\]
+Here $X$ is the feature matrix. A temperature of 15 BB smooths the conversion from a noisy value target to action probability. A zero fitted value maps to $q=0.375$. The sigmoid therefore gives a restricted controller that always shifts toward calling when there is movable mass. The direct test measures the consequences of that directional choice.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule Input & Coefficient (BB)\\\midrule\RaiseCoefficients\bottomrule\end{tabular}
+\hspace{6mm}
+\begin{tabular}{@{}lrrr@{}}\toprule Split & Hands & Eligible & $\Delta$ bb/100\\\midrule\RaiseFitTable\bottomrule\end{tabular}
+\end{center}
+
+\chart{raise-surface}{.91}{Worked policy slice. Reference raise and call probabilities are 0.55 and 0.08, respectively. The call price is one quarter of the post-call pot and the opponent opened the betting. Curves show percentage points actually transferred. The early-street cap limits exposure even when $q$ is appreciable.}
+
+The column of replay estimates includes every deal in its split. Fit uses chronological hands 1--3,000 only. Neither the 1,000 validation hands nor the final 1,000 internal test hands selected an epoch or altered a coefficient. These were already studied in the preceding report, so the next registered live series supplies the independent comparison.
+
+\parthead{sec:newlive}{The controlled test on 5,000 new deals}
+The protocol fixed both weight hashes, a previously unused action-seed range starting at 3,700,000 and the ABBA sequence before playing. The server supplies new cards on every deal. Each chronological block of 500 hands contains 125 four-hand groups and exactly 250 deals per arm. If $A_j$ and $B_j$ are the two within-block arm returns in bb/100, the primary estimator and interval are
+\[
+ d_j=A_j-B_j,\qquad
+ \hat\delta=\tfrac1{10}\sum_{j=1}^{10}d_j,\qquad
+ \hat\delta\pm t_{9,.975}\,s_d/\sqrt{10}.
+\]
+Blocks align with complete ABBA groups. The unit for uncertainty is a block of 500 chronological deals. ABBA balances alternating seats and shares the playing period across policies. The direct interpretation assumes that the server's deal distribution does not depend on arm and that any opponent adaptation across hands does not systematically favour one phase of the four-hand cycle. The two arms receive different cards.
+
+\ifdefined\TrialDelta
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Policy (2,500 deals) & Net BB & bb/100 & Lower 95\% & Upper 95\%\\\midrule\RaiseArms\bottomrule\end{tabular}\end{center}
+The candidate-minus-reference estimate is \TrialDelta{} bb/100, with interval $[\TrialLo,\ \TrialHi]$. \TrialVerdict{} The candidate led in \TrialPositive{} of ten blocks. The realised small-blind counts were \TrialCandidateSB{} for the candidate and \TrialParentSB{} for the reference.
+\chart{raise-blocks}{.83}{Top: realised A minus B on distinct deals. Bottom: estimated change from the same parent's recorded trajectories. Both panels use the registered chronological blocks. Their vertical scales differ.}
+\fi
+The absolute return of the candidate and its difference from the reference answer separate questions. A positive relative point estimate can occur when both policies lose. A large raw gap can also arise from a small number of different high-stakes runouts. The next section uses the public intervention itself to measure how many decisions the candidate could plausibly alter.
+
+\parthead{sec:newreplay}{How much of the test exercised the new policy?}
+Only the guarded-reference hands identify the specified replay directly. Before the first eligible opportunity, candidate and reference use identical policies. After a change at that opportunity, the river call ends the hand; an early-street call returns to the shared downstream policy. On a candidate hand the logged propensities already incorporate the change. Treating them as parent propensities would price another intervention.
+
+\ifdefined\TrialDelta
+The parent reached \TrialReached{} opportunities in 2,500 hands; the candidate reached \TrialCandidateSpots{}. On the reached parent states the sum of the moved probabilities was \TrialSwitches{}. Under a shared-action coupling this is the expected number of reference raises replaced by calls on those states. It is possible to record many eligible nodes while making few different decisions.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Parent street & Opportunities & Expected switches & Contribution (bb/100)\\\midrule\RaiseStreets\bottomrule\end{tabular}\end{center}
+\chart{raise-exposure}{.9}{The same fresh parent hands underlie both panels. The exposure panel sums probabilities. The value panel sums realised paired or importance-weighted chip differences over all 2,500 reference deals.}
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Replay on the same parent deals & bb/100 & Lower 95\% & Upper 95\%\\\midrule\RaiseReplay\bottomrule\end{tabular}\end{center}
+\fi
+
+\subhead{Learned score versus a constant reduction}
+A secondary diagnostic fixed $q_0=0.375$, the model's value at a zero score, during collection and before inspection of fresh outcomes. It keeps the public trigger and the same action-support limits. Within a parent hand the incremental value of fitting the score is $(q(x)-q_0)g$. This paired ablation separates the size and direction of the fitted adjustment from the benefit of a general tendency to call. Its interval is a secondary, pointwise calculation. It carries no multiplicity adjustment and uses the same deals as the full replay.
+
+\parthead{sec:newinfluence}{When a cheaper river call gives away value}
+The closing-call identity allows an unusually concrete check on the training label. Take only actual river raises by the guarded reference at its first eligible opportunity. Sort those deals by the signed difference between a closing call and the recorded raise outcome. The two end points illustrate what a model that always reduces raises can gain and give away.
+
+\ifdefined\TrialDelta
+The reference made \TrialRiverRaises{} such raises. Rows below show the two extremes by unweighted difference. Cards and board were visible to the player. Call price and the last two columns are in BB. Both payoffs count from the start of the hand.
+\begin{center}\small\begin{tabular}{@{}ll ll rrr@{}}\toprule
+Call gain & Deal & Holding & Board & Price & As raised & If called\\\midrule
+\RaiseCases\bottomrule\end{tabular}\end{center}
+\fi
+Their difference enters the replay weighted by $q(x)$ because only that fraction of reference raises would switch. Choosing the extremes deliberately exaggerates how typical these differences look. The all-hand replay in Section~\ref{sec:newreplay} includes the other raises and the zero-contribution deals.
+
+\subhead{How sensitive is the live result to one block?}
+Dropping block $j$ from the primary estimate gives $\hat\delta_{-j}=(10\hat\delta-d_j)/9$. This diagnostic retains every hand within each included time block.
+\ifdefined\TrialDelta
+Across the ten omissions the estimates ranged from \TrialLeaveLo{} to \TrialLeaveHi{} bb/100. The standard errors from the full ten blocks were \TrialLiveSE{} bb/100 for the live contrast and \TrialReplaySE{} for the intervention replay.
+\fi
+Their difference reflects the large amount of shared outcome variation cancelled by replay and its reliance on a specified one-decision intervention.
+
+\subhead{Resolution of the direct deployment test}
+For planning, suppose future balanced blocks are independent with the same variance. The normal approximation to the effect giving 80\% power in a two-sided 5\% test at the present sample size is
+\[
+  \delta_{80}\simeq (z_{.975}+z_{.80})\,s_d/\sqrt{10}
+  \ifdefined\TrialDelta =\TrialLiveMDE\unitrate\fi .
+\]
+The variance estimate itself uses just ten blocks. The planning calculation assumes fixed play by both sides and excludes changes in the distribution of pot sizes. Reusing these deals to fit the next model would make a subsequent comparison on them an in-sample diagnostic.
+
+\parthead{sec:newtail}{Which large losses could the controller reach?}
+An intervention at one decision can affect only trajectories that reach that decision. For each arm, count terminal losses of at least 50 BB, then count how many of them never reached its public trigger. Apply the same definition to wins of at least 50 BB. The absolute net payoff in this heads-up game cannot exceed the smaller of the two final contributions. Both tails therefore involve at least 50 BB of matched capital from each player.
+
+\ifdefined\TrialDelta
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+& \multicolumn{2}{c}{Loss at least 50 BB} & \multicolumn{2}{c}{Win at least 50 BB}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& All & Never reached & All & Never reached\\\midrule\RaiseCoverage\bottomrule\end{tabular}\end{center}
+\fi
+Reaching the trigger is necessary for a direct change, but the moved probability can be small. In particular, an eligible hand on which the reference usually folds need not be an important source of additional call exposure. The moved mass in Section~\ref{sec:newreplay} measures this distinction.
+
+\subhead{Following the first 50 BB into the pot}
+Pool both arms for a descriptive inventory of hands that never reached the trigger. Among them, retain every hand where our own stake eventually reached 50 BB. Group by the actual move that first crossed that boundary. The denominator within each row includes all such hands, including marginal outcomes and large wins.
+\ifdefined\TrialDelta
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+First crossing action & All hands & Losses $\geq 50$ & Wins $\geq 50$ & Total net (BB)\\\midrule
+\RaiseOutside\bottomrule\end{tabular}\end{center}
+\fi
+For action type $a$ the last column is the observed sum
+\[
+  \sum_i X_i\,\Ind\{\text{no eligible node on }i,\ 
+                  \text{first capital crossing on }i\text{ uses }a\}.
+\]
+Both the terminal payoff and whether another opportunity appears later depend on the realised trajectory. These groups locate exposure left by the current controller. To turn one into a new training target, define it from the information available before the action, include its winning continuations, and price an executable alternative on independent hands.
+

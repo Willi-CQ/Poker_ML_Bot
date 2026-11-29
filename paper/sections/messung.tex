@@ -1,0 +1,87 @@
+\series{III \enspace The guarded benchmark}
+\parthead{sec:live}{A fixed 5,000-hand benchmark}
+We froze the guarded fourfold head for a single-policy trial. Sample size, checkpoint digest, policy seeds and primary statistic were recorded before the first deal. The local seeds run from 3,500,000 through 3,504,999. The primary interval uses ten consecutive blocks. This series established the parent used in the subsequent controlled raise experiment.
+
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule
+Guarded checkpoint & Observation\\\midrule
+Net across 5,000 deals & \NeuNetto{} BB\\
+Return & \NeuRate{} bb/100\\
+Two-sided 95\% block interval & $[\NeuLo,\ \NeuHi]$ bb/100\\
+First and second halves & \NeuHalbA{}, \NeuHalbB{} bb/100\\
+Positive 500-hand blocks & \NeuBPos{} / 10\\\bottomrule
+\end{tabular}\end{center}
+\chart{verlauf-neu}{.92}{The cumulative payout and its drawdown retain chronological order. Every hand starts with a fresh stack.}
+The largest drawdown, \NeuDraw{} BB, extended from index \NeuPeak{} to \NeuTrog{}. Its size depends on deal order. The earlier 1,000-hand arm with the same weights had returned $-19.05$ bb/100. Under comparable opponent conditions the 6,000-hand pooled estimate is \NeuPool{} bb/100. Relative to the earlier 10,000-hand pot-control archive the descriptive difference is \NeuHistorDelta{} bb/100, with a hand-level Welch interval of $[\NeuHistorLo,\ \NeuHistorHi]$. Model and collection period changed together.
+
+\parthead{sec:tails}{Seats, tail exposure and loss severity}
+With seat-specific means $\hat\mu_s$ and sample counts $n_s$, $\hat\mu=\sum_s(n_s/n)\hat\mu_s$. Seat averages receive equal weight only if exposure is balanced.
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Seat & Hands & Net (BB) & Within-seat bb/100\\\midrule
+\Tabelleneusitze\bottomrule\end{tabular}\end{center}
+The agent won \NeuWin{} hands, lost \NeuLoss{} and split \NeuTie{}. Conditional means were \NeuWM{} BB per win and \NeuLM{} BB per loss. There were \NeuGrosse{} losses of at least 50 BB, \NeuStackWin{} full-stack wins and \NeuStackLoss{} full-stack losses.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Matched pot (BB) & Hands & Net (BB) & bb/100 contribution & Variation (\%)\\\midrule
+\Tabelleneurisiko\bottomrule\end{tabular}\end{center}
+\chart{risiko-neu}{.87}{Matched pot uses the smaller final contribution from either player, doubled. The denominator for each return contribution is all 5,000 hands.}
+Sort hand returns $X_{(1)}\le\cdots\le X_{(n)}$. The mean loss among the lowest five percent is
+\[
+ \widehat{\mathrm{ES}}_{.05}=-k^{-1}\sum_{i=1}^kX_{(i)},\qquad k=\lceil.05n\rceil .
+\]
+It was \NeuES{} BB per tail hand here and 52.76 BB in the pot-control archive. A change in expected shortfall can come from entering fewer large pots or from different play conditional on entering them.
+
+\parthead{sec:ersterfold}{How many losses could another fold reach?}
+Take the first eligible fold opportunity in each hand, if one exists. Let $A_i$ be that indicator. With probability $q=0.20$, fold there; otherwise follow the recorded guarded policy to the end. Before inspecting payouts we specified the paired statistic
+\[
+ \hat\delta(q)=\frac{100}{5{,}000}\sum_{i=1}^{5{,}000}q A_iD_{i1}.
+\]
+Because the intervention acts only once, the derivative with respect to $q$ is $100\sum_i A_iD_{i1}/5{,}000$. For multiple opportunities survival would depend on $q$ as well. A hand with no eligible opportunity has zero economic exposure to this change.
+
+Of the \NeuGrosse{} losses of at least 50 BB, \StopErreicht{} reached an eligible state and \StopAusserhalb{} never did. Across \StopN{} reached hands, a first-node fold had \StopPlus{} positive, \StopMinus{} negative and \StopGleich{} zero realised differences. Zeros include hands the parent already folded. The estimated change was \StopRate{} bb/100 with paired interval $[\StopLo,\ \StopHi]$.
+
+\chart{erster-fold}{.96}{The positive and negative contributions are summed separately by the street of the first eligible decision. The small net estimate conceals offsets between preserved losses and forgone profitable continuations.}
+
+\subhead{A public condition for the next experiment}
+Among the 81 hands that never reached the fold head but did commit at least 50 BB, the first action to cross that investment threshold was a raise in 62 cases. Those hands lost 1,790 BB net and included 32 of the 43 severe losses. This is retrospective attribution to a line. Section~\ref{sec:raise} converts it into a rule that an agent can recognise before acting.
+
+\parthead{sec:inferenz}{Uncertainty and the resolution of the test}
+An independent-hand approximation gives standard error $100s_X/\sqrt n$. The registered primary interval instead used $B=10$ time-ordered blocks of $b=500$. If $Y_j=(100/b)\sum_{i\in j}X_i$, it is
+\[
+ \bar Y \pm t_{B-1,.975}\,s_Y/\sqrt{B}.
+\]
+This treats block means as approximately independent and normal. Ten blocks estimate $s_Y$ imprecisely and blocking does not remove an arbitrary long-term shift in opponent behaviour.
+
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Hands per block & Blocks & Lower bound & Upper bound (bb/100)\\\midrule
+\Tabellesensitivitaet\bottomrule\end{tabular}\end{center}
+The hand-level interval was $[\NeuIidLo,\ \NeuIidHi]$ bb/100, with per-hand standard deviation \NeuSD{} BB. Dropping each 500-hand block in turn gave point estimates from \NeuLooLo{} to \NeuLooHi{} bb/100. This range measures the influence of a block.
+
+\chart{praezision}{.88}{Approximate half-width assuming constant per-hand variance and independent deals. The horizontal axis is logarithmic.}
+For half-width $h$, $n\simeq(1.96\cdot100s_X/h)^2$. At $h=25$ this gives \NeuNplan{} hands. For 80\% power at two-sided 5\%, use $z_{.975}+z_{.8}$ in place of $1.96$. At 5,000 hands the corresponding detectable departure from zero was about \NeuMde{} bb/100. A head-to-head contrast between two arms requires its own variance calculation.
+
+\parthead{sec:range}{Learning a river range from the betting line}
+A large river bet changes the distribution of likely opponent holdings. For opponent hand $H$, public line $L$, board $B$ and our cards $h$,
+\[
+ P(H\mid L,B,h)\ \propto\ P(L\mid H,B,h)P(H\mid B,h).
+\]
+Uniform equity accounts for blockers but gives every legal combination the same weight. At the river the recorded terminal opponent cards give a showdown-share label $y\in\{0,\tfrac12,1\}$ even when the agent folded or raised.
+
+The study uses the first river call price of at least 10 BB per hand. Model M1 puts uniform equity into three bands: below 20\%, 20--80\% inclusive and above 80\%. M2 adds the opponent's bet versus raise and whether $c>P-c$. Fit data came from the first 6,000 hands of the older archive. With fixed shrinkage $\kappa=12$,
+\[
+ \hat p_g=\frac{\sum_{i\in g}y_i+\kappa\bar y}{n_g+\kappa},\qquad
+ \hat p_{g\ell}=\frac{\sum_{i\in(g,\ell)}y_i+\kappa\hat p_g}{n_{g\ell}+\kappa}.
+\]
+An empty cell inherits its band estimate. A single win and a prior of 0.25 produce $(1+12\cdot0.25)/13=0.308$. With 120 observations the prior weight drops to $12/132=9.1\%$.
+
+We measured the paired difference in squared share error, M2 minus M1, on reached cases in the 5,000 guarded hands. The bootstrap draws ten complete 500-hand blocks with replacement 10,000 times. Each replicate recomputes total error difference divided by reached case count. This retains the exposure weights of blocks with many river decisions. The diagnostic protocol was written during collection after checking hand count and before inspecting payouts. Neither range model changed the deployed actions in that trial.
+
+\parthead{sec:rangeergebnis}{Forecast accuracy and chip value at the river}
+Training yielded \RiverTrain{} eligible river decisions. The prospective sample contained \RiverN{}. Mean squared share errors were \RiverUniform{} for uniform equity, \RiverBand{} for M1 and \RiverLine{} for M2. The paired M2-minus-M1 difference was \RiverDelta{} with bootstrap interval $[\RiverLo,\ \RiverHi]$. \RiverUrteil{}
+
+\chart{riverkalibrierung}{.95}{Mean forecasts and settled showdown shares grouped by the public uniform-equity band in the prospective sample. The grouped means are descriptive.}
+A closing call substitutes a known payoff for a fold on the same cards. The local policy that calls if $\hat p_i>c_i/(P_i+c_i)$ has incremental value
+\[
+ U_i(\hat p_i)=\Ind\{\hat p_i>c_i/(P_i+c_i)\}\,[y_i(P_i+c_i)-c_i].
+\]
+\begin{center}\small\begin{tabular}{@{}lrr@{}}\toprule Forecast & Calls & Value over always folding (bb/100 dealt)\\\midrule
+\Tabelleriverwert\bottomrule\end{tabular}\end{center}
+M1 and M2 disagreed on \RiverWechsel{} actions. Their economic difference was \RiverRegeldelta{} bb/100. Both exclude a potential value raise. The comparison prices closing calls conditional on reaching these nodes and evaluates every alternative against folding there.
+
+For a pot of 80 BB and a price of 20, both 0.21 and 0.75 imply a call even though their forecast errors can differ sharply. Conversely, a small forecast change near the threshold can alter a large wager. Selecting the wrong side costs $(P+c)|p-p^*|$ in conditional expectation. The reached river distribution itself depends on earlier folds, so new upstream policies require fresh exposure checks.

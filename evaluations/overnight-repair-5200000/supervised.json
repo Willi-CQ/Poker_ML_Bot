@@ -1,0 +1,66 @@
+{
+  "format": "river-closing-repair-v1",
+  "features": [
+    "intercept",
+    "equity_edge",
+    "price_size",
+    "facing_raise",
+    "button",
+    "range_minus_uniform",
+    "equity_by_price",
+    "prior_turn_call",
+    "pot_odds"
+  ],
+  "parent_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+  "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+  "kind": "supervised",
+  "coef": [
+    [
+      0.07945129100427398,
+      -0.42544853050336257
+    ],
+    [
+      0.03594870400378306,
+      0.19452734197168023
+    ],
+    [
+      -0.6017520086683427,
+      -0.1418162713247715
+    ],
+    [
+      -0.28462113944080303,
+      -0.3783175824637064
+    ],
+    [
+      -0.3206857712022565,
+      -0.26645928629283216
+    ],
+    [
+      -0.3543637995357152,
+      -0.012553554150779862
+    ],
+    [
+      -0.29998142112581344,
+      0.0015276661418880035
+    ],
+    [
+      0.07617583454631162,
+      -0.4581671726010032
+    ],
+    [
+      -0.1724152054110713,
+      0.11706135225560818
+    ]
+  ],
+  "strength": 0.65,
+  "temperature_equity": 0.08,
+  "ridge": 0.003,
+  "design_sha256": "bd6d569dd990c82bb9c8d502ae7f7d50f6869f72e416ea652a9734aca4c6a14f",
+  "discovery_cases_sha256": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+  "validation_sha256": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+  "synthetic_train_sha256": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+  "training_deals": 7000,
+  "validation_deals": 2000,
+  "training_spots": 991,
+  "validation_spots": 291
+}

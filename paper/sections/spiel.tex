@@ -1,0 +1,127 @@
+\series{I \enspace Game and measurement}
+\parthead{sec:spiel}{What a win rate measures}
+A poker agent may win most of its hands and still lose heavily to one opponent. In the 10,000-hand pot-control sample, 5,627 wins and 4,244 losses produced a net loss of 11,030 big blinds (BB). A decision about committing another 50 BB therefore needs a value in chips. Predicting the winner of the hand answers a different question.
+
+Let $I_t$ contain our private cards, the exposed board, the seat, the stacks and the betting history at decision $t$. A playable policy assigns the same action distribution to any two complete game states sharing $I_t$. Let $z$ denote a terminal trajectory, $X(z)$ its net return in BB, $\rho_c$ the chance contribution and $\sigma$ the opponent's policy. Then
+\begin{align}
+ P_{\pi,\sigma}(z)&=\rho_c(z)\prod_{t\in H(z)}\pi(a_t\mid I_t)
+                          \prod_{t\in V(z)}\sigma(a_t\mid I^V_t),\\
+ \mu(\pi,\sigma)&=100\sum_z P_{\pi,\sigma}(z)\,X(z).
+\end{align}
+Our estimand fixes $\sigma$ to the service encountered during the experiment. Bounding loss against an arbitrary opponent would require a best-response analysis.
+
+\subhead{Chip geometry}
+Before facing a wager, let our cumulative payment be $u$ and the opponent's $v\ge u$. The visible pot $P=u+v$ and call price $c=v-u$ imply
+\[
+ u=(P-c)/2,\qquad v=(P+c)/2,\qquad P_{\rm matched}=P-c.
+\]
+A closing call buys showdown share $s$ for incremental value $s(P+c)-c$ relative to folding. Facing 9.5 BB into a visible pot of 17.5 BB requires $s>9.5/27=35.19\%$. A turn call can incur another wager, so the river formula alone cannot price it.
+
+The public server deals fresh 20,000-chip stacks with blinds of 50/100. Every settled hand enters the denominator, including an opponent fold before our first decision. We use the server's native \texttt{winnings} and reconstruct settlement from the action log and cards. Policy seeds reproduce our action draws. Slumbot does not supply the dealer seed or an opponent checkpoint identifier in these logs. \cite{slumbot}
+
+\parthead{sec:architektur}{From a server frame to a wager}
+Slumbot expresses a raise as the total contribution on the current street. The adapter reconstructs the next actor, street bets, total payments, outstanding price and legal raise bounds. It passes the native public history to the policy and rescales five numerical context features to the stack scale of the original network. A wager selected as a bet or raise is sent at its smallest legal size.
+
+\begin{center}\small\begin{tabular}{@{}p{.22\linewidth}p{.69\linewidth}@{}}\toprule
+Component & Role at the table\\\midrule
+Base policy & Cards, context, legal actions and seat produce five action logits.\\
+Specialist layers & Adjust preflop all-ins, selected re-raises and postflop actions on top of the base.\\
+Pot control & Redistribute probability within action pairs such as call and raise on the flop or turn.\\
+Guarded fold & Introduce a fold chance at specified weak-hand pressure points.\\
+Raise control & Reallocate some raise probability to a call at one public capital threshold per hand.\\
+Execution & Sample from the resulting legal distribution and save its probabilities and wire action.\\\bottomrule
+\end{tabular}\end{center}
+
+Seven card slots each carry four suit and thirteen rank indicators. Five state scalars, four street flags, five legality flags and two seat flags give $7(4+13)+5+4+5+2=135$ inputs. The ReLU base network has widths 128 and 64 and
+\[
+ (135+1)128+(128+1)64+(64+1)5=25{,}989
+\]
+parameters. Given legal set $A(I)$, the policy normalises the logits as
+\[
+ \pi_0(a\mid I)=\frac{\Ind\{a\in A(I)\}\exp(\ell_a)}
+                       {\sum_{b\in A(I)}\exp(\ell_b)} .
+\]
+The guarded fold layer adds twelve inputs, twelve tanh units and a scalar output, giving 169 fitted parameters and a calibrated offset. The raise-control layer has six fitted coefficients. The two turn filters in Part VI use that layer as their behavioural parent. This nesting provides a contemporaneous control for measuring changes to the strategy.
+
+\parthead{sec:farben}{Suit symmetry as a numerical check}
+Uniform equity is expected showdown share against a uniformly sampled legal opponent hand and runout. At the river the implementation evaluates all $\binom{45}{2}=990$ opponent holdings. On the flop and turn it uses 384 legal completions and a fixed random seed. For $Z\in\{0,\frac12,1\}$, an independent-draw upper bound for the Monte Carlo standard error is $\sqrt{1/(4\cdot384)}=0.0255$.
+
+Every permutation $\gamma$ of the four suit names preserves exact equity, $p(h,B)=p(\gamma h,\gamma B)$. With a finite simulated deck, removing different positions from the card array can map the same pseudo-random indices to different cards. An approximation error matters especially near the fold eligibility thresholds of 35\% and 50\%.
+
+\chart{farbsymmetrie}{.96}{Each vertical segment spans the 24 suit permutations of one hand. Dots are means. The 32 cases nearest the applicable threshold are shown; the full audit covers 128.}
+
+Starting at archive hand 7,001, we used the first 128 hands that met the flop or turn price conditions, one opportunity per hand, before filtering on equity or payout. Across 3,072 evaluations the median within-hand span was \FarbMedian{} percentage points and the largest was \FarbMax{}. Eligibility changed in \FarbWechsel{} of the 128 hands. Scores inside an eligible region can still change. The base network also receives suit indicators directly. This check concerns the equity computation at the eligibility boundary.
+
+\parthead{sec:fortschritt}{Development across successive cohorts}
+The project started with local opponent profiles and a Gongsta CFR opponent. An early policy-gradient update assigned a centred terminal result to sampled actions along the hand. Several raises and a late fold could consequently receive the same sign. Later versions price interventions from the node at which chips can still be saved.
+
+\chart{kohorten}{.98}{Absolute returns in separate historical cohorts. Error bars are pointwise hand-level intervals. The 1,000-hand entries are candidate arms from different ABBA experiments. The new controlled trial is reported separately in Section~\ref{sec:newlive}.}
+
+The targeted policy lost 4,338 BB over 2,000 hands, or $-216.90$ bb/100. It won 1,323 hands averaging 8.37 BB and lost 653 averaging 23.59 BB. The synthetic fold head returned $-70.90$ bb/100 in a later 1,500-hand series. The pot-control checkpoint played an initial 2,000 hands at $-67.425$ bb/100 and a subsequent 10,000-hand archive at $-110.30$. When pooling that single checkpoint each deal must receive the same weight:
+\[
+ \hat\mu_{\rm pooled}
+ =\frac{2{,}000(-67.425)+10{,}000(-110.30)}{12{,}000}
+ =-103.1542\unitrate .
+\]
+An arithmetic mean of the two reported rates would give five times as much weight per deal to the shorter series. Pooling different checkpoints would describe a mixture of policies. Hand-level volatility fell from 29.73 BB for the targeted policy to 19.70 BB in the pot-control archive. Lower volatility makes the mean easier to estimate. The changing model, dates and cards still prevent a causal reading of the sequence.
+
+\parthead{sec:zeit}{Stability of the pot-control reference}
+Only one of twenty consecutive 500-hand blocks was profitable in the 10,000-hand reference archive. The two halves returned $-103.15$ and $-117.45$ bb/100. The standard deviation across blocks was 98.30 bb/100. With $t_{19,.975}=2.093$, the interval half-width is $2.093(98.30)/\sqrt{20}=46.00$ bb/100. Removing the worst block leaves $-96.86$ bb/100.
+
+\chart{verlauf-archiv}{.95}{Reference policy in deal order. Drawdown is measured from the highest preceding cumulative total, including the starting point. The largest decline was 11,353 BB between hands 237 and 9,648. Stacks reset every hand.}
+
+Six 500-hand blocks met the subsequent loss-mining threshold of $-150$ bb/100. Their 3,000 hands lost 6,696.5 BB, or 60.71\% of the total net loss. Their rate was $-223.22$ bb/100. The other fourteen blocks returned $-61.91$. Weighting by hand count recovers the archive mean:
+\[
+ 0.30(-223.2167)+0.70(-61.9071)=-110.30\unitrate .
+\]
+Membership of a bad block is only known after later hands settle. Using those blocks for discovery supplies rare examples. Training or evaluating solely on them would distort both the frequency and sign of an ordinary continuation.
+
+\parthead{sec:risiko}{Where the reference lost chips}
+The reference won 56.27\% of its hands and split another 129. The mean winning hand was 6.12 BB, the mean losing hand 10.72 BB. The difference in magnitude explains the negative rate:
+\[
+ 100\left[\frac{5{,}627}{10{,}000}(6.12129)
+           -\frac{4{,}244}{10{,}000}(10.71501)\right]\simeq-110.30\unitrate .
+\]
+For final matched-pot class $g$, define an additive contribution to return and a share of the centred sum of squares:
+\[
+ C_g=\frac{100}{n}\sum_{i:G_i=g}X_i,\qquad
+ V_g=\frac{\sum_{i:G_i=g}(X_i-\bar X)^2}{\sum_i(X_i-\bar X)^2}.
+\]
+\chart{risiko-archiv}{.97}{The four return contributions sum to the raw win rate. The right panel separates how often a pot size occurs from its contribution to variability.}
+
+In increasing size order, $C_g$ equals $+33.39,-17.04,-21.245,-105.405$ bb/100. Just 234 hands with a matched pot of at least 100 BB lost 10,540.5 BB and accounted for 80.74\% of the squared variation. This decomposition uses the full-sample mean and includes between-group differences. The end pot depends on later actions. A deployable rule must replace that retrospective grouping with quantities already visible at the decision, such as $u<20\le u+c$.
+
+\parthead{sec:wert}{Pricing a fold on a realised hand}
+If $X_i$ is the settled hand net and $u_{it}$ our investment before the decision, an immediate fold gives $-u_{it}$ from the start of the hand. Its realised incremental value is
+\begin{equation}
+ D_{it}=-u_{it}-X_i . \label{eq:delta}
+\end{equation}
+This subtracts sunk chips before assigning credit. A hand that ends in a loss can still contain a continuation worth more than a fold at a particular decision.
+
+\casehand{ARCHIVE 7,642}{$8\spadesuit\,6\spadesuit$ on $9\spadesuit\,4\diamondsuit\,4\clubsuit\,J\spadesuit$}
+Our agent has invested 10 BB and faces 71 BB on the turn. It raises and gets called. The $3\spadesuit$ completes a flush against $J\diamondsuit4\spadesuit$, a full house. A turn fold would have changed $-200$ BB to $-10$ BB. Thus $D=+190$ BB. A separate eligible flop decision lies on the same line; both savings cannot be realised in full.
+
+\casehand{ARCHIVE 7,673}{$8\diamondsuit\,6\heartsuit$ on $Q\diamondsuit\,9\spadesuit\,2\diamondsuit\,7\heartsuit$}
+Our investment is 9 BB and the turn price is 27 BB. Our raise gets called, then Slumbot folds to a later wager. The result is $+63$ BB. Folding the turn would have cost $D=-9-63=-72$ BB relative to play. A weak holding facing pressure can therefore be evidence for preserving a bluff.
+
+\subhead{From a realised label to a decision rule}
+At a single opportunity, a ten-percentage-point increase in fold chance would gain 19 BB on the first example and forgo 7.2 BB on the second. Before the turn, the policy needs $\E[D\mid I,\text{reference reached }I]$. Revealed opponent cards can help settle and explain a training label. Allowing them into features would invalidate both examples as tests of play.
+
+\parthead{sec:stopp}{The fold intervention as a stopping time}
+At an eligible node the learned head inserts a fold with chance $q_t$. Given the preceding policy $\pi_0$,
+\begin{equation}
+ \pi_\theta(a\mid I_t)=(1-q_t)\pi_0(a\mid I_t)+q_t\Ind\{a=\mathrm{fold}\}.
+ \label{eq:mixture}
+\end{equation}
+A baseline fold probability of 0.25 and $q_t=0.40$ give a final fold probability of 0.55. The remaining call-to-raise odds are preserved. A played fold can have originated in either component.
+
+Consider a fixed reference trajectory with opportunities $1,\ldots,T$. Its survival probabilities are $S_1=1$ and $S_{t+1}=S_t(1-q_t)$. Integrating out the extra random draws gives
+\begin{align}
+ P(\tau=t\mid z)&=S_tq_t, & P(\tau>T\mid z)&=S_{T+1},\\
+ \widetilde X(z)&=S_{T+1}X(z)+\sum_{t=1}^T S_tq_t(-u_t),\\
+ \widetilde X(z)-X(z)&=\sum_{t=1}^T S_tq_tD_t . \label{eq:stopping}
+\end{align}
+The weights telescope because $S_tq_t=S_t-S_{t+1}$. With $q_1=0.5,q_2=0.25,D_1=80,D_2=10$, the gain is $40+0.5(0.25)(10)=41.25$ BB. The second opportunity only exists if the first extra fold was skipped.
+
+\subhead{Which trajectories identify the effect?}
+Until an inserted fold, two policies can share cards, reference actions and Slumbot's responses. After that fold the alternative payoff is known. Reference hands therefore identify this one-directional change when the conditional environment is shared. Adaptation of the opponent across hands can violate that assumption. On a hand already folded by the candidate, a hypothetical later raise response is missing. This is why the replay analyses use hands actually played by the relevant reference policy.

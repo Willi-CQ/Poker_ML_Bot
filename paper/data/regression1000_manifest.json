@@ -1,0 +1,20 @@
+{
+  "candidate": "82a932c435e8866ef7b2c48da6ad44de3ca1ae7a6084cd4dd1f1c063ba6362f0",
+  "controls": "ae7f471a207e049f00e34dca9db6c6bafcb3198aa5a2183582782a6175983b78",
+  "previous": "2ef2d8f64629eb83f3408ce89aaac582156ff9a2dc79a4640637d1c0c44c1abf",
+  "previous_trial": "44b5656648294847a81b019cb9cf50b90cc401ac376f0ca3372421f70eaab5fe",
+  "hands": 1000,
+  "first_seed": 5900000,
+  "block": 100,
+  "runner": "e7a1e32c790e9a8739e1ac9d2cb03fba7167d76c99249727a650ffc09712cd20",
+  "policy": "793cbc20e205324521a3ae078aadf692866e8eacca2ecbf4d3731fa4837f1e7f",
+  "design": "Play every deal with the actual sealed weighted policy. No updates or early stopping. Report realized BB/100, net BB and a two-sided 95% t interval on ten 100-deal block sums.",
+  "primary": [
+    "weighted_vs_previous",
+    "weighted_vs_raw"
+  ],
+  "estimator": "A proposed first minimum raise is retained with probability 1-f_weighted (at least 0.2). For each played first minimum raise use (f_weighted-f_control)/(1-f_weighted) times (exact closing-call payoff minus observed raise continuation). All other deals contribute zero.",
+  "inference": "Two-sided familywise 95% Bonferroni t intervals across the two primary contrasts on ten blocks. Negative upper limit vs previous indicates regression, positive lower limit vs raw indicates benefit specifically from weighting. An interval spanning zero leaves direction unresolved. Also report nominal 95% vs minimum and price coverage at 50+ BB.",
+  "pooled": "Secondary descriptive 4,000-deal contrast. Weight the previous parent-dealt estimate by 3/4 and the new deployment by 1/4. Use stratified block variances, Welch degrees of freedom and the same multiplicity correction for the primary pair. The first result motivated this repeat.",
+  "integrity": "Replay all actions, legal wire amounts and settlements. Compare probabilities with the frozen parent on every public decision, allowing only the registered first river raise-to-call shift."
+}

@@ -1,0 +1,7 @@
+{
+  "cohort": "slumbot-guarded-5000-3500000",
+  "status": "Secondary replay designed during collection and before inspecting prospective payouts.",
+  "policy": "Insert a fold with probability 0.20 at the first eligible learned-gate opportunity; otherwise follow the frozen candidate for the remainder of the hand.",
+  "estimator": "0.20 times fold-minus-actual at the first opportunity, zero on absent opportunities. Average over all 5000 hands with a paired t interval using ten contiguous 500-hand blocks.",
+  "diagnostic": "Decompose positive and negative contributions by the street of that first opportunity and count losses of at least 50 BB with and without any opportunity."
+}

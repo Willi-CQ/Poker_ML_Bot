@@ -1,0 +1,4413 @@
+{
+  "archive": {
+    "hands": 10000,
+    "seed": 3100000,
+    "block_hands": 500,
+    "stack_bb": 200,
+    "primary": "net unadjusted bb/100 over all new deals",
+    "candidate_sha256": "d0f7ef174c7498d23bacd4e9624c3a4ed6bdd2e51f22e393eee9272d523ee485",
+    "parent_sha256": "6e19bc8fc827eecfd16c34af3de21a9c985ba011e06375aa4b5a9bdcb601e8a3",
+    "probes": [
+      "fold_weak_offsuit_first_reraise",
+      "check_back_first_river",
+      "suppress_first_expensive_river_raise",
+      "favor_first_flop_turn_check",
+      "favor_first_flop_turn_call"
+    ],
+    "flop_turn_odds_multiplier": 4,
+    "familywise_alpha": 0.05,
+    "halves": [
+      {
+        "hands": 5000,
+        "bb100": -103.15,
+        "ci95": [
+          -159.37587541477706,
+          -46.92412458522294
+        ]
+      },
+      {
+        "hands": 5000,
+        "bb100": -117.45,
+        "ci95": [
+          -170.37892990344076,
+          -64.52107009655924
+        ]
+      }
+    ],
+    "request_interval_seconds": 0.2,
+    "raw": {
+      "hands": 10000,
+      "bb100": -110.3,
+      "ci95": [
+        -148.90797492071226,
+        -71.69202507928773
+      ]
+    },
+    "net_bb": -11030.0,
+    "block_ci95": [
+      -156.30404073422713,
+      -64.29595926577286
+    ],
+    "blocks_bb100": [
+      -13.6,
+      -30.8,
+      -158.2,
+      -125.2,
+      -33.2,
+      -106.6,
+      -155.8,
+      -75.6,
+      -365.7,
+      33.2,
+      -145.9,
+      -69.6,
+      -98.9,
+      -172.9,
+      -297.4,
+      -122.6,
+      -7.7,
+      -189.3,
+      -27.0,
+      -43.2
+    ],
+    "positive_blocks": 1,
+    "stack_losses": 30,
+    "stack_wins": 5,
+    "seats": {
+      "big_blind": 5000,
+      "button_sb": 5000
+    },
+    "server_baseline": {
+      "hands": 10000,
+      "bb100": -103.86,
+      "ci95": [
+        -147.46951617204368,
+        -60.250483827956316
+      ]
+    },
+    "attribution": {
+      "position": {
+        "big_blind": {
+          "hands": 5000,
+          "net_bb": -4229.0,
+          "contribution_bb100": -42.29,
+          "conditional": {
+            "hands": 5000,
+            "bb100": -84.58,
+            "ci95": [
+              -140.63261502451576,
+              -28.527384975484246
+            ]
+          }
+        },
+        "button_sb": {
+          "hands": 5000,
+          "net_bb": -6801.0,
+          "contribution_bb100": -68.01,
+          "conditional": {
+            "hands": 5000,
+            "bb100": -136.02,
+            "ci95": [
+              -189.12354874591483,
+              -82.91645125408517
+            ]
+          }
+        }
+      },
+      "ending": {
+        "hero_fold": {
+          "hands": 2398,
+          "net_bb": -16900.0,
+          "contribution_bb100": -169.0,
+          "conditional": {
+            "hands": 2398,
+            "bb100": -704.7539616346955,
+            "ci95": [
+              -769.8422318646836,
+              -639.6656914047074
+            ]
+          }
+        },
+        "opponent_fold": {
+          "hands": 4305,
+          "net_bb": 20312.0,
+          "contribution_bb100": 203.12,
+          "conditional": {
+            "hands": 4305,
+            "bb100": 471.82346109175376,
+            "ci95": [
+              444.2215710063071,
+              499.4253511772004
+            ]
+          }
+        },
+        "showdown": {
+          "hands": 3297,
+          "net_bb": -14442.0,
+          "contribution_bb100": -144.42,
+          "conditional": {
+            "hands": 3297,
+            "bb100": -438.0345768880801,
+            "ci95": [
+              -534.1330205195882,
+              -341.936133256572
+            ]
+          }
+        }
+      },
+      "last_betting_street": {
+        "flop": {
+          "hands": 2265,
+          "net_bb": 3443.0,
+          "contribution_bb100": 34.43,
+          "conditional": {
+            "hands": 2265,
+            "bb100": 152.00883002207505,
+            "ci95": [
+              107.10247118038197,
+              196.91518886376812
+            ]
+          }
+        },
+        "preflop": {
+          "hands": 2123,
+          "net_bb": -812.0,
+          "contribution_bb100": -8.12,
+          "conditional": {
+            "hands": 2123,
+            "bb100": -38.247762600094205,
+            "ci95": [
+              -50.329804204510815,
+              -26.165720995677596
+            ]
+          }
+        },
+        "river": {
+          "hands": 4408,
+          "net_bb": -14404.5,
+          "contribution_bb100": -144.045,
+          "conditional": {
+            "hands": 4408,
+            "bb100": -326.78085299455535,
+            "ci95": [
+              -399.87548727968647,
+              -253.6862187094242
+            ]
+          }
+        },
+        "turn": {
+          "hands": 1204,
+          "net_bb": 743.5,
+          "contribution_bb100": 7.435,
+          "conditional": {
+            "hands": 1204,
+            "bb100": 61.75249169435216,
+            "ci95": [
+              -88.46198512380076,
+              211.96696851250508
+            ]
+          }
+        }
+      },
+      "first_matched_40bb": {
+        "flop/hero_call": {
+          "hands": 12,
+          "net_bb": -383.0,
+          "contribution_bb100": -3.83,
+          "conditional": {
+            "hands": 12,
+            "bb100": -3191.6666666666665,
+            "ci95": [
+              -9283.3431281271,
+              2900.009794793767
+            ]
+          }
+        },
+        "flop/hero_raise": {
+          "hands": 43,
+          "net_bb": -1856.5,
+          "contribution_bb100": -18.565,
+          "conditional": {
+            "hands": 43,
+            "bb100": -4317.441860465116,
+            "ci95": [
+              -7427.740901978097,
+              -1207.1428189521362
+            ]
+          }
+        },
+        "flop/slumbot_call": {
+          "hands": 54,
+          "net_bb": -1507.0,
+          "contribution_bb100": -15.07,
+          "conditional": {
+            "hands": 54,
+            "bb100": -2790.740740740741,
+            "ci95": [
+              -5158.843567074899,
+              -422.6379144065827
+            ]
+          }
+        },
+        "flop/slumbot_raise": {
+          "hands": 4,
+          "net_bb": -293.0,
+          "contribution_bb100": -2.93,
+          "conditional": {
+            "hands": 4,
+            "bb100": -7325.0,
+            "ci95": [
+              -20127.00998541505,
+              5477.00998541505
+            ]
+          }
+        },
+        "preflop/hero_call": {
+          "hands": 1,
+          "net_bb": -54.0,
+          "contribution_bb100": -0.54,
+          "conditional": {
+            "hands": 1,
+            "bb100": -5400.0,
+            "ci95": null
+          }
+        },
+        "preflop/slumbot_call": {
+          "hands": 11,
+          "net_bb": 18.0,
+          "contribution_bb100": 0.18,
+          "conditional": {
+            "hands": 11,
+            "bb100": 163.63636363636363,
+            "ci95": [
+              -6025.929138944879,
+              6353.201866217607
+            ]
+          }
+        },
+        "preflop/slumbot_raise": {
+          "hands": 1,
+          "net_bb": -33.0,
+          "contribution_bb100": -0.33,
+          "conditional": {
+            "hands": 1,
+            "bb100": -3300.0,
+            "ci95": null
+          }
+        },
+        "river/hero_call": {
+          "hands": 46,
+          "net_bb": -892.5,
+          "contribution_bb100": -8.925,
+          "conditional": {
+            "hands": 46,
+            "bb100": -1940.2173913043478,
+            "ci95": [
+              -3007.958063606956,
+              -872.4767190017399
+            ]
+          }
+        },
+        "river/hero_raise": {
+          "hands": 103,
+          "net_bb": -1529.5,
+          "contribution_bb100": -15.295,
+          "conditional": {
+            "hands": 103,
+            "bb100": -1484.9514563106795,
+            "ci95": [
+              -3053.60709822679,
+              83.70418560543135
+            ]
+          }
+        },
+        "river/slumbot_call": {
+          "hands": 109,
+          "net_bb": -1060.0,
+          "contribution_bb100": -10.6,
+          "conditional": {
+            "hands": 109,
+            "bb100": -972.4770642201835,
+            "ci95": [
+              -1376.931889107456,
+              -568.0222393329109
+            ]
+          }
+        },
+        "river/slumbot_raise": {
+          "hands": 19,
+          "net_bb": -1217.0,
+          "contribution_bb100": -12.17,
+          "conditional": {
+            "hands": 19,
+            "bb100": -6405.263157894737,
+            "ci95": [
+              -10592.971133390052,
+              -2217.555182399421
+            ]
+          }
+        },
+        "turn/hero_call": {
+          "hands": 46,
+          "net_bb": -1397.5,
+          "contribution_bb100": -13.975,
+          "conditional": {
+            "hands": 46,
+            "bb100": -3038.0434782608695,
+            "ci95": [
+              -4427.754426781059,
+              -1648.3325297406805
+            ]
+          }
+        },
+        "turn/hero_raise": {
+          "hands": 118,
+          "net_bb": -2461.5,
+          "contribution_bb100": -24.615,
+          "conditional": {
+            "hands": 118,
+            "bb100": -2086.0169491525426,
+            "ci95": [
+              -3544.3629830073296,
+              -627.6709152977558
+            ]
+          }
+        },
+        "turn/slumbot_call": {
+          "hands": 90,
+          "net_bb": -257.5,
+          "contribution_bb100": -2.575,
+          "conditional": {
+            "hands": 90,
+            "bb100": -286.1111111111111,
+            "ci95": [
+              -1106.4078630508534,
+              534.1856408286311
+            ]
+          }
+        },
+        "turn/slumbot_raise": {
+          "hands": 8,
+          "net_bb": 259.0,
+          "contribution_bb100": 2.59,
+          "conditional": {
+            "hands": 8,
+            "bb100": 3237.5,
+            "ci95": [
+              -2290.4405975462496,
+              8765.44059754625
+            ]
+          }
+        },
+        "under_40bb": {
+          "hands": 9335,
+          "net_bb": 1635.0,
+          "contribution_bb100": 16.35,
+          "conditional": {
+            "hands": 9335,
+            "bb100": 17.51472951258704,
+            "ci95": [
+              5.170966791801424,
+              29.85849223337265
+            ]
+          }
+        }
+      },
+      "preflop_line": {
+        "four_bet_plus": {
+          "hands": 287,
+          "net_bb": -2673.0,
+          "contribution_bb100": -26.73,
+          "conditional": {
+            "hands": 287,
+            "bb100": -931.3588850174216,
+            "ci95": [
+              -1584.9549090227124,
+              -277.7628610121309
+            ]
+          }
+        },
+        "limped": {
+          "hands": 4,
+          "net_bb": 3.0,
+          "contribution_bb100": 0.03,
+          "conditional": {
+            "hands": 4,
+            "bb100": 75.0,
+            "ci95": [
+              -156.5649656863778,
+              306.56496568637783
+            ]
+          }
+        },
+        "preflop_fold": {
+          "hands": 2123,
+          "net_bb": -812.0,
+          "contribution_bb100": -8.12,
+          "conditional": {
+            "hands": 2123,
+            "bb100": -38.247762600094205,
+            "ci95": [
+              -50.329804204510815,
+              -26.165720995677596
+            ]
+          }
+        },
+        "single_raise": {
+          "hands": 6653,
+          "net_bb": -7043.5,
+          "contribution_bb100": -70.435,
+          "conditional": {
+            "hands": 6653,
+            "bb100": -105.86953254171051,
+            "ci95": [
+              -148.73383380413617,
+              -63.00523127928486
+            ]
+          }
+        },
+        "three_bet": {
+          "hands": 933,
+          "net_bb": -504.5,
+          "contribution_bb100": -5.045,
+          "conditional": {
+            "hands": 933,
+            "bb100": -54.07288317256163,
+            "ci95": [
+              -243.5206825998782,
+              135.37491625475494
+            ]
+          }
+        }
+      },
+      "matched_terminal_pot_bb": {
+        "10-<40": {
+          "hands": 3528,
+          "net_bb": -1704.0,
+          "contribution_bb100": -17.04,
+          "conditional": {
+            "hands": 3528,
+            "bb100": -48.29931972789116,
+            "ci95": [
+              -79.0370216508312,
+              -17.561617804951105
+            ]
+          }
+        },
+        "40-<100": {
+          "hands": 431,
+          "net_bb": -2124.5,
+          "contribution_bb100": -21.245,
+          "conditional": {
+            "hands": 431,
+            "bb100": -492.92343387471,
+            "ci95": [
+              -773.6159072561345,
+              -212.23096049328552
+            ]
+          }
+        },
+        "<10": {
+          "hands": 5807,
+          "net_bb": 3339.0,
+          "contribution_bb100": 33.39,
+          "conditional": {
+            "hands": 5807,
+            "bb100": 57.49956948510418,
+            "ci95": [
+              50.997310915052104,
+              64.00182805515627
+            ]
+          }
+        },
+        ">=100": {
+          "hands": 234,
+          "net_bb": -10540.5,
+          "contribution_bb100": -105.405,
+          "conditional": {
+            "hands": 234,
+            "bb100": -4504.48717948718,
+            "ci95": [
+              -5878.8080934996015,
+              -3130.166265474758
+            ]
+          }
+        }
+      },
+      "river_entry_bb": {
+        "10-<40": {
+          "hands": 1551,
+          "net_bb": -6970.0,
+          "contribution_bb100": -69.7,
+          "conditional": {
+            "hands": 1551,
+            "bb100": -449.38749194068345,
+            "ci95": [
+              -578.7986544073012,
+              -319.9763294740657
+            ]
+          }
+        },
+        "40-<100": {
+          "hands": 186,
+          "net_bb": -2283.0,
+          "contribution_bb100": -22.83,
+          "conditional": {
+            "hands": 186,
+            "bb100": -1227.4193548387098,
+            "ci95": [
+              -1892.7571357244915,
+              -562.0815739529281
+            ]
+          }
+        },
+        "<10": {
+          "hands": 2596,
+          "net_bb": -2349.5,
+          "contribution_bb100": -23.495,
+          "conditional": {
+            "hands": 2596,
+            "bb100": -90.50462249614792,
+            "ci95": [
+              -127.10753930510364,
+              -53.90170568719219
+            ]
+          }
+        },
+        ">=100": {
+          "hands": 75,
+          "net_bb": -2802.0,
+          "contribution_bb100": -28.02,
+          "conditional": {
+            "hands": 75,
+            "bb100": -3736.0,
+            "ci95": [
+              -6236.312422585813,
+              -1235.6875774141872
+            ]
+          }
+        },
+        "no_river_action": {
+          "hands": 5592,
+          "net_bb": 3374.5,
+          "contribution_bb100": 33.745,
+          "conditional": {
+            "hands": 5592,
+            "bb100": 60.34513590844063,
+            "ci95": [
+              22.901782713852917,
+              97.78848910302835
+            ]
+          }
+        }
+      },
+      "first_expensive_river": {
+        "call": {
+          "hands": 83,
+          "net_bb": -2872.5,
+          "contribution_bb100": -28.725,
+          "conditional": {
+            "hands": 83,
+            "bb100": -3460.843373493976,
+            "ci95": [
+              -5386.844653504818,
+              -1534.8420934831338
+            ]
+          }
+        },
+        "fold": {
+          "hands": 425,
+          "net_bb": -6027.0,
+          "contribution_bb100": -60.27,
+          "conditional": {
+            "hands": 425,
+            "bb100": -1418.1176470588234,
+            "ci95": [
+              -1568.212546861378,
+              -1268.0227472562688
+            ]
+          }
+        },
+        "none": {
+          "hands": 9344,
+          "net_bb": -68.5,
+          "contribution_bb100": -0.685,
+          "conditional": {
+            "hands": 9344,
+            "bb100": -0.7330907534246576,
+            "ci95": [
+              -29.4781800020028,
+              28.011998495153485
+            ]
+          }
+        },
+        "raise": {
+          "hands": 148,
+          "net_bb": -2062.0,
+          "contribution_bb100": -20.62,
+          "conditional": {
+            "hands": 148,
+            "bb100": -1393.2432432432433,
+            "ci95": [
+              -2746.8505411051206,
+              -39.63594538136613
+            ]
+          }
+        }
+      }
+    },
+    "confirmed_probes": {
+      "fold_weak_offsuit_first_reraise": {
+        "hands": 10000,
+        "bb100": 2.87,
+        "ci95": [
+          -6.6493136562330255,
+          12.389313656233025
+        ],
+        "reached": 774,
+        "actions": {
+          "fold": 581,
+          "call": 67,
+          "raise": 126
+        },
+        "block_adjusted_interval": [
+          -13.648720376548468,
+          19.38872037654847
+        ],
+        "halves_bb100": [
+          8.14,
+          -2.4
+        ],
+        "estimator": "terminal counterfactual",
+        "estimated_winrate_with_change": {
+          "hands": 10000,
+          "bb100": -107.43,
+          "ci95": [
+            -144.84477873798556,
+            -70.01522126201444
+          ]
+        }
+      },
+      "check_back_first_river": {
+        "hands": 10000,
+        "bb100": 0.76,
+        "ci95": [
+          -9.694241521304287,
+          11.214241521304286
+        ],
+        "reached": 1516,
+        "actions": {
+          "bet": 1055,
+          "check": 461
+        },
+        "block_adjusted_interval": [
+          -13.734632947935783,
+          15.254632947935782
+        ],
+        "halves_bb100": [
+          1.41,
+          0.11
+        ],
+        "estimator": "terminal counterfactual",
+        "estimated_winrate_with_change": {
+          "hands": 10000,
+          "bb100": -109.54,
+          "ci95": [
+            -146.7902998617155,
+            -72.2897001382845
+          ]
+        }
+      },
+      "suppress_first_expensive_river_raise": {
+        "hands": 10000,
+        "bb100": 14.424008563247275,
+        "ci95": [
+          1.9446413926815662,
+          26.903375733812986
+        ],
+        "reached": 610,
+        "actions": {
+          "raise": 148,
+          "fold": 395,
+          "call": 67
+        },
+        "block_adjusted_interval": [
+          -7.161823600365073,
+          36.00984072685962
+        ],
+        "halves_bb100": [
+          11.562433910664884,
+          17.285583215829668
+        ],
+        "estimator": "terminal counterfactual",
+        "estimated_winrate_with_change": {
+          "hands": 10000,
+          "bb100": -95.87599143675273,
+          "ci95": [
+            -130.45964818287763,
+            -61.29233469062784
+          ]
+        }
+      },
+      "favor_first_flop_turn_check": {
+        "hands": 10000,
+        "bb100": 1.8626432754788926,
+        "ci95": [
+          -8.867266038752524,
+          12.59255258971031
+        ],
+        "reached": 479,
+        "actions": {
+          "bet": 396,
+          "check": 83
+        },
+        "mean_probability_shift": 0.2547152350649573,
+        "block_adjusted_interval": [
+          -13.973508949988407,
+          17.698795500946193
+        ],
+        "halves_bb100": [
+          -3.7940209148877257,
+          7.519307465845511
+        ],
+        "estimator": "randomized odds tilt",
+        "estimated_winrate_with_change": {
+          "hands": 10000,
+          "bb100": -108.43735672452111,
+          "ci95": [
+            -148.090453882566,
+            -68.78425956647621
+          ]
+        }
+      },
+      "favor_first_flop_turn_call": {
+        "hands": 10000,
+        "bb100": 1.2588068377481454,
+        "ci95": [
+          -15.101743430566604,
+          17.619357106062896
+        ],
+        "reached": 1351,
+        "actions": {
+          "raise": 827,
+          "fold": 286,
+          "call": 238
+        },
+        "mean_probability_shift": 0.192350708817367,
+        "block_adjusted_interval": [
+          -20.209973991978078,
+          22.72758766747437
+        ],
+        "halves_bb100": [
+          10.496461647985381,
+          -7.978847972489092
+        ],
+        "estimator": "randomized odds tilt",
+        "estimated_winrate_with_change": {
+          "hands": 10000,
+          "bb100": -109.04119316225186,
+          "ci95": [
+            -146.47720548721443,
+            -71.60518083728928
+          ]
+        }
+      },
+      "flat_first_small_river_raise": {
+        "hands": 10000,
+        "bb100": 5.78,
+        "ci95": [
+          -2.6386515546407923,
+          14.198651554640794
+        ],
+        "reached": 860,
+        "actions": {
+          "call": 200,
+          "fold": 187,
+          "raise": 473
+        },
+        "block_adjusted_interval": [
+          -5.724420794530494,
+          17.284420794530494
+        ],
+        "halves_bb100": [
+          6.17,
+          5.39
+        ],
+        "estimator": "terminal counterfactual",
+        "estimated_winrate_with_change": {
+          "hands": 10000,
+          "bb100": -104.52,
+          "ci95": [
+            -142.03915378453524,
+            -67.00084621546473
+          ]
+        }
+      }
+    },
+    "river_diagnostics": {
+      "first_faced_bet_by_price": {
+        "ge10bb": {
+          "spots": 656,
+          "actions": {
+            "call": 83,
+            "raise": 148,
+            "fold": 425
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 425,
+              "call_minus_fold_bb": -11208.5,
+              "call_minus_fold_bb_per_spot": -26.37294117647059
+            },
+            "call": {
+              "actions": 83,
+              "call_minus_fold_bb": -633.5,
+              "call_minus_fold_bb_per_spot": -7.632530120481928
+            }
+          },
+          "pot_weighted_showdown_share": 0.1901678798706572,
+          "pot_weighted_breakeven": 0.34737253975519367,
+          "mean_call_vs_fold_bb": -16.23018292682927,
+          "ci95_bb_per_spot": [
+            -20.655039393149043,
+            -11.805326460509495
+          ],
+          "max_price_to_previous_pot": 4.5,
+          "above_previous_training_max": 1
+        },
+        "ge10bb/facing_bet": {
+          "spots": 244,
+          "actions": {
+            "call": 42,
+            "raise": 64,
+            "fold": 138
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 138,
+              "call_minus_fold_bb": -3326.0,
+              "call_minus_fold_bb_per_spot": -24.10144927536232
+            },
+            "call": {
+              "actions": 42,
+              "call_minus_fold_bb": 190.5,
+              "call_minus_fold_bb_per_spot": 4.535714285714286
+            }
+          },
+          "pot_weighted_showdown_share": 0.23204756822686384,
+          "pot_weighted_breakeven": 0.3031902729074554,
+          "mean_call_vs_fold_bb": -7.649590163934426,
+          "ci95_bb_per_spot": [
+            -15.422425757750723,
+            0.12324542988187215
+          ],
+          "max_price_to_previous_pot": 3.3461538461538463,
+          "above_previous_training_max": 0
+        },
+        "ge10bb/facing_raise": {
+          "spots": 412,
+          "actions": {
+            "fold": 287,
+            "raise": 84,
+            "call": 41
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 287,
+              "call_minus_fold_bb": -7882.5,
+              "call_minus_fold_bb_per_spot": -27.465156794425088
+            },
+            "call": {
+              "actions": 41,
+              "call_minus_fold_bb": -824.0,
+              "call_minus_fold_bb_per_spot": -20.097560975609756
+            }
+          },
+          "pot_weighted_showdown_share": 0.16368610060013014,
+          "pot_weighted_breakeven": 0.3753103082596226,
+          "mean_call_vs_fold_bb": -21.311893203883496,
+          "ci95_bb_per_spot": [
+            -26.591905809826375,
+            -16.031880597940617
+          ],
+          "max_price_to_previous_pot": 4.5,
+          "above_previous_training_max": 1
+        },
+        "ge10bb/middle": {
+          "spots": 402,
+          "actions": {
+            "fold": 306,
+            "call": 56,
+            "raise": 40
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 306,
+              "call_minus_fold_bb": -7448.0,
+              "call_minus_fold_bb_per_spot": -24.339869281045754
+            },
+            "call": {
+              "actions": 56,
+              "call_minus_fold_bb": -285.5,
+              "call_minus_fold_bb_per_spot": -5.098214285714286
+            }
+          },
+          "pot_weighted_showdown_share": 0.16643199098845396,
+          "pot_weighted_breakeven": 0.35008917675772083,
+          "mean_call_vs_fold_bb": -19.46766169154229,
+          "ci95_bb_per_spot": [
+            -25.207059018366696,
+            -13.728264364717884
+          ],
+          "max_price_to_previous_pot": 4.045454545454546,
+          "above_previous_training_max": 0
+        },
+        "ge10bb/middle/other_preflop": {
+          "spots": 273,
+          "actions": {
+            "fold": 214,
+            "call": 34,
+            "raise": 25
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 214,
+              "call_minus_fold_bb": -6299.5,
+              "call_minus_fold_bb_per_spot": -29.436915887850468
+            },
+            "call": {
+              "actions": 34,
+              "call_minus_fold_bb": -347.5,
+              "call_minus_fold_bb_per_spot": -10.220588235294118
+            }
+          },
+          "pot_weighted_showdown_share": 0.10708887823939249,
+          "pot_weighted_breakeven": 0.36371511777933424,
+          "mean_call_vs_fold_bb": -25.5,
+          "ci95_bb_per_spot": [
+            -31.35521327955008,
+            -19.64478672044992
+          ],
+          "max_price_to_previous_pot": 4.045454545454546,
+          "above_previous_training_max": 0
+        },
+        "ge10bb/middle/reraised_preflop": {
+          "spots": 129,
+          "actions": {
+            "fold": 92,
+            "call": 22,
+            "raise": 15
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 92,
+              "call_minus_fold_bb": -1148.5,
+              "call_minus_fold_bb_per_spot": -12.483695652173912
+            },
+            "call": {
+              "actions": 22,
+              "call_minus_fold_bb": 62.0,
+              "call_minus_fold_bb_per_spot": 2.8181818181818183
+            }
+          },
+          "pot_weighted_showdown_share": 0.2703907006780756,
+          "pot_weighted_breakeven": 0.32621892153697124,
+          "mean_call_vs_fold_bb": -6.7015503875969,
+          "ci95_bb_per_spot": [
+            -19.359034491044223,
+            5.955933715850424
+          ],
+          "max_price_to_previous_pot": 3.5,
+          "above_previous_training_max": 0
+        },
+        "ge10bb/pot_ge40bb": {
+          "spots": 361,
+          "actions": {
+            "call": 50,
+            "raise": 83,
+            "fold": 228
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 228,
+              "call_minus_fold_bb": -9423.5,
+              "call_minus_fold_bb_per_spot": -41.33114035087719
+            },
+            "call": {
+              "actions": 50,
+              "call_minus_fold_bb": -701.5,
+              "call_minus_fold_bb_per_spot": -14.03
+            }
+          },
+          "pot_weighted_showdown_share": 0.16734719918336097,
+          "pot_weighted_breakeven": 0.3474817258790718,
+          "mean_call_vs_fold_bb": -27.373961218836566,
+          "ci95_bb_per_spot": [
+            -35.014121059000935,
+            -19.733801378672194
+          ],
+          "max_price_to_previous_pot": 4.5,
+          "above_previous_training_max": 1
+        },
+        "ge10bb/pot_lt40bb": {
+          "spots": 295,
+          "actions": {
+            "fold": 197,
+            "raise": 65,
+            "call": 33
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 197,
+              "call_minus_fold_bb": -1785.0,
+              "call_minus_fold_bb_per_spot": -9.060913705583756
+            },
+            "call": {
+              "actions": 33,
+              "call_minus_fold_bb": 68.0,
+              "call_minus_fold_bb_per_spot": 2.0606060606060606
+            }
+          },
+          "pot_weighted_showdown_share": 0.28745725831520047,
+          "pot_weighted_breakeven": 0.34690705626359963,
+          "mean_call_vs_fold_bb": -2.593220338983051,
+          "ci95_bb_per_spot": [
+            -4.855446658160757,
+            -0.33099401980534493
+          ],
+          "max_price_to_previous_pot": 2.2,
+          "above_previous_training_max": 0
+        },
+        "ge10bb/strong": {
+          "spots": 131,
+          "actions": {
+            "raise": 108,
+            "call": 23
+          },
+          "call_vs_fold_by_actual_move": {
+            "call": {
+              "actions": 23,
+              "call_minus_fold_bb": -371.0,
+              "call_minus_fold_bb_per_spot": -16.130434782608695
+            }
+          },
+          "pot_weighted_showdown_share": 0.4120227038183695,
+          "pot_weighted_breakeven": 0.3444641014300457,
+          "mean_call_vs_fold_bb": 6.9961832061068705,
+          "ci95_bb_per_spot": [
+            -4.343768921712158,
+            18.3361353339259
+          ],
+          "max_price_to_previous_pot": 4.5,
+          "above_previous_training_max": 1
+        },
+        "ge10bb/weak": {
+          "spots": 123,
+          "actions": {
+            "call": 4,
+            "fold": 119
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 119,
+              "call_minus_fold_bb": -3760.5,
+              "call_minus_fold_bb_per_spot": -31.600840336134453
+            },
+            "call": {
+              "actions": 4,
+              "call_minus_fold_bb": 23.0,
+              "call_minus_fold_bb_per_spot": 5.75
+            }
+          },
+          "pot_weighted_showdown_share": 0.017144341501428694,
+          "pot_weighted_breakeven": 0.34076543423673045,
+          "mean_call_vs_fold_bb": -30.38617886178862,
+          "ci95_bb_per_spot": [
+            -36.33157749847297,
+            -24.44078022510427
+          ],
+          "max_price_to_previous_pot": 3.55,
+          "above_previous_training_max": 0
+        },
+        "lt10bb": {
+          "spots": 860,
+          "actions": {
+            "call": 200,
+            "fold": 187,
+            "raise": 473
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 187,
+              "call_minus_fold_bb": -356.5,
+              "call_minus_fold_bb_per_spot": -1.9064171122994653
+            },
+            "call": {
+              "actions": 200,
+              "call_minus_fold_bb": 797.0,
+              "call_minus_fold_bb_per_spot": 3.985
+            }
+          },
+          "pot_weighted_showdown_share": 0.3087220371251785,
+          "pot_weighted_breakeven": 0.25095192765349833,
+          "mean_call_vs_fold_bb": 1.1290697674418604,
+          "ci95_bb_per_spot": [
+            0.45565886480302087,
+            1.8024806700807
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/facing_bet": {
+          "spots": 595,
+          "actions": {
+            "call": 145,
+            "fold": 113,
+            "raise": 337
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 113,
+              "call_minus_fold_bb": -2.0,
+              "call_minus_fold_bb_per_spot": -0.017699115044247787
+            },
+            "call": {
+              "actions": 145,
+              "call_minus_fold_bb": 606.0,
+              "call_minus_fold_bb_per_spot": 4.179310344827586
+            }
+          },
+          "pot_weighted_showdown_share": 0.35766806722689076,
+          "pot_weighted_breakeven": 0.21743697478991597,
+          "mean_call_vs_fold_bb": 2.4680672268907564,
+          "ci95_bb_per_spot": [
+            1.6828751712242442,
+            3.2532592825572686
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/facing_raise": {
+          "spots": 265,
+          "actions": {
+            "call": 55,
+            "fold": 74,
+            "raise": 136
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 74,
+              "call_minus_fold_bb": -354.5,
+              "call_minus_fold_bb_per_spot": -4.79054054054054
+            },
+            "call": {
+              "actions": 55,
+              "call_minus_fold_bb": 191.0,
+              "call_minus_fold_bb_per_spot": 3.4727272727272727
+            }
+          },
+          "pot_weighted_showdown_share": 0.22782512626262627,
+          "pot_weighted_breakeven": 0.30634469696969696,
+          "mean_call_vs_fold_bb": -1.8773584905660377,
+          "ci95_bb_per_spot": [
+            -3.0954727313638464,
+            -0.6592442497682289
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/middle": {
+          "spots": 520,
+          "actions": {
+            "call": 127,
+            "fold": 101,
+            "raise": 292
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 101,
+              "call_minus_fold_bb": -108.5,
+              "call_minus_fold_bb_per_spot": -1.0742574257425743
+            },
+            "call": {
+              "actions": 127,
+              "call_minus_fold_bb": 171.0,
+              "call_minus_fold_bb_per_spot": 1.3464566929133859
+            }
+          },
+          "pot_weighted_showdown_share": 0.2583889418493804,
+          "pot_weighted_breakeven": 0.255767397521449,
+          "mean_call_vs_fold_bb": 0.052884615384615384,
+          "ci95_bb_per_spot": [
+            -0.7939548252158797,
+            0.8997240559851105
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/pot_ge40bb": {
+          "spots": 13,
+          "actions": {
+            "raise": 7,
+            "fold": 2,
+            "call": 4
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 2,
+              "call_minus_fold_bb": 104.0,
+              "call_minus_fold_bb_per_spot": 52.0
+            },
+            "call": {
+              "actions": 4,
+              "call_minus_fold_bb": -22.0,
+              "call_minus_fold_bb_per_spot": -5.5
+            }
+          },
+          "pot_weighted_showdown_share": 0.3769230769230769,
+          "pot_weighted_breakeven": 0.1,
+          "mean_call_vs_fold_bb": 16.615384615384617,
+          "ci95_bb_per_spot": [
+            0.0859145252829343,
+            33.144854705486296
+          ],
+          "max_price_to_previous_pot": 0.20588235294117646,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/pot_lt40bb": {
+          "spots": 847,
+          "actions": {
+            "call": 196,
+            "fold": 185,
+            "raise": 466
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 185,
+              "call_minus_fold_bb": -460.5,
+              "call_minus_fold_bb_per_spot": -2.489189189189189
+            },
+            "call": {
+              "actions": 196,
+              "call_minus_fold_bb": 819.0,
+              "call_minus_fold_bb_per_spot": 4.178571428571428
+            }
+          },
+          "pot_weighted_showdown_share": 0.30540304467182433,
+          "pot_weighted_breakeven": 0.25829797853755926,
+          "mean_call_vs_fold_bb": 0.8913813459268005,
+          "ci95_bb_per_spot": [
+            0.2660301378221508,
+            1.5167325540314502
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/strong": {
+          "spots": 163,
+          "actions": {
+            "call": 64,
+            "fold": 6,
+            "raise": 93
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 6,
+              "call_minus_fold_bb": 73.5,
+              "call_minus_fold_bb_per_spot": 12.25
+            },
+            "call": {
+              "actions": 64,
+              "call_minus_fold_bb": 659.0,
+              "call_minus_fold_bb_per_spot": 10.296875
+            }
+          },
+          "pot_weighted_showdown_share": 0.7316729323308271,
+          "pot_weighted_breakeven": 0.23276942355889724,
+          "mean_call_vs_fold_bb": 9.769938650306749,
+          "ci95_bb_per_spot": [
+            8.232422377613478,
+            11.30745492300002
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        },
+        "lt10bb/weak": {
+          "spots": 177,
+          "actions": {
+            "fold": 80,
+            "raise": 88,
+            "call": 9
+          },
+          "call_vs_fold_by_actual_move": {
+            "fold": {
+              "actions": 80,
+              "call_minus_fold_bb": -321.5,
+              "call_minus_fold_bb_per_spot": -4.01875
+            },
+            "call": {
+              "actions": 9,
+              "call_minus_fold_bb": -33.0,
+              "call_minus_fold_bb_per_spot": -3.666666666666667
+            }
+          },
+          "pot_weighted_showdown_share": 0.045745361484325016,
+          "pot_weighted_breakeven": 0.2533589251439539,
+          "mean_call_vs_fold_bb": -3.6666666666666665,
+          "ci95_bb_per_spot": [
+            -4.345048523116571,
+            -2.9882848102167627
+          ],
+          "max_price_to_previous_pot": 1.1875,
+          "above_previous_training_max": 0
+        }
+      },
+      "first_raise_opportunity_played_as_raise": {
+        "ge10bb/all": {
+          "raises": 148,
+          "call_minus_raise_net_bb": 1186.0,
+          "bb100_over_all_hands": 11.86
+        },
+        "ge10bb/reply_call": {
+          "raises": 104,
+          "call_minus_raise_net_bb": 784.5,
+          "bb100_over_all_hands": 7.845
+        },
+        "ge10bb/reply_fold": {
+          "raises": 37,
+          "call_minus_raise_net_bb": -630.0,
+          "bb100_over_all_hands": -6.3
+        },
+        "ge10bb/reply_raise": {
+          "raises": 7,
+          "call_minus_raise_net_bb": 1031.5,
+          "bb100_over_all_hands": 10.315
+        },
+        "ge10bb/strength_middle": {
+          "raises": 40,
+          "call_minus_raise_net_bb": 313.0,
+          "bb100_over_all_hands": 3.13
+        },
+        "ge10bb/strength_strong": {
+          "raises": 108,
+          "call_minus_raise_net_bb": 873.0,
+          "bb100_over_all_hands": 8.73
+        },
+        "lt10bb/all": {
+          "raises": 473,
+          "call_minus_raise_net_bb": 578.0,
+          "bb100_over_all_hands": 5.78
+        },
+        "lt10bb/reply_call": {
+          "raises": 321,
+          "call_minus_raise_net_bb": 661.0,
+          "bb100_over_all_hands": 6.61
+        },
+        "lt10bb/reply_fold": {
+          "raises": 104,
+          "call_minus_raise_net_bb": -1274.5,
+          "bb100_over_all_hands": -12.745
+        },
+        "lt10bb/reply_raise": {
+          "raises": 48,
+          "call_minus_raise_net_bb": 1191.5,
+          "bb100_over_all_hands": 11.915
+        },
+        "lt10bb/strength_middle": {
+          "raises": 292,
+          "call_minus_raise_net_bb": 52.0,
+          "bb100_over_all_hands": 0.52
+        },
+        "lt10bb/strength_strong": {
+          "raises": 93,
+          "call_minus_raise_net_bb": 611.0,
+          "bb100_over_all_hands": 6.11
+        },
+        "lt10bb/strength_weak": {
+          "raises": 88,
+          "call_minus_raise_net_bb": -85.0,
+          "bb100_over_all_hands": -0.85
+        }
+      }
+    },
+    "exploratory_probes": {
+      "fold_low_offsuit_button_open": {
+        "hands": 10000,
+        "bb100": 7.88,
+        "ci95": [
+          -0.7114788509418224,
+          16.47147885094182
+        ],
+        "reached": 1290,
+        "actions": {
+          "raise": 1288,
+          "call": 2
+        },
+        "block_adjusted_interval": [
+          -5.765690457291055,
+          21.525690457291056
+        ],
+        "halves_bb100": [
+          7.82,
+          7.94
+        ],
+        "estimator": "terminal counterfactual"
+      },
+      "fold_low_offsuit_bb_vs_minopen": {
+        "hands": 10000,
+        "bb100": 19.455,
+        "ci95": [
+          5.9932322088782755,
+          32.91676779112172
+        ],
+        "reached": 1145,
+        "actions": {
+          "call": 950,
+          "fold": 172,
+          "raise": 23
+        },
+        "block_adjusted_interval": [
+          -0.4134511432816801,
+          39.32345114328167
+        ],
+        "halves_bb100": [
+          14.38,
+          24.53
+        ],
+        "estimator": "terminal counterfactual"
+      },
+      "fold_weak_draw_equity_flop_turn": {
+        "hands": 10000,
+        "bb100": 26.96,
+        "ci95": [
+          10.166979336484918,
+          43.75302066351509
+        ],
+        "reached": 859,
+        "actions": {
+          "raise": 545,
+          "fold": 182,
+          "call": 132
+        },
+        "block_adjusted_interval": [
+          3.57013293243169,
+          50.34986706756831
+        ],
+        "halves_bb100": [
+          15.22,
+          38.7
+        ],
+        "estimator": "terminal counterfactual"
+      },
+      "fold_weak_draw_equity_flop_turn_vs_raise": {
+        "hands": 10000,
+        "bb100": 25.74,
+        "ci95": [
+          9.545622667737359,
+          41.93437733226264
+        ],
+        "reached": 527,
+        "actions": {
+          "raise": 315,
+          "fold": 127,
+          "call": 85
+        },
+        "block_adjusted_interval": [
+          1.9920365831815197,
+          49.487963416818474
+        ],
+        "halves_bb100": [
+          14.62,
+          36.86
+        ],
+        "estimator": "terminal counterfactual"
+      },
+      "check_behind_river_below_80pct": {
+        "hands": 10000,
+        "bb100": 0.765,
+        "ci95": [
+          -7.837846814705917,
+          9.367846814705917
+        ],
+        "reached": 1196,
+        "actions": {
+          "bet": 843,
+          "check": 353
+        },
+        "block_adjusted_interval": [
+          -13.419097939842768,
+          14.949097939842769
+        ],
+        "halves_bb100": [
+          0.5,
+          1.03
+        ],
+        "estimator": "terminal counterfactual"
+      },
+      "flat_first_middle_river_raise": {
+        "hands": 10000,
+        "bb100": 2.485,
+        "ci95": [
+          -5.324559698717513,
+          10.294559698717514
+        ],
+        "reached": 862,
+        "actions": {
+          "call": 177,
+          "fold": 355,
+          "raise": 330
+        },
+        "block_adjusted_interval": [
+          -7.765582497304186,
+          12.735582497304184
+        ],
+        "halves_bb100": [
+          -1.03,
+          6.0
+        ],
+        "estimator": "terminal counterfactual"
+      },
+      "favor_first_oop_flop_turn_check": {
+        "hands": 10000,
+        "bb100": 2.854920738357045,
+        "ci95": [
+          -11.597554694442627,
+          17.307396171156718
+        ],
+        "reached": 697,
+        "actions": {
+          "bet": 606,
+          "check": 91
+        },
+        "mean_probability_shift": 0.23453126519786344,
+        "block_adjusted_interval": [
+          -17.532721794498755,
+          23.242563271212845
+        ],
+        "halves_bb100": [
+          -2.932568619202844,
+          8.642410095916935
+        ],
+        "estimator": "randomized odds tilt"
+      },
+      "favor_first_oop_river_check": {
+        "hands": 10000,
+        "bb100": 3.4137158674044703,
+        "ci95": [
+          -15.135710537493221,
+          21.96314227230216
+        ],
+        "reached": 2282,
+        "actions": {
+          "bet": 1806,
+          "check": 476
+        },
+        "mean_probability_shift": 0.29136452574599664,
+        "block_adjusted_interval": [
+          -27.064041388268375,
+          33.89147312307732
+        ],
+        "halves_bb100": [
+          -0.26355439168886474,
+          7.090986126497805
+        ],
+        "estimator": "randomized odds tilt"
+      }
+    },
+    "actions": {
+      "flop/facing/call": 257,
+      "flop/facing/fold": 407,
+      "flop/facing/raise": 1379,
+      "flop/free/bet": 5926,
+      "flop/free/check": 1524,
+      "preflop/facing/call": 3308,
+      "preflop/facing/fold": 1069,
+      "preflop/facing/raise": 6548,
+      "river/facing/call": 289,
+      "river/facing/fold": 613,
+      "river/facing/raise": 621,
+      "river/free/bet": 2861,
+      "river/free/check": 937,
+      "turn/facing/call": 277,
+      "turn/facing/fold": 309,
+      "turn/facing/raise": 918,
+      "turn/free/bet": 4050,
+      "turn/free/check": 949
+    },
+    "sizing": {
+      "bets_and_raises": 22303,
+      "minimum_size": 22303,
+      "median_postflop_bet_fraction": 0.16666666666666666
+    },
+    "recorded_river_actions": {
+      "ge10bb/call": {
+        "actions": 89,
+        "net_vs_alternative_bb": -1528.5
+      },
+      "ge10bb/fold": {
+        "actions": 426,
+        "net_vs_alternative_bb": 11371.5
+      },
+      "ge10bb/raise": {
+        "actions": 148,
+        "net_vs_alternative_bb": -1186.0
+      },
+      "lt10bb/call": {
+        "actions": 200,
+        "net_vs_alternative_bb": 797.0
+      },
+      "lt10bb/fold": {
+        "actions": 187,
+        "net_vs_alternative_bb": 356.5
+      },
+      "lt10bb/raise": {
+        "actions": 473,
+        "net_vs_alternative_bb": -578.0
+      }
+    },
+    "river_comparator": {
+      "raise": "call",
+      "fold": "call",
+      "call": "fold"
+    },
+    "hand_examples": {
+      "fold_weak_offsuit_first_reraise": {
+        "largest_positive": [
+          {
+            "hand": 4050,
+            "cards": [
+              "Qc",
+              "7d"
+            ],
+            "board_at_decision": [],
+            "opponent_at_settlement": [
+              "Qh",
+              "Qd"
+            ],
+            "position": "button_sb",
+            "pot_bb": 8.0,
+            "price_bb": 4.0,
+            "decision_line": "b200b600",
+            "actual_move": "call",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 198.0
+          },
+          {
+            "hand": 6326,
+            "cards": [
+              "Kc",
+              "3s"
+            ],
+            "board_at_decision": [],
+            "opponent_at_settlement": [
+              "5d",
+              "4d"
+            ],
+            "position": "button_sb",
+            "pot_bb": 8.0,
+            "price_bb": 4.0,
+            "decision_line": "b200b600",
+            "actual_move": "call",
+            "hand_net_bb": -137.0,
+            "estimated_delta_bb": 135.0
+          },
+          {
+            "hand": 8896,
+            "cards": [
+              "Kc",
+              "2h"
+            ],
+            "board_at_decision": [],
+            "opponent_at_settlement": [
+              "Js",
+              "Jh"
+            ],
+            "position": "button_sb",
+            "pot_bb": 8.0,
+            "price_bb": 4.0,
+            "decision_line": "b200b600",
+            "actual_move": "raise",
+            "hand_net_bb": -122.0,
+            "estimated_delta_bb": 120.0
+          }
+        ],
+        "largest_negative": [
+          {
+            "hand": 9877,
+            "cards": [
+              "Qd",
+              "Ts"
+            ],
+            "board_at_decision": [],
+            "opponent_at_settlement": [
+              "Td",
+              "9d"
+            ],
+            "position": "big_blind",
+            "pot_bb": 21.0,
+            "price_bb": 15.0,
+            "decision_line": "b200b300b1800",
+            "actual_move": "call",
+            "hand_net_bb": 142.0,
+            "estimated_delta_bb": -145.0
+          },
+          {
+            "hand": 6340,
+            "cards": [
+              "Qd",
+              "9c"
+            ],
+            "board_at_decision": [],
+            "opponent_at_settlement": [
+              "Js",
+              "9s"
+            ],
+            "position": "button_sb",
+            "pot_bb": 8.0,
+            "price_bb": 4.0,
+            "decision_line": "b200b600",
+            "actual_move": "raise",
+            "hand_net_bb": 99.0,
+            "estimated_delta_bb": -101.0
+          },
+          {
+            "hand": 1672,
+            "cards": [
+              "Kd",
+              "2s"
+            ],
+            "board_at_decision": [],
+            "opponent_at_settlement": [
+              "Qd",
+              "4d"
+            ],
+            "position": "button_sb",
+            "pot_bb": 8.0,
+            "price_bb": 4.0,
+            "decision_line": "b200b600",
+            "actual_move": "raise",
+            "hand_net_bb": 90.0,
+            "estimated_delta_bb": -92.0
+          }
+        ]
+      },
+      "check_back_first_river": {
+        "largest_positive": [
+          {
+            "hand": 6274,
+            "cards": [
+              "Ah",
+              "Jh"
+            ],
+            "board_at_decision": [
+              "Ad",
+              "4h",
+              "3s",
+              "2h",
+              "9c"
+            ],
+            "opponent_at_settlement": [
+              "6d",
+              "5h"
+            ],
+            "position": "button_sb",
+            "pot_bb": 6.0,
+            "price_bb": 0.0,
+            "decision_line": "b200c/kb100c/kk/k",
+            "actual_move": "bet",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 197.0
+          },
+          {
+            "hand": 1402,
+            "cards": [
+              "9h",
+              "8s"
+            ],
+            "board_at_decision": [
+              "Jc",
+              "Th",
+              "7d",
+              "Td",
+              "As"
+            ],
+            "opponent_at_settlement": [
+              "Ts",
+              "7c"
+            ],
+            "position": "button_sb",
+            "pot_bb": 6.0,
+            "price_bb": 0.0,
+            "decision_line": "b200c/kb100c/kk/k",
+            "actual_move": "bet",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 197.0
+          },
+          {
+            "hand": 7094,
+            "cards": [
+              "Jh",
+              "2s"
+            ],
+            "board_at_decision": [
+              "Js",
+              "6s",
+              "6h",
+              "4d",
+              "8s"
+            ],
+            "opponent_at_settlement": [
+              "4h",
+              "4c"
+            ],
+            "position": "button_sb",
+            "pot_bb": 12.0,
+            "price_bb": 0.0,
+            "decision_line": "b200c/kk/b200b400c/k",
+            "actual_move": "bet",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 194.0
+          }
+        ],
+        "largest_negative": [
+          {
+            "hand": 9656,
+            "cards": [
+              "Kh",
+              "5h"
+            ],
+            "board_at_decision": [
+              "5s",
+              "3h",
+              "2c",
+              "3s",
+              "4h"
+            ],
+            "opponent_at_settlement": [
+              "As",
+              "4s"
+            ],
+            "position": "button_sb",
+            "pot_bb": 244.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600b1000c/b200b400b4400b8400c/b1400b2800c/k",
+            "actual_move": "bet",
+            "hand_net_bb": 122.0,
+            "estimated_delta_bb": -244.0
+          },
+          {
+            "hand": 1988,
+            "cards": [
+              "Qs",
+              "Qh"
+            ],
+            "board_at_decision": [
+              "As",
+              "Qc",
+              "Jc",
+              "Jd",
+              "2d"
+            ],
+            "opponent_at_settlement": [
+              "Kh",
+              "Th"
+            ],
+            "position": "button_sb",
+            "pot_bb": 30.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600b1000c/b200b400c/kb100c/k",
+            "actual_move": "bet",
+            "hand_net_bb": 146.0,
+            "estimated_delta_bb": -131.0
+          },
+          {
+            "hand": 3724,
+            "cards": [
+              "9d",
+              "3d"
+            ],
+            "board_at_decision": [
+              "Qc",
+              "Jc",
+              "2s",
+              "Ac",
+              "7h"
+            ],
+            "opponent_at_settlement": [
+              "Kc",
+              "3s"
+            ],
+            "position": "button_sb",
+            "pot_bb": 84.0,
+            "price_bb": 0.0,
+            "decision_line": "b200c/kk/b200b400b2200b4000c/k",
+            "actual_move": "bet",
+            "hand_net_bb": 42.0,
+            "estimated_delta_bb": -84.0
+          }
+        ]
+      },
+      "suppress_first_expensive_river_raise": {
+        "largest_positive": [
+          {
+            "hand": 5265,
+            "cards": [
+              "Ks",
+              "9s"
+            ],
+            "board_at_decision": [
+              "Kd",
+              "8c",
+              "6h",
+              "8d",
+              "3s"
+            ],
+            "opponent_at_settlement": [
+              "Jc",
+              "8h"
+            ],
+            "position": "big_blind",
+            "pot_bb": 24.0,
+            "price_bb": 12.0,
+            "decision_line": "b200c/kb200c/b100c/b100b1300",
+            "actual_move": "raise",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 182.02031307415118
+          },
+          {
+            "hand": 6727,
+            "cards": [
+              "Jd",
+              "Tc"
+            ],
+            "board_at_decision": [
+              "Jc",
+              "8s",
+              "5c",
+              "6c",
+              "Th"
+            ],
+            "opponent_at_settlement": [
+              "9d",
+              "7d"
+            ],
+            "position": "big_blind",
+            "pot_bb": 25.0,
+            "price_bb": 11.0,
+            "decision_line": "b200c/b100c/kb300c/b100b1200",
+            "actual_move": "raise",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 182.00260794126865
+          },
+          {
+            "hand": 7094,
+            "cards": [
+              "Jh",
+              "2s"
+            ],
+            "board_at_decision": [
+              "Js",
+              "6s",
+              "6h",
+              "4d",
+              "8s"
+            ],
+            "opponent_at_settlement": [
+              "4h",
+              "4c"
+            ],
+            "position": "button_sb",
+            "pot_bb": 43.0,
+            "price_bb": 29.0,
+            "decision_line": "b200c/kk/b200b400c/kb100b3000",
+            "actual_move": "raise",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 167.6099325915355
+          }
+        ],
+        "largest_negative": [
+          {
+            "hand": 2624,
+            "cards": [
+              "As",
+              "Ac"
+            ],
+            "board_at_decision": [
+              "Ks",
+              "Tc",
+              "5s",
+              "6c",
+              "Jc"
+            ],
+            "opponent_at_settlement": [
+              "Ad",
+              "Qh"
+            ],
+            "position": "button_sb",
+            "pot_bb": 106.0,
+            "price_bb": 38.0,
+            "decision_line": "b200b600b1000c/b200b400c/b1000b2000c/b3800",
+            "actual_move": "raise",
+            "hand_net_bb": 72.0,
+            "estimated_delta_bb": -143.84639934714554
+          },
+          {
+            "hand": 5277,
+            "cards": [
+              "9c",
+              "8s"
+            ],
+            "board_at_decision": [
+              "As",
+              "Ah",
+              "9s",
+              "3c",
+              "5s"
+            ],
+            "opponent_at_settlement": [
+              "Kc",
+              "9d"
+            ],
+            "position": "big_blind",
+            "pot_bb": 92.0,
+            "price_bb": 70.0,
+            "decision_line": "b200c/b100b400b700c/b100c/b100b7100",
+            "actual_move": "raise",
+            "hand_net_bb": 81.0,
+            "estimated_delta_bb": -136.56096862065283
+          },
+          {
+            "hand": 4067,
+            "cards": [
+              "Th",
+              "4c"
+            ],
+            "board_at_decision": [
+              "Kh",
+              "8c",
+              "7c",
+              "Ts",
+              "4s"
+            ],
+            "opponent_at_settlement": [
+              "Kd",
+              "7s"
+            ],
+            "position": "big_blind",
+            "pot_bb": 51.5,
+            "price_bb": 29.5,
+            "decision_line": "b200c/b100b400b700c/b100c/b100b3050",
+            "actual_move": "raise",
+            "hand_net_bb": 40.5,
+            "estimated_delta_bb": -80.6358841298075
+          }
+        ]
+      },
+      "favor_first_flop_turn_check": {
+        "largest_positive": [
+          {
+            "hand": 3172,
+            "cards": [
+              "Kh",
+              "Kc"
+            ],
+            "board_at_decision": [
+              "8d",
+              "7c",
+              "6c"
+            ],
+            "opponent_at_settlement": [
+              "6s",
+              "6d"
+            ],
+            "position": "button_sb",
+            "pot_bb": 20.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600b1000c/k",
+            "actual_move": "check",
+            "hand_net_bb": 118.0,
+            "estimated_delta_bb": 223.64105517191993
+          },
+          {
+            "hand": 6340,
+            "cards": [
+              "Qd",
+              "9c"
+            ],
+            "board_at_decision": [
+              "Qs",
+              "7h",
+              "5d"
+            ],
+            "opponent_at_settlement": [
+              "Js",
+              "9s"
+            ],
+            "position": "button_sb",
+            "pot_bb": 20.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600b1000c/k",
+            "actual_move": "check",
+            "hand_net_bb": 99.0,
+            "estimated_delta_bb": 198.84037652574725
+          },
+          {
+            "hand": 9018,
+            "cards": [
+              "Ad",
+              "Ks"
+            ],
+            "board_at_decision": [
+              "8d",
+              "5s",
+              "2s",
+              "8h"
+            ],
+            "opponent_at_settlement": [
+              "6h",
+              "4h"
+            ],
+            "position": "button_sb",
+            "pot_bb": 60.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600c/b1200b2400c/k",
+            "actual_move": "check",
+            "hand_net_bb": 60.0,
+            "estimated_delta_bb": 95.86325870642403
+          }
+        ],
+        "largest_negative": [
+          {
+            "hand": 4050,
+            "cards": [
+              "Qc",
+              "7d"
+            ],
+            "board_at_decision": [
+              "Tc",
+              "6d",
+              "6c",
+              "Qs"
+            ],
+            "opponent_at_settlement": [
+              "Qh",
+              "Qd"
+            ],
+            "position": "button_sb",
+            "pot_bb": 36.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600c/b600b1200c/k",
+            "actual_move": "check",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": -218.4439511221421
+          },
+          {
+            "hand": 7114,
+            "cards": [
+              "Kh",
+              "7s"
+            ],
+            "board_at_decision": [
+              "Th",
+              "7d",
+              "4s"
+            ],
+            "opponent_at_settlement": [
+              "Qc",
+              "Tc"
+            ],
+            "position": "button_sb",
+            "pot_bb": 20.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600b1000c/k",
+            "actual_move": "check",
+            "hand_net_bb": -63.0,
+            "estimated_delta_bb": -103.14142134408223
+          },
+          {
+            "hand": 8422,
+            "cards": [
+              "Ah",
+              "3c"
+            ],
+            "board_at_decision": [
+              "Kc",
+              "Js",
+              "4h"
+            ],
+            "opponent_at_settlement": [
+              "Ad",
+              "Qc"
+            ],
+            "position": "button_sb",
+            "pot_bb": 20.0,
+            "price_bb": 0.0,
+            "decision_line": "b200b600b1000c/k",
+            "actual_move": "check",
+            "hand_net_bb": -54.0,
+            "estimated_delta_bb": -93.23303520089499
+          }
+        ]
+      },
+      "favor_first_flop_turn_call": {
+        "largest_positive": [
+          {
+            "hand": 1375,
+            "cards": [
+              "Jc",
+              "8d"
+            ],
+            "board_at_decision": [
+              "6d",
+              "5s",
+              "2d"
+            ],
+            "opponent_at_settlement": [
+              "5d",
+              "3h"
+            ],
+            "position": "big_blind",
+            "pot_bb": 24.0,
+            "price_bb": 12.0,
+            "decision_line": "b200c/kb200b400b1600",
+            "actual_move": "call",
+            "hand_net_bb": 142.0,
+            "estimated_delta_bb": 182.20991733968754
+          },
+          {
+            "hand": 5456,
+            "cards": [
+              "Js",
+              "Tc"
+            ],
+            "board_at_decision": [
+              "Ac",
+              "8h",
+              "5s"
+            ],
+            "opponent_at_settlement": [
+              "7d",
+              "4d"
+            ],
+            "position": "button_sb",
+            "pot_bb": 12.0,
+            "price_bb": 6.0,
+            "decision_line": "b200c/kb100b700",
+            "actual_move": "call",
+            "hand_net_bb": 81.0,
+            "estimated_delta_bb": 167.21914997677618
+          },
+          {
+            "hand": 4563,
+            "cards": [
+              "Ac",
+              "8d"
+            ],
+            "board_at_decision": [
+              "Kh",
+              "8h",
+              "7h",
+              "9s"
+            ],
+            "opponent_at_settlement": [
+              "Ah",
+              "6c"
+            ],
+            "position": "big_blind",
+            "pot_bb": 91.0,
+            "price_bb": 71.0,
+            "decision_line": "b200c/b100b400b700c/b100b7200",
+            "actual_move": "call",
+            "hand_net_bb": 82.0,
+            "estimated_delta_bb": 118.06595008235826
+          }
+        ],
+        "largest_negative": [
+          {
+            "hand": 6259,
+            "cards": [
+              "7d",
+              "5h"
+            ],
+            "board_at_decision": [
+              "Qh",
+              "5c",
+              "3c"
+            ],
+            "opponent_at_settlement": [
+              "Qs",
+              "Qd"
+            ],
+            "position": "big_blind",
+            "pot_bb": 63.0,
+            "price_bb": 45.0,
+            "decision_line": "b200c/b100b400b700b5200",
+            "actual_move": "call",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": -250.48760520250482
+          },
+          {
+            "hand": 4455,
+            "cards": [
+              "Kd",
+              "9s"
+            ],
+            "board_at_decision": [
+              "Ks",
+              "4h",
+              "2h",
+              "2s"
+            ],
+            "opponent_at_settlement": [
+              "Qc",
+              "2d"
+            ],
+            "position": "big_blind",
+            "pot_bb": 17.5,
+            "price_bb": 9.5,
+            "decision_line": "b200c/b100c/b100b1050",
+            "actual_move": "call",
+            "hand_net_bb": -108.5,
+            "estimated_delta_bb": -139.95185858828162
+          },
+          {
+            "hand": 4182,
+            "cards": [
+              "9c",
+              "3d"
+            ],
+            "board_at_decision": [
+              "Qh",
+              "Qd",
+              "6h"
+            ],
+            "opponent_at_settlement": [
+              "Qs",
+              "6c"
+            ],
+            "position": "button_sb",
+            "pot_bb": 12.0,
+            "price_bb": 6.0,
+            "decision_line": "b200c/kb100b700",
+            "actual_move": "call",
+            "hand_net_bb": -81.0,
+            "estimated_delta_bb": -131.42469659306917
+          }
+        ]
+      },
+      "flat_first_small_river_raise": {
+        "largest_positive": [
+          {
+            "hand": 6274,
+            "cards": [
+              "Ah",
+              "Jh"
+            ],
+            "board_at_decision": [
+              "Ad",
+              "4h",
+              "3s",
+              "2h",
+              "9c"
+            ],
+            "opponent_at_settlement": [
+              "6d",
+              "5h"
+            ],
+            "position": "button_sb",
+            "pot_bb": 17.5,
+            "price_bb": 9.5,
+            "decision_line": "b200c/kb100c/kk/kb100b1050",
+            "actual_move": "raise",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 186.5
+          },
+          {
+            "hand": 1402,
+            "cards": [
+              "9h",
+              "8s"
+            ],
+            "board_at_decision": [
+              "Jc",
+              "Th",
+              "7d",
+              "Td",
+              "As"
+            ],
+            "opponent_at_settlement": [
+              "Ts",
+              "7c"
+            ],
+            "position": "button_sb",
+            "pot_bb": 17.5,
+            "price_bb": 9.5,
+            "decision_line": "b200c/kb100c/kk/kb100b1050",
+            "actual_move": "raise",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 186.5
+          },
+          {
+            "hand": 3422,
+            "cards": [
+              "9s",
+              "3s"
+            ],
+            "board_at_decision": [
+              "8c",
+              "3d",
+              "2s",
+              "9d",
+              "5c"
+            ],
+            "opponent_at_settlement": [
+              "6d",
+              "4s"
+            ],
+            "position": "button_sb",
+            "pot_bb": 42.0,
+            "price_bb": 6.0,
+            "decision_line": "b200c/b200b400c/b600b1200c/b600",
+            "actual_move": "raise",
+            "hand_net_bb": -200.0,
+            "estimated_delta_bb": 176.0
+          }
+        ],
+        "largest_negative": [
+          {
+            "hand": 9761,
+            "cards": [
+              "Th",
+              "Tc"
+            ],
+            "board_at_decision": [
+              "Jd",
+              "8s",
+              "8c",
+              "4s",
+              "7h"
+            ],
+            "opponent_at_settlement": [
+              "Ac",
+              "7d"
+            ],
+            "position": "big_blind",
+            "pot_bb": 17.0,
+            "price_bb": 7.0,
+            "decision_line": "b200b300c/b100c/b100c/kb700",
+            "actual_move": "raise",
+            "hand_net_bb": 72.0,
+            "estimated_delta_bb": -60.0
+          },
+          {
+            "hand": 1040,
+            "cards": [
+              "Kd",
+              "4c"
+            ],
+            "board_at_decision": [
+              "Jh",
+              "8s",
+              "2c",
+              "Qd",
+              "2s"
+            ],
+            "opponent_at_settlement": [
+              "Js",
+              "8h"
+            ],
+            "position": "button_sb",
+            "pot_bb": 28.0,
+            "price_bb": 8.0,
+            "decision_line": "b200c/kb100b400b700c/kb100c/b800",
+            "actual_move": "raise",
+            "hand_net_bb": 18.0,
+            "estimated_delta_bb": -36.0
+          },
+          {
+            "hand": 4859,
+            "cards": [
+              "9d",
+              "6s"
+            ],
+            "board_at_decision": [
+              "6d",
+              "4c",
+              "3c",
+              "7c",
+              "9h"
+            ],
+            "opponent_at_settlement": [
+              "Qh",
+              "5h"
+            ],
+            "position": "big_blind",
+            "pot_bb": 28.0,
+            "price_bb": 8.0,
+            "decision_line": "b200c/b100b400b700c/b100c/kb800",
+            "actual_move": "raise",
+            "hand_net_bb": 18.0,
+            "estimated_delta_bb": -36.0
+          }
+        ]
+      }
+    },
+    "replayed_decisions": 32242,
+    "ledger_sha256": {
+      "block-01": "f4e9dc0f10070d564fb0d4571e3830a6af939d3d999e4a07afcf9328d5811428",
+      "block-02": "36311fe94ef2c781a1aeb40ac6ec4003afef4670dcea597308b29f82a5402cf8",
+      "block-03": "403fb15f3cc58710e26bc65b803a364e6d6cb43327a277d3ee255ac3e474f863",
+      "block-04": "797b48a29972aaf5dfe93a01228641b62aa21ccd0cd7da610b140e81e28c9a7d",
+      "block-05": "b0ccb56dc30f4a9b2b4094924f527bf0ac5a60a08db1d6ba86147f407b5a69a9",
+      "block-06": "19a27c7c8a6d3d449d39b93c8aba0c215baa70fd35a24ca6a7a98ba0c910e57b",
+      "block-07": "784e450829046e767efbc709deff63843125a9f66e54f615e1588c0de8760c87",
+      "block-08": "276b37fd9518f2a2fbcbc697a7b070a40a7cbec30ccc26049496eb023d3203f6",
+      "block-09": "47405cd04d31d10247e9c7d875c28777369cb1093d205515fca9711f614d2bdf",
+      "block-10": "63bfebd8e265acc1a5f882a4041931f626bc95cb14ea949785789e159859f9af",
+      "block-11": "0732a49ce0a562beebe19e6894ec2c0d4f220c354de6e4323c15c9759cd7c6c6",
+      "block-12": "2466d2d294c2ca0a4b7f8a3b65260f73a6762a740d9bc9f77d0b7af08ec658b6",
+      "block-13": "a6658177fa0759a94f042f6149e18dea4cbb61e7b000e7afa4346c66884af35c",
+      "block-14": "00c4d7090e492013a7205d6a41ba45a4725f99c109012696f04f13c247a9adb4",
+      "block-15": "abb671f650fd307227e608e626f839a83bb38215af853ef809c756c2a41db4ea",
+      "block-16": "eb80ee0af16266b2c3bdfbb8af6da5e246ceb0d4fcd8920da998b4b1f11dcdd2",
+      "block-17": "ab17b6a58133949a7ce4bc42be970849c0f646ed85bfff8987f84eb2928fdef8",
+      "block-18": "5dd10cd3d0fbaf8ab275c2afc48e178bfdb0a8c681bc8f0217ca90ed11468699",
+      "block-19": "16538635d334272458ae7884a1356327ec171e6759da2b82b325c54e60d582ee",
+      "block-20": "82766bf97acdc9f9fdea50ca96d969e7d1f5cccc5d14fd5bc5a2d95fe9794323"
+    },
+    "discovery_sha256": "26e6d9b83967233121417231bfbb2a8e0e39cd7747e980f0e7d309ee697e82c4",
+    "same_checkpoint_reference": {
+      "previous": {
+        "hands": 2000,
+        "bb100": -67.425,
+        "ci95": [
+          -145.77516446333226,
+          10.92516446333228
+        ]
+      },
+      "previous_and_fresh": {
+        "hands": 12000,
+        "bb100": -103.15416666666667,
+        "ci95": [
+          -137.876439779419,
+          -68.43189355391435
+        ]
+      }
+    },
+    "early_fold_before_40bb": {
+      "registration": {
+        "design": {
+          "hands": 10000,
+          "holdout_from_hand": 7001,
+          "rule": "Fold on first postflop wager where both players would have paid at least 20 BB after a call, the lower investment is currently below 20 BB and hero equity versus uniform legal holdings is at most 50%.",
+          "estimator": "paired fold minus actual chip return over all held-out hands",
+          "primary_interval": "two-sided 95% Student t over consecutive complete blocks"
+        },
+        "completed_hands_at_registration": 6177,
+        "registered_before_holdout": true
+      },
+      "earlier": {
+        "hands": 7000,
+        "bb100": 31.742857142857144,
+        "ci95": [
+          9.66417804994527,
+          53.82153623576902
+        ],
+        "block_ci95": [
+          4.735061140081701,
+          58.75065314563258
+        ],
+        "target_spots": 280,
+        "all_crossing_opportunities": 529,
+        "breakdown": {
+          "street": {
+            "turn": {
+              "spots": 76,
+              "fold_minus_played_bb": 1564.5
+            },
+            "river": {
+              "spots": 175,
+              "fold_minus_played_bb": 158.0
+            },
+            "flop": {
+              "spots": 29,
+              "fold_minus_played_bb": 499.5
+            }
+          },
+          "move": {
+            "raise": {
+              "spots": 58,
+              "fold_minus_played_bb": 1835.0
+            },
+            "fold": {
+              "spots": 194,
+              "fold_minus_played_bb": 0.0
+            },
+            "call": {
+              "spots": 28,
+              "fold_minus_played_bb": 387.0
+            }
+          }
+        },
+        "largest_saving_from_fold": [
+          {
+            "hand": 44,
+            "street": "turn",
+            "position": "button_sb",
+            "move": "raise",
+            "hero": [
+              "7d",
+              "6d"
+            ],
+            "board_at_decision": [
+              "4h",
+              "3h",
+              "2h",
+              "Ac"
+            ],
+            "decision_line": "b200c/kb100b400b700c/kb100b7200",
+            "price_bb": 71.0,
+            "pot_bb": 91.0,
+            "invested_bb": 10.0,
+            "uniform_equity": 0.12890625,
+            "fold_minus_played": 19000,
+            "played_net_bb": -200.0,
+            "opponent_at_settlement": [
+              "Ah",
+              "6h"
+            ]
+          },
+          {
+            "hand": 1703,
+            "street": "turn",
+            "position": "big_blind",
+            "move": "raise",
+            "hero": [
+              "4d",
+              "3c"
+            ],
+            "board_at_decision": [
+              "Jc",
+              "Tc",
+              "8d",
+              "Ac"
+            ],
+            "decision_line": "b200c/kb200b400c/b100b2100",
+            "price_bb": 20.0,
+            "pot_bb": 34.0,
+            "invested_bb": 7.0,
+            "uniform_equity": 0.23828125,
+            "fold_minus_played": 18800,
+            "played_net_bb": -195.0,
+            "opponent_at_settlement": [
+              "Qc",
+              "5c"
+            ]
+          }
+        ],
+        "largest_cost_of_fold": [
+          {
+            "hand": 1447,
+            "street": "flop",
+            "position": "big_blind",
+            "move": "raise",
+            "hero": [
+              "Ad",
+              "7d"
+            ],
+            "board_at_decision": [
+              "9d",
+              "8s",
+              "3s"
+            ],
+            "decision_line": "b200c/b100b400b700b5200",
+            "price_bb": 45.0,
+            "pot_bb": 63.0,
+            "invested_bb": 9.0,
+            "uniform_equity": 0.4765625,
+            "fold_minus_played": -20900,
+            "played_net_bb": 200.0,
+            "opponent_at_settlement": [
+              "3h",
+              "3c"
+            ]
+          },
+          {
+            "hand": 3515,
+            "street": "flop",
+            "position": "big_blind",
+            "move": "call",
+            "hero": [
+              "Js",
+              "5s"
+            ],
+            "board_at_decision": [
+              "Qh",
+              "Ts",
+              "9h"
+            ],
+            "decision_line": "b200b300c/b100b2400",
+            "price_bb": 23.0,
+            "pot_bb": 31.0,
+            "invested_bb": 4.0,
+            "uniform_equity": 0.48046875,
+            "fold_minus_played": -12650,
+            "played_net_bb": 122.5,
+            "opponent_at_settlement": [
+              "Kh",
+              "3c"
+            ]
+          }
+        ]
+      },
+      "holdout": {
+        "hands": 3000,
+        "bb100": 37.36666666666667,
+        "ci95": [
+          13.033674046439579,
+          61.699659286893755
+        ],
+        "block_ci95": [
+          8.63330537918624,
+          66.1000279541471
+        ],
+        "target_spots": 104,
+        "all_crossing_opportunities": 213,
+        "breakdown": {
+          "street": {
+            "river": {
+              "spots": 67,
+              "fold_minus_played_bb": 14.0
+            },
+            "turn": {
+              "spots": 32,
+              "fold_minus_played_bb": 904.0
+            },
+            "flop": {
+              "spots": 5,
+              "fold_minus_played_bb": 203.0
+            }
+          },
+          "move": {
+            "fold": {
+              "spots": 75,
+              "fold_minus_played_bb": 0.0
+            },
+            "raise": {
+              "spots": 16,
+              "fold_minus_played_bb": 713.0
+            },
+            "call": {
+              "spots": 13,
+              "fold_minus_played_bb": 408.0
+            }
+          }
+        },
+        "largest_saving_from_fold": [
+          {
+            "hand": 7642,
+            "street": "turn",
+            "position": "button_sb",
+            "move": "raise",
+            "hero": [
+              "8s",
+              "6s"
+            ],
+            "board_at_decision": [
+              "9s",
+              "4d",
+              "4c",
+              "Js"
+            ],
+            "decision_line": "b200c/kb100b400b700c/kb100b7200",
+            "price_bb": 71.0,
+            "pot_bb": 91.0,
+            "invested_bb": 10.0,
+            "uniform_equity": 0.3098958333333333,
+            "fold_minus_played": 19000,
+            "played_net_bb": -200.0,
+            "opponent_at_settlement": [
+              "Jd",
+              "4s"
+            ]
+          },
+          {
+            "hand": 7264,
+            "street": "turn",
+            "position": "button_sb",
+            "move": "raise",
+            "hero": [
+              "Qh",
+              "9c"
+            ],
+            "board_at_decision": [
+              "Tc",
+              "7h",
+              "4c",
+              "2s"
+            ],
+            "decision_line": "b200c/kb100b700b1300c/kb100b10650",
+            "price_bb": 105.5,
+            "pot_bb": 137.5,
+            "invested_bb": 16.0,
+            "uniform_equity": 0.3138020833333333,
+            "fold_minus_played": 18400,
+            "played_net_bb": -200.0,
+            "opponent_at_settlement": [
+              "Th",
+              "4s"
+            ]
+          }
+        ],
+        "largest_cost_of_fold": [
+          {
+            "hand": 7673,
+            "street": "turn",
+            "position": "big_blind",
+            "move": "raise",
+            "hero": [
+              "8d",
+              "6h"
+            ],
+            "board_at_decision": [
+              "Qd",
+              "9s",
+              "2d",
+              "7h"
+            ],
+            "decision_line": "b200c/b100c/kb300b600b3300",
+            "price_bb": 27.0,
+            "pot_bb": 45.0,
+            "invested_bb": 9.0,
+            "uniform_equity": 0.28125,
+            "fold_minus_played": -7200,
+            "played_net_bb": 63.0,
+            "opponent_at_settlement": [
+              "9d",
+              "4d"
+            ]
+          },
+          {
+            "hand": 8687,
+            "street": "turn",
+            "position": "big_blind",
+            "move": "raise",
+            "hero": [
+              "Qs",
+              "2c"
+            ],
+            "board_at_decision": [
+              "As",
+              "7h",
+              "6h",
+              "Td"
+            ],
+            "decision_line": "b200c/b100b400b700c/b100b1800",
+            "price_bb": 17.0,
+            "pot_bb": 37.0,
+            "invested_bb": 10.0,
+            "uniform_equity": 0.3020833333333333,
+            "fold_minus_played": -5500,
+            "played_net_bb": 45.0,
+            "opponent_at_settlement": [
+              "8h",
+              "4h"
+            ]
+          }
+        ]
+      },
+      "design_sha256": "6ae967f3e09887fc4e779a57a5a0f29c4169621efae4925c9f3162f7894a45aa"
+    },
+    "small_raise_public_rule": {
+      "design": {
+        "total_hands": 10000,
+        "discovery_hands": 5000,
+        "confirmation_hands": 5000,
+        "predicates": [
+          "strength_weak",
+          "strength_middle",
+          "strength_strong",
+          "strength_weak_or_middle",
+          "button",
+          "big_blind",
+          "facing_bet",
+          "facing_raise",
+          "preflop_reraised",
+          "preflop_not_reraised",
+          "price_at_most_2bb",
+          "price_above_2bb",
+          "current_pot_ge20bb",
+          "current_pot_lt20bb"
+        ],
+        "minimum_actual_raises_in_each_discovery_group": 25,
+        "range": "first legally raisable river price strictly below 10 BB",
+        "strength": "equity against uniform legal river holdings; weak <.2, middle .2 through .8, strong >.8",
+        "selection": "largest lower pointwise hand-level 95% bound for selective Call minus blanket Call",
+        "holdout": "one frozen predicate, compared with both original play and blanket Call; two simultaneous block intervals"
+      },
+      "registration": {
+        "design": {
+          "total_hands": 10000,
+          "discovery_hands": 5000,
+          "confirmation_hands": 5000,
+          "predicates": [
+            "strength_weak",
+            "strength_middle",
+            "strength_strong",
+            "strength_weak_or_middle",
+            "button",
+            "big_blind",
+            "facing_bet",
+            "facing_raise",
+            "preflop_reraised",
+            "preflop_not_reraised",
+            "price_at_most_2bb",
+            "price_above_2bb",
+            "current_pot_ge20bb",
+            "current_pot_lt20bb"
+          ],
+          "minimum_actual_raises_in_each_discovery_group": 25,
+          "range": "first legally raisable river price strictly below 10 BB",
+          "strength": "equity against uniform legal river holdings; weak <.2, middle .2 through .8, strong >.8",
+          "selection": "largest lower pointwise hand-level 95% bound for selective Call minus blanket Call",
+          "holdout": "one frozen predicate, compared with both original play and blanket Call; two simultaneous block intervals"
+        },
+        "completed_hands_at_registration": 3194,
+        "registered_before_holdout": true
+      },
+      "selected": "button",
+      "discovery_gain_over_blanket": {
+        "strength_weak": {
+          "hands": 5000,
+          "bb100": -6.98,
+          "ci95": [
+            -19.399053321382908,
+            5.439053321382907
+          ],
+          "included_raises": 40,
+          "excluded_raises": 178
+        },
+        "strength_middle": {
+          "hands": 5000,
+          "bb100": -7.32,
+          "ci95": [
+            -18.68796814696409,
+            4.047968146964086
+          ],
+          "included_raises": 137,
+          "excluded_raises": 81
+        },
+        "strength_strong": {
+          "hands": 5000,
+          "bb100": 1.96,
+          "ci95": [
+            -4.3288488951455335,
+            8.248848895145533
+          ],
+          "included_raises": 41,
+          "excluded_raises": 177
+        },
+        "strength_weak_or_middle": {
+          "hands": 5000,
+          "bb100": -8.13,
+          "ci95": [
+            -19.17282667952399,
+            2.912826679523988
+          ],
+          "included_raises": 177,
+          "excluded_raises": 41
+        },
+        "button": {
+          "hands": 5000,
+          "bb100": 1.1,
+          "ci95": [
+            -2.9936468437929933,
+            5.193646843792994
+          ],
+          "included_raises": 128,
+          "excluded_raises": 90
+        },
+        "big_blind": {
+          "hands": 5000,
+          "bb100": -7.27,
+          "ci95": [
+            -19.30112201747085,
+            4.76112201747085
+          ],
+          "included_raises": 90,
+          "excluded_raises": 128
+        },
+        "facing_bet": {
+          "hands": 5000,
+          "bb100": 0.05,
+          "ci95": [
+            -8.452891037194235,
+            8.552891037194236
+          ],
+          "included_raises": 147,
+          "excluded_raises": 71
+        },
+        "facing_raise": {
+          "hands": 5000,
+          "bb100": -6.22,
+          "ci95": [
+            -15.665554428841414,
+            3.2255544288414137
+          ],
+          "included_raises": 71,
+          "excluded_raises": 147
+        },
+        "price_at_most_2bb": {
+          "hands": 5000,
+          "bb100": -4.05,
+          "ci95": [
+            -16.369831187126543,
+            8.269831187126545
+          ],
+          "included_raises": 57,
+          "excluded_raises": 161
+        },
+        "price_above_2bb": {
+          "hands": 5000,
+          "bb100": -2.12,
+          "ci95": [
+            -5.242993467849724,
+            1.0029934678497239
+          ],
+          "included_raises": 161,
+          "excluded_raises": 57
+        },
+        "current_pot_ge20bb": {
+          "hands": 5000,
+          "bb100": -3.11,
+          "ci95": [
+            -13.499365449102989,
+            7.27936544910299
+          ],
+          "included_raises": 25,
+          "excluded_raises": 193
+        },
+        "current_pot_lt20bb": {
+          "hands": 5000,
+          "bb100": -3.06,
+          "ci95": [
+            -10.380781688300338,
+            4.260781688300339
+          ],
+          "included_raises": 193,
+          "excluded_raises": 25
+        }
+      },
+      "holdout_included_raises": 161,
+      "holdout_excluded_raises": 94,
+      "holdout_vs_played": {
+        "hands": 5000,
+        "bb100": 8.17,
+        "ci95": [
+          -1.276426528586562,
+          17.61642652858656
+        ],
+        "simultaneous_block_interval": [
+          -3.356454790622255,
+          19.696454790622255
+        ]
+      },
+      "holdout_vs_blanket_call": {
+        "hands": 5000,
+        "bb100": 2.78,
+        "ci95": [
+          -2.9414406133639495,
+          8.501440613363949
+        ],
+        "simultaneous_block_interval": [
+          -5.9279574440733125,
+          11.487957444073311
+        ]
+      },
+      "selection_sha256": "a88dc8324fd54cb00164c0aee1a1169b24f1ce68a77c8cfd72451e282ac7be9c"
+    }
+  },
+  "direct": {
+    "deck_sha256": "7471fa33211d0c63120567a56110f0bf8db45e84ec504abf73795bf7ded9e61e",
+    "parent_sha256": "d0f7ef174c7498d23bacd4e9624c3a4ed6bdd2e51f22e393eee9272d523ee485",
+    "tail_threshold_bb": 20.0,
+    "fit_spots": 785,
+    "fit_hands_with_spots": 658,
+    "upweighted_loss_spots": 90,
+    "upweighted_win_spots": 60,
+    "fits": {
+      "unweighted": {
+        "epoch": 30,
+        "validation_delta_bb100": 54.76507568359375,
+        "sha256": "d75cc151073eec8db8f25ecde4b0659b6aa4b440f131d34aa2ed8946d70b2580"
+      },
+      "weighted": {
+        "epoch": 35,
+        "validation_delta_bb100": 54.78343963623047,
+        "sha256": "cbd4ef07cf724d4758cd08f23086caa5edc55f7c880b85e9f0498b29eb0f958f"
+      }
+    },
+    "terminal_deck_sha256": "80bb2ab0add0f7d2cf06da130c54a6faea060f7537c94f07645c7b6cab0eb4f0",
+    "terminal_objective_fraction": 0.1,
+    "test": {
+      "parent": {
+        "hands": 3000,
+        "bb100": -114.53333333333333,
+        "blocks_bb100": [
+          -297.40000000000003,
+          -122.6,
+          -7.7,
+          -189.3,
+          -27.0,
+          -43.2
+        ],
+        "hand_ci95": [
+          -176.36023285653496,
+          -52.7064338101317
+        ],
+        "block_ci95": [
+          -232.5743031907983,
+          3.507636524131641
+        ]
+      },
+      "models": {
+        "unweighted": {
+          "delta": {
+            "hands": 3000,
+            "bb100": 44.34307283560435,
+            "blocks_bb100": [
+              70.04240837097167,
+              117.61242368221284,
+              -6.013627624511718,
+              41.868004059791566,
+              12.934758520126344,
+              29.614470005035397
+            ],
+            "hand_ci95": [
+              12.038359318548189,
+              76.64778635266052
+            ],
+            "block_ci95": [
+              -2.056204196210615,
+              90.74234986741932
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 3000,
+            "bb100": -70.19026049772899,
+            "blocks_bb100": [
+              -227.35759162902832,
+              -4.987576317787171,
+              -13.713627624511718,
+              -147.43199594020842,
+              -14.065241479873658,
+              -13.585529994964599
+            ],
+            "hand_ci95": [
+              -121.87225763906477,
+              -18.5082633563932
+            ],
+            "block_ci95": [
+              -169.15261894973878,
+              28.772097954280795
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 379,
+              "parent_fold": 0.3436686396598816,
+              "new_fold": 0.9777049422264099,
+              "net_change_bb": 1330.2919921875
+            },
+            "costly_continuation": {
+              "spots": 41,
+              "parent_fold": 0.19642779231071472,
+              "new_fold": 0.9806369543075562,
+              "net_change_bb": 1826.6702880859375
+            },
+            "profitable_continuation": {
+              "spots": 18,
+              "parent_fold": 0.2263748049736023,
+              "new_fold": 0.9850847721099854,
+              "net_change_bb": -619.126220703125
+            }
+          },
+          "gain_bb_by_street": {
+            "turn": 668.5369692009408,
+            "flop": 647.7936360836029,
+            "river": 13.961578369140625
+          }
+        },
+        "weighted": {
+          "delta": {
+            "hands": 3000,
+            "bb100": 44.40279307365417,
+            "blocks_bb100": [
+              70.0627926826477,
+              117.73526759147643,
+              -5.97422080039978,
+              41.91888093948364,
+              12.925746250152587,
+              29.74829177856445
+            ],
+            "hand_ci95": [
+              12.07668845991305,
+              76.72889768739529
+            ],
+            "block_ci95": [
+              -2.0236979064235783,
+              90.82928405373193
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 3000,
+            "bb100": -70.13054025967917,
+            "blocks_bb100": [
+              -227.3372073173523,
+              -4.86473240852356,
+              -13.67422080039978,
+              -147.38111906051637,
+              -14.074253749847413,
+              -13.451708221435545
+            ],
+            "hand_ci95": [
+              -121.81164695470008,
+              -18.44943356465825
+            ],
+            "block_ci95": [
+              -169.11555178111556,
+              28.854471261757226
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 379,
+              "parent_fold": 0.3436686396598816,
+              "new_fold": 0.9805850386619568,
+              "net_change_bb": 1332.083740234375
+            },
+            "costly_continuation": {
+              "spots": 41,
+              "parent_fold": 0.19642779231071472,
+              "new_fold": 0.98292076587677,
+              "net_change_bb": 1828.518798828125
+            },
+            "profitable_continuation": {
+              "spots": 18,
+              "parent_fold": 0.2263748049736023,
+              "new_fold": 0.9876206517219543,
+              "net_change_bb": -619.1030883789062
+            }
+          },
+          "gain_bb_by_street": {
+            "turn": 667.5705786412582,
+            "flop": 650.5325036048889,
+            "river": 13.980718612670898
+          }
+        }
+      },
+      "weighted_minus_unweighted": {
+        "hands": 3000,
+        "bb100": 0.059720238049825035,
+        "blocks_bb100": [
+          0.02038431167602539,
+          0.12284390926361084,
+          0.03940682411193848,
+          0.05087687969207764,
+          -0.009012269973754884,
+          0.13382177352905272
+        ],
+        "hand_ci95": [
+          0.005608139149060026,
+          0.11383233695059004
+        ],
+        "block_ci95": [
+          -8.460840383731072e-05,
+          0.11952508450348738
+        ]
+      }
+    }
+  },
+  "guarded": {
+    "deck_sha256": "7471fa33211d0c63120567a56110f0bf8db45e84ec504abf73795bf7ded9e61e",
+    "parent_sha256": "d0f7ef174c7498d23bacd4e9624c3a4ed6bdd2e51f22e393eee9272d523ee485",
+    "tail_threshold_bb": 20.0,
+    "fit_spots": 785,
+    "fit_hands_with_spots": 658,
+    "upweighted_loss_spots": 90,
+    "upweighted_win_spots": 60,
+    "fits": {
+      "unweighted": {
+        "epoch": 155,
+        "validation_delta_bb100": 27.362178802490234,
+        "logit_offset": -1.003845453262329,
+        "sha256": "4698cac0c8c8e60fac346f950c3f75f1a1bb3b4f17601f400588ee2af1496d33"
+      },
+      "weighted": {
+        "epoch": 210,
+        "validation_delta_bb100": 30.08844566345215,
+        "logit_offset": -1.0945488214492798,
+        "sha256": "1404b5d12bece94508652c3acd0f0e8f441cb78ff61226e41e1ea2366cd0797c"
+      }
+    },
+    "terminal_deck_sha256": "80bb2ab0add0f7d2cf06da130c54a6faea060f7537c94f07645c7b6cab0eb4f0",
+    "terminal_objective_fraction": 0.1,
+    "max_removed_profitable_continuation_train_and_validation": 0.35,
+    "test": {
+      "parent": {
+        "hands": 3000,
+        "bb100": -114.53333333333333,
+        "blocks_bb100": [
+          -297.40000000000003,
+          -122.6,
+          -7.7,
+          -189.3,
+          -27.0,
+          -43.2
+        ],
+        "hand_ci95": [
+          -176.36023285653496,
+          -52.7064338101317
+        ],
+        "block_ci95": [
+          -232.5743031907983,
+          3.507636524131641
+        ]
+      },
+      "models": {
+        "unweighted": {
+          "delta": {
+            "hands": 3000,
+            "bb100": 15.96941933830579,
+            "blocks_bb100": [
+              46.52659465670585,
+              57.03275116086006,
+              -18.83149197101593,
+              10.156613767147064,
+              8.6756462931633,
+              -7.743597877025604
+            ],
+            "hand_ci95": [
+              -3.5180708398906155,
+              35.45690951650219
+            ],
+            "block_ci95": [
+              -15.444789752255286,
+              47.38362842886687
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 3000,
+            "bb100": -98.56391399502755,
+            "blocks_bb100": [
+              -250.87340534329417,
+              -65.56724883913994,
+              -26.53149197101593,
+              -179.14338623285292,
+              -18.3243537068367,
+              -50.9435978770256
+            ],
+            "hand_ci95": [
+              -153.70735917754962,
+              -43.42046881250547
+            ],
+            "block_ci95": [
+              -197.761690905066,
+              0.6338629150108943
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 379,
+              "parent_fold": 0.3436686396598816,
+              "new_fold": 0.5229319930076599,
+              "net_change_bb": 479.08258056640625
+            },
+            "costly_continuation": {
+              "spots": 41,
+              "parent_fold": 0.19642779231071472,
+              "new_fold": 0.47366026043891907,
+              "net_change_bb": 815.584716796875
+            },
+            "profitable_continuation": {
+              "spots": 18,
+              "parent_fold": 0.2263748049736023,
+              "new_fold": 0.5251681804656982,
+              "net_change_bb": -409.36566162109375
+            }
+          },
+          "gain_bb_by_street": {
+            "turn": 224.506714746356,
+            "flop": 240.5689232647419,
+            "river": 14.006930351257324
+          }
+        },
+        "weighted": {
+          "delta": {
+            "hands": 3000,
+            "bb100": 16.80537462855379,
+            "blocks_bb100": [
+              50.95493693053722,
+              60.16536259800196,
+              -15.704980993270873,
+              9.675277855992318,
+              6.7235168606042865,
+              -10.981865480542183
+            ],
+            "hand_ci95": [
+              -4.276422409355899,
+              37.88717166646347
+            ],
+            "block_ci95": [
+              -16.472880592150442,
+              50.08362984925802
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 3000,
+            "bb100": -97.72795870477955,
+            "blocks_bb100": [
+              -246.44506306946278,
+              -62.43463740199804,
+              -23.404980993270875,
+              -179.62472214400768,
+              -20.276483139395715,
+              -54.18186548054218
+            ],
+            "hand_ci95": [
+              -153.0498695237187,
+              -42.4060478858404
+            ],
+            "block_ci95": [
+              -195.59971713616937,
+              0.1437997266102542
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 379,
+              "parent_fold": 0.3436686396598816,
+              "new_fold": 0.5242842435836792,
+              "net_change_bb": 504.16119384765625
+            },
+            "costly_continuation": {
+              "spots": 41,
+              "parent_fold": 0.19642779231071472,
+              "new_fold": 0.49253347516059875,
+              "net_change_bb": 838.2294311523438
+            },
+            "profitable_continuation": {
+              "spots": 18,
+              "parent_fold": 0.2263748049736023,
+              "new_fold": 0.5459020733833313,
+              "net_change_bb": -433.64862060546875
+            }
+          },
+          "gain_bb_by_street": {
+            "turn": 211.10965040279552,
+            "flop": 279.05061585456133,
+            "river": 14.000972747802734
+          }
+        }
+      },
+      "weighted_minus_unweighted": {
+        "hands": 3000,
+        "bb100": 0.8359552902479966,
+        "blocks_bb100": [
+          4.428342273831368,
+          3.1326114371418954,
+          3.126510977745056,
+          -0.481335911154747,
+          -1.9521294325590133,
+          -3.2382676035165785
+        ],
+        "hand_ci95": [
+          -2.063825538917467,
+          3.73573611941346
+        ],
+        "block_ci95": [
+          -2.467166809689331,
+          4.139077390185324
+        ]
+      }
+    }
+  },
+  "paired": {
+    "design_sha256": "06276da376e65c9adb823e0a49ae6471df9f09f6804000e6b899bc39e88496de",
+    "ledger_sha256": [
+      "54a3da70b94f98f072a26556d0ff74f3fbb334ea334b56515310d0ce806e9ee3",
+      "219b4f3f2a577860711ba3eb60ba1d9d03362f73efa4c7382bd6cc7131d9bfae"
+    ],
+    "direct": {
+      "parent": {
+        "hands": 2000,
+        "bb100": -58.875,
+        "blocks_bb100": [
+          -191.5,
+          18.7,
+          41.199999999999996,
+          -103.89999999999999
+        ],
+        "hand_ci95": [
+          -138.24180748935936,
+          20.491807489359346
+        ],
+        "block_ci95": [
+          -232.33420472913718,
+          114.58420472913718
+        ]
+      },
+      "models": {
+        "weighted": {
+          "delta": {
+            "hands": 2000,
+            "bb100": -6.40653321146965,
+            "blocks_bb100": [
+              -4.3149994850158695,
+              -39.360334563255314,
+              46.209304189682,
+              -28.160102987289427
+            ],
+            "hand_ci95": [
+              -46.45364592999219,
+              33.64057950705289
+            ],
+            "block_ci95": [
+              -66.8728153668101,
+              54.05974894387081
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 2000,
+            "bb100": -65.28153321146965,
+            "blocks_bb100": [
+              -195.81499948501587,
+              -20.660334563255308,
+              87.409304189682,
+              -132.06010298728944
+            ],
+            "hand_ci95": [
+              -133.85917546758623,
+              3.29610904464694
+            ],
+            "block_ci95": [
+              -264.03353566736007,
+              133.47046924442074
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 268,
+              "parent_fold": 0.3494039475917816,
+              "new_fold": 0.9807600378990173,
+              "net_change_bb": -128.1306915283203
+            },
+            "costly_continuation": {
+              "spots": 34,
+              "parent_fold": 0.23598651587963104,
+              "new_fold": 0.981595516204834,
+              "net_change_bb": 972.42236328125
+            },
+            "profitable_continuation": {
+              "spots": 24,
+              "parent_fold": 0.17529088258743286,
+              "new_fold": 0.9810708165168762,
+              "net_change_bb": -1054.4583740234375
+            }
+          },
+          "gain_bb_by_street": {
+            "river": 62.28659898042679,
+            "flop": -14.266074776649475,
+            "turn": -176.1511838361621
+          }
+        },
+        "unweighted": {
+          "delta": {
+            "hands": 2000,
+            "bb100": -6.399629652500153,
+            "blocks_bb100": [
+              -4.330048084259033,
+              -39.37985291481018,
+              46.149798679351804,
+              -28.0384162902832
+            ],
+            "hand_ci95": [
+              -46.418154309481864,
+              33.61889500448156
+            ],
+            "block_ci95": [
+              -66.79388759812325,
+              53.99462829312294
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 2000,
+            "bb100": -65.27462965250015,
+            "blocks_bb100": [
+              -195.83004808425903,
+              -20.679852914810184,
+              87.3497986793518,
+              -131.93841629028321
+            ],
+            "hand_ci95": [
+              -133.85223410599343,
+              3.3029748009931126
+            ],
+            "block_ci95": [
+              -263.9582128271773,
+              133.408953522177
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 268,
+              "parent_fold": 0.3494039475917816,
+              "new_fold": 0.9779130220413208,
+              "net_change_bb": -127.99259948730469
+            },
+            "costly_continuation": {
+              "spots": 34,
+              "parent_fold": 0.23598651587963104,
+              "new_fold": 0.9790514707565308,
+              "net_change_bb": 971.0535888671875
+            },
+            "profitable_continuation": {
+              "spots": 24,
+              "parent_fold": 0.17529088258743286,
+              "new_fold": 0.978062093257904,
+              "net_change_bb": -1053.951904296875
+            }
+          },
+          "gain_bb_by_street": {
+            "river": 62.30047991871834,
+            "flop": -14.649673819541931,
+            "turn": -175.64339737594128
+          }
+        }
+      },
+      "weighted_minus_unweighted": {
+        "hands": 2000,
+        "bb100": -0.00690355896949768,
+        "blocks_bb100": [
+          0.015048599243164061,
+          0.019518351554870604,
+          0.0595055103302002,
+          -0.12168669700622559
+        ],
+        "hand_ci95": [
+          -0.07729214146083256,
+          0.0634850235218372
+        ],
+        "block_ci95": [
+          -0.13275226998876055,
+          0.11894515204976519
+        ]
+      }
+    },
+    "guarded": {
+      "parent": {
+        "hands": 2000,
+        "bb100": -58.875,
+        "blocks_bb100": [
+          -191.5,
+          18.7,
+          41.199999999999996,
+          -103.89999999999999
+        ],
+        "hand_ci95": [
+          -138.24180748935936,
+          20.491807489359346
+        ],
+        "block_ci95": [
+          -232.33420472913718,
+          114.58420472913718
+        ]
+      },
+      "models": {
+        "weighted": {
+          "delta": {
+            "hands": 2000,
+            "bb100": -8.696874613501132,
+            "blocks_bb100": [
+              5.445607042312623,
+              -40.02134267389774,
+              0.9348729908466339,
+              -1.1466358132660388
+            ],
+            "hand_ci95": [
+              -33.32348592284962,
+              15.929736695847359
+            ],
+            "block_ci95": [
+              -42.21354881731239,
+              24.819799590310133
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 2000,
+            "bb100": -67.57187461350112,
+            "blocks_bb100": [
+              -186.05439295768738,
+              -21.321342673897743,
+              42.13487299084663,
+              -105.04663581326604
+            ],
+            "hand_ci95": [
+              -140.5427887193605,
+              5.399039492358256
+            ],
+            "block_ci95": [
+              -225.67558887196537,
+              90.53183964496314
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 268,
+              "parent_fold": 0.3494039475917816,
+              "new_fold": 0.5254074931144714,
+              "net_change_bb": -173.9375
+            },
+            "costly_continuation": {
+              "spots": 34,
+              "parent_fold": 0.23598651587963104,
+              "new_fold": 0.4212247133255005,
+              "net_change_bb": 333.04193115234375
+            },
+            "profitable_continuation": {
+              "spots": 24,
+              "parent_fold": 0.17529088258743286,
+              "new_fold": 0.4298832416534424,
+              "net_change_bb": -505.8764953613281
+            }
+          },
+          "gain_bb_by_street": {
+            "river": 73.13371849060059,
+            "flop": -59.13038319349289,
+            "turn": -187.9408310763538
+          }
+        },
+        "unweighted": {
+          "delta": {
+            "hands": 2000,
+            "bb100": -3.399653562903404,
+            "blocks_bb100": [
+              6.531219184398651,
+              -25.958791434764862,
+              10.72503851056099,
+              -4.896080511808395
+            ],
+            "hand_ci95": [
+              -22.88321140340587,
+              16.083904277599064
+            ],
+            "block_ci95": [
+              -29.534545711190066,
+              22.73523858538326
+            ]
+          },
+          "estimated_winrate": {
+            "hands": 2000,
+            "bb100": -62.2746535629034,
+            "blocks_bb100": [
+              -184.96878081560135,
+              -7.258791434764862,
+              51.925038510560995,
+              -108.7960805118084
+            ],
+            "hand_ci95": [
+              -135.23197204871096,
+              10.68266492290416
+            ],
+            "block_ci95": [
+              -229.88619497280598,
+              105.33688784699916
+            ]
+          },
+          "controls": {
+            "eligible": {
+              "spots": 268,
+              "parent_fold": 0.3494039475917816,
+              "new_fold": 0.5273128747940063,
+              "net_change_bb": -67.99305725097656
+            },
+            "costly_continuation": {
+              "spots": 34,
+              "parent_fold": 0.23598651587963104,
+              "new_fold": 0.44579756259918213,
+              "net_change_bb": 364.2931213378906
+            },
+            "profitable_continuation": {
+              "spots": 24,
+              "parent_fold": 0.17529088258743286,
+              "new_fold": 0.4139186143875122,
+              "net_change_bb": -435.96746826171875
+            }
+          },
+          "gain_bb_by_street": {
+            "river": 72.62841320037842,
+            "flop": -51.048095643520355,
+            "turn": -89.57338804006577
+          }
+        }
+      },
+      "weighted_minus_unweighted": {
+        "hands": 2000,
+        "bb100": -5.297221050597727,
+        "blocks_bb100": [
+          -1.0856121420860292,
+          -14.062551239132882,
+          -9.790165519714355,
+          3.7494446985423564
+        ],
+        "hand_ci95": [
+          -12.564956886866359,
+          1.970514785670903
+        ],
+        "block_ci95": [
+          -18.17850987988618,
+          7.584067778690727
+        ]
+      }
+    },
+    "direct_reward_minus_guarded_on_same_hands": {
+      "hands": 2000,
+      "bb100": 2.2903413474559784,
+      "blocks_bb100": [
+        -9.760606813430787,
+        0.6610078573226928,
+        45.274431419372554,
+        -27.01346707344055
+      ],
+      "hand_ci95": [
+        -22.608224387178304,
+        27.18890708209026
+      ],
+      "block_ci95": [
+        -46.790792276685266,
+        51.37147497159722
+      ]
+    }
+  },
+  "live_direct": {
+    "comparison": {
+      "four_hand_groups": 500,
+      "continued_minus_starting_bb_per_100": 68.75,
+      "approx_ci95_bb_per_100": [
+        -85.94750460450783,
+        223.44750460450783
+      ]
+    },
+    "manifest": {
+      "hands": 2000,
+      "seed": 3300000,
+      "order": "ABBA, candidate first",
+      "parent_sha256": "d0f7ef174c7498d23bacd4e9624c3a4ed6bdd2e51f22e393eee9272d523ee485",
+      "candidate_sha256": "cbd4ef07cf724d4758cd08f23086caa5edc55f7c880b85e9f0498b29eb0f958f",
+      "primary": "raw net bb/100"
+    },
+    "ledger_sha256": "54a3da70b94f98f072a26556d0ff74f3fbb334ea334b56515310d0ce806e9ee3",
+    "weighted": {
+      "hands": 1000,
+      "winnings_chips": -17650,
+      "bb_per_100": -17.65,
+      "approx_ci95_bb_per_100": [
+        -125.40666720203669,
+        90.1066672020367
+      ],
+      "wins": 533,
+      "losses": 459,
+      "splits": 8,
+      "full_stack_losses": 2,
+      "seats": {
+        "big_blind": 500,
+        "button_sb": 500
+      },
+      "replayed_decisions": 3143,
+      "hands_losing_50bb": 10,
+      "target_actions": {
+        "fold": 99,
+        "raise": 5
+      },
+      "costly_continuations": 0,
+      "profitable_continuations": 0
+    },
+    "parent": {
+      "hands": 1000,
+      "winnings_chips": -86400,
+      "bb_per_100": -86.4,
+      "approx_ci95_bb_per_100": [
+        -202.30001746208546,
+        29.500017462085452
+      ],
+      "wins": 547,
+      "losses": 438,
+      "splits": 15,
+      "full_stack_losses": 2,
+      "seats": {
+        "button_sb": 500,
+        "big_blind": 500
+      },
+      "replayed_decisions": 3250,
+      "hands_losing_50bb": 7,
+      "target_actions": {
+        "fold": 61,
+        "raise": 76,
+        "call": 15
+      },
+      "costly_continuations": 16,
+      "profitable_continuations": 14
+    },
+    "paired_on_fresh_parent_hands": {
+      "hands": 1000,
+      "bb100": -21.83766702413559,
+      "blocks_bb100": [
+        -4.3149994850158695,
+        -39.360334563255314
+      ],
+      "hand_ci95": [
+        -81.62725019782148,
+        37.9519161495503
+      ],
+      "block_ci95": [
+        -244.48426830011317,
+        200.808934251842
+      ]
+    }
+  },
+  "live_guarded": {
+    "comparison": {
+      "four_hand_groups": 500,
+      "continued_minus_starting_bb_per_100": 12.3,
+      "approx_ci95_bb_per_100": [
+        -130.11144808534013,
+        154.71144808534015
+      ]
+    },
+    "manifest": {
+      "hands": 2000,
+      "seed": 3400000,
+      "order": "ABBA, candidate first",
+      "parent_sha256": "d0f7ef174c7498d23bacd4e9624c3a4ed6bdd2e51f22e393eee9272d523ee485",
+      "candidate_sha256": "1404b5d12bece94508652c3acd0f0e8f441cb78ff61226e41e1ea2366cd0797c",
+      "primary": "raw net bb/100"
+    },
+    "ledger_sha256": "219b4f3f2a577860711ba3eb60ba1d9d03362f73efa4c7382bd6cc7131d9bfae",
+    "weighted": {
+      "hands": 1000,
+      "winnings_chips": -19050,
+      "bb_per_100": -19.05,
+      "approx_ci95_bb_per_100": [
+        -109.43801574958457,
+        71.33801574958457
+      ],
+      "wins": 555,
+      "losses": 437,
+      "splits": 8,
+      "full_stack_losses": 1,
+      "seats": {
+        "big_blind": 500,
+        "button_sb": 500
+      },
+      "replayed_decisions": 3185,
+      "hands_losing_50bb": 4,
+      "target_actions": {
+        "call": 18,
+        "fold": 57,
+        "raise": 51
+      },
+      "costly_continuations": 6,
+      "profitable_continuations": 5
+    },
+    "parent": {
+      "hands": 1000,
+      "winnings_chips": -31350,
+      "bb_per_100": -31.35,
+      "approx_ci95_bb_per_100": [
+        -139.84115379391787,
+        77.14115379391785
+      ],
+      "wins": 573,
+      "losses": 419,
+      "splits": 8,
+      "full_stack_losses": 2,
+      "seats": {
+        "button_sb": 500,
+        "big_blind": 500
+      },
+      "replayed_decisions": 3198,
+      "hands_losing_50bb": 12,
+      "target_actions": {
+        "raise": 58,
+        "call": 22,
+        "fold": 36
+      },
+      "costly_continuations": 18,
+      "profitable_continuations": 10
+    },
+    "paired_on_fresh_parent_hands": {
+      "hands": 1000,
+      "bb100": -0.1058814112097025,
+      "blocks_bb100": [
+        0.9348729908466339,
+        -1.1466358132660388
+      ],
+      "hand_ci95": [
+        -17.877084200140004,
+        17.665321377720602
+      ],
+      "block_ci95": [
+        -13.329919923812586,
+        13.11815710139318
+      ]
+    }
+  },
+  "prospective": {
+    "primary": {
+      "hands": 5000,
+      "bb100": -47.74,
+      "blocks_bb100": [
+        -168.3,
+        32.5,
+        -12.9,
+        76.0,
+        -131.29999999999998,
+        150.29999999999998,
+        -226.6,
+        -46.300000000000004,
+        -53.5,
+        -97.3
+      ],
+      "hand_ci95": [
+        -99.58867005436156,
+        4.108670054361561
+      ],
+      "block_ci95": [
+        -129.71456208276328,
+        34.23456208276328
+      ]
+    },
+    "net_bb": -2387.0,
+    "game": {
+      "hands": 5000,
+      "winnings_chips": -238700,
+      "bb_per_100": -47.74,
+      "approx_ci95_bb_per_100": [
+        -99.58867005436156,
+        4.1086700543615535
+      ],
+      "wins": 2819,
+      "losses": 2123,
+      "splits": 58,
+      "full_stack_losses": 16,
+      "by_position": {
+        "big_blind": {
+          "hands": 2500,
+          "winnings_chips": -127300,
+          "bb_per_100": -50.92,
+          "approx_ci95_bb_per_100": [
+            -126.99828094930106,
+            25.15828094930106
+          ],
+          "wins": 1467,
+          "losses": 1002,
+          "splits": 31,
+          "full_stack_losses": 11
+        },
+        "button_sb": {
+          "hands": 2500,
+          "winnings_chips": -111400,
+          "bb_per_100": -44.56,
+          "approx_ci95_bb_per_100": [
+            -115.03945736890219,
+            25.919457368902187
+          ],
+          "wins": 1352,
+          "losses": 1121,
+          "splits": 27,
+          "full_stack_losses": 5
+        }
+      },
+      "actions": {
+        "raise": 4678,
+        "bet": 6340,
+        "fold": 1272,
+        "call": 2043,
+        "check": 1679
+      },
+      "legal_opportunities": {
+        "fold": 7993,
+        "call": 7993,
+        "raise": 7946,
+        "check": 8019,
+        "bet": 8019
+      },
+      "by_last_betting_street": {
+        "preflop": {
+          "hands": 1043,
+          "winnings_chips": -44000,
+          "bb_per_100": -42.18600191754554,
+          "approx_ci95_bb_per_100": [
+            -59.447477366117084,
+            -24.924526468973994
+          ],
+          "wins": 523,
+          "losses": 520,
+          "splits": 0,
+          "full_stack_losses": 0
+        },
+        "flop": {
+          "hands": 1196,
+          "winnings_chips": 155300,
+          "bb_per_100": 129.8494983277592,
+          "approx_ci95_bb_per_100": [
+            72.39591835583484,
+            187.30307829968353
+          ],
+          "wins": 912,
+          "losses": 284,
+          "splits": 0,
+          "full_stack_losses": 0
+        },
+        "turn": {
+          "hands": 625,
+          "winnings_chips": -41200,
+          "bb_per_100": -65.92,
+          "approx_ci95_bb_per_100": [
+            -270.6847248216002,
+            138.84472482160015
+          ],
+          "wins": 427,
+          "losses": 198,
+          "splits": 0,
+          "full_stack_losses": 6
+        },
+        "river": {
+          "hands": 2136,
+          "winnings_chips": -308800,
+          "bb_per_100": -144.5692883895131,
+          "approx_ci95_bb_per_100": [
+            -244.5403512781242,
+            -44.598225500902004
+          ],
+          "wins": 957,
+          "losses": 1121,
+          "splits": 58,
+          "full_stack_losses": 10
+        }
+      },
+      "by_outcome": {
+        "opponent_fold": {
+          "hands": 2131,
+          "winnings_chips": 966000,
+          "bb_per_100": 453.30830595964335,
+          "approx_ci95_bb_per_100": [
+            419.4699802782411,
+            487.1466316410456
+          ],
+          "wins": 2131,
+          "losses": 0,
+          "splits": 0,
+          "full_stack_losses": 0
+        },
+        "bot_fold": {
+          "hands": 1272,
+          "winnings_chips": -786500,
+          "bb_per_100": -618.3176100628931,
+          "approx_ci95_bb_per_100": [
+            -689.3374639158241,
+            -547.2977562099621
+          ],
+          "wins": 0,
+          "losses": 1272,
+          "splits": 0,
+          "full_stack_losses": 0
+        },
+        "showdown": {
+          "hands": 1597,
+          "winnings_chips": -418200,
+          "bb_per_100": -261.8659987476519,
+          "approx_ci95_bb_per_100": [
+            -401.8069616293567,
+            -121.92503586594705
+          ],
+          "wins": 688,
+          "losses": 851,
+          "splits": 58,
+          "full_stack_losses": 16
+        }
+      },
+      "raise_to_chips_by_street": {
+        "preflop": {
+          "200": 2498,
+          "300": 541,
+          "1000": 225,
+          "3300": 6
+        },
+        "flop": {
+          "100": 2951,
+          "200": 17,
+          "400": 212,
+          "700": 234,
+          "900": 29,
+          "1200": 13,
+          "1300": 79,
+          "1600": 7,
+          "1700": 4,
+          "1800": 3,
+          "2400": 4,
+          "2800": 10,
+          "2900": 6,
+          "3000": 5,
+          "3600": 4,
+          "5200": 3,
+          "7700": 1,
+          "8400": 4,
+          "9700": 3,
+          "12900": 1,
+          "14100": 1,
+          "14400": 2,
+          "14500": 2
+        },
+        "turn": {
+          "100": 2014,
+          "200": 1,
+          "400": 108,
+          "600": 84,
+          "700": 16,
+          "800": 6,
+          "900": 1,
+          "1000": 3,
+          "1100": 65,
+          "1200": 13,
+          "1300": 9,
+          "1500": 8,
+          "1600": 4,
+          "1700": 7,
+          "1800": 3,
+          "2000": 19,
+          "2300": 7,
+          "2400": 8,
+          "2700": 5,
+          "2800": 1,
+          "3200": 1,
+          "3500": 6,
+          "3600": 2,
+          "4000": 3,
+          "4100": 5,
+          "4500": 2,
+          "4700": 2,
+          "4800": 1,
+          "5000": 1,
+          "5200": 2,
+          "5400": 3,
+          "6200": 1,
+          "7200": 3,
+          "7800": 1,
+          "7900": 1,
+          "8600": 1,
+          "9700": 2,
+          "11900": 1,
+          "14100": 1,
+          "14300": 1,
+          "18500": 1,
+          "18800": 2,
+          "19700": 1
+        },
+        "river": {
+          "100": 1375,
+          "400": 90,
+          "600": 50,
+          "700": 1,
+          "800": 10,
+          "900": 6,
+          "1000": 27,
+          "1100": 6,
+          "1200": 11,
+          "1300": 9,
+          "1400": 4,
+          "1500": 1,
+          "1600": 3,
+          "1700": 1,
+          "1800": 20,
+          "1900": 27,
+          "2000": 14,
+          "2100": 1,
+          "2200": 6,
+          "2400": 7,
+          "2500": 7,
+          "2600": 5,
+          "3300": 7,
+          "3500": 3,
+          "3600": 1,
+          "4200": 1,
+          "4300": 6,
+          "4400": 1,
+          "4600": 1,
+          "4800": 4,
+          "5000": 1,
+          "5200": 1,
+          "5400": 1,
+          "6000": 4,
+          "6400": 1,
+          "6600": 1,
+          "7200": 1,
+          "7800": 1,
+          "10800": 2,
+          "12300": 1,
+          "12500": 1,
+          "13100": 1,
+          "13500": 1,
+          "13700": 1,
+          "14100": 1,
+          "14400": 1,
+          "18500": 1,
+          "18600": 1
+        }
+      },
+      "preflop_all_in": {
+        "opportunities": 1,
+        "outcome_head_applied": 0,
+        "fold": {
+          "hands": 1,
+          "winnings_chips": -3300,
+          "bb_per_100": -3300.0,
+          "approx_ci95_bb_per_100": null,
+          "wins": 0,
+          "losses": 1,
+          "splits": 0,
+          "full_stack_losses": 0
+        },
+        "call": {
+          "hands": 0,
+          "winnings_chips": 0,
+          "bb_per_100": null,
+          "approx_ci95_bb_per_100": null,
+          "wins": 0,
+          "losses": 0,
+          "splits": 0,
+          "full_stack_losses": 0
+        }
+      }
+    },
+    "target_actions": {
+      "raise": 238,
+      "fold": 338,
+      "call": 62
+    },
+    "split_hands": {
+      "train": 3000,
+      "validation": 1000,
+      "test": 1000
+    },
+    "split_spots": {
+      "train": 398,
+      "validation": 107,
+      "test": 133
+    },
+    "replayed_decisions": 16012,
+    "ledger_sha256": "b6564a63dd6a319cd87ce4af9276b35841038a93a9390bc6831253248e88337f",
+    "finetuning_sha256": "b73edafacef0903fd5c1d2dddfbfcb645efaea974eba2351646d50ef3febba4a",
+    "manifest_sha256": "91697e74cca5365eb92fd486dc6f63da342dad04483c7265c3b2836d781916c6"
+  }
+}

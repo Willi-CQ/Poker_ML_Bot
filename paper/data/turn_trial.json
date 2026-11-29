@@ -1,0 +1,174 @@
+{
+  "design": {
+    "hands": 5000,
+    "seed": 3900000,
+    "block_size": 500,
+    "sequence": "ABBA; A=turn filter; B=raise control",
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "candidate_sha256": "63cac2f43e61b043011bca2c244c9c0a095e4d42a5ee2035c965c716bd9b163a",
+    "training_sha256": "603589046122d87796cf81bab0c8a42929f9512939c0db6aa29f5682f347df7f",
+    "request_interval_seconds": 0.2,
+    "primary": "All-hand paired fold gain on actual settlements; q*(F-X) on B, q/(1-q)*(F-X) on A continuations, zero elsewhere; two-sided block t(9) interval.",
+    "secondary": "Raw A minus B and absolute rates; paired score with turn all-in rivers integrated out; same 10 consecutive blocks.",
+    "deals": "Fresh server draws; local seeds are policy RNG only. Frozen weights. No early stopping.",
+    "split": "Per-arm chronological 60/20/20 for future fitting."
+  },
+  "result": {
+    "hands": 5000,
+    "metrics": {
+      "continued": {
+        "bb100": -65.18,
+        "ci95": [
+          -135.89858357205682,
+          5.538583572056808
+        ],
+        "block_rates": [
+          52.6,
+          48.0,
+          -144.8,
+          11.0,
+          -134.0,
+          -68.2,
+          -213.0,
+          38.2,
+          -174.0,
+          -67.6
+        ]
+      },
+      "starting": {
+        "bb100": -47.160000000000004,
+        "ci95": [
+          -138.28911506095574,
+          43.96911506095574
+        ],
+        "block_rates": [
+          66.2,
+          59.0,
+          -74.2,
+          -209.0,
+          43.0,
+          39.8,
+          49.0,
+          -300.8,
+          -25.0,
+          -119.6
+        ]
+      },
+      "difference": {
+        "bb100": -18.020000000000003,
+        "ci95": [
+          -149.03996374847293,
+          112.99996374847291
+        ],
+        "block_rates": [
+          -13.600000000000001,
+          -11.0,
+          -70.60000000000001,
+          220.0,
+          -177.0,
+          -108.0,
+          -262.0,
+          339.0,
+          -149.0,
+          52.0
+        ]
+      },
+      "paired": {
+        "bb100": 0.3295495546014643,
+        "ci95": [
+          -0.11841794233285913,
+          0.7775170515357877
+        ],
+        "block_rates": [
+          1.5051838349922195,
+          -0.1136081455327,
+          0.737248655334375,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.3196881986111715,
+          -0.21799277757138422,
+          0.06497578018096119
+        ]
+      },
+      "integrated": {
+        "bb100": 0.3295495546014643,
+        "ci95": [
+          -0.11841794233285913,
+          0.7775170515357877
+        ],
+        "block_rates": [
+          1.5051838349922195,
+          -0.1136081455327,
+          0.737248655334375,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.3196881986111715,
+          -0.21799277757138422,
+          0.06497578018096119
+        ]
+      }
+    },
+    "opportunities": {
+      "continued": {
+        "raise": 14,
+        "call": 11,
+        "fold": 12
+      },
+      "starting": {
+        "fold": 17,
+        "call": 8,
+        "raise": 16
+      }
+    },
+    "verified_decisions": {
+      "continued": 7986,
+      "starting": 7963
+    },
+    "seats": {
+      "continued": {
+        "big_blind": 1250,
+        "button_sb": 1250
+      },
+      "starting": {
+        "button_sb": 1250,
+        "big_blind": 1250
+      }
+    },
+    "sha256": {
+      "hands.jsonl": "89c521e1725fe2cd2329152ded93a42027ee08ce5c0c89667cfd4e0153007ef0",
+      "finetuning.jsonl": "644cc5e8624c524547955ecc83378423e81e33398e93a52cf275ef5cca4a6c08",
+      "manifest.json": "41ddc90412f76bb771f02c3ec0c867ad5875bb6d9222cb994fc109e0e7b41eef"
+    }
+  },
+  "pressure": {
+    "hands": 2500,
+    "reached": 325,
+    "expected_switches": 10.522101702058135,
+    "paired": {
+      "bb100": 4.175331096681097,
+      "ci95": [
+        -4.496096290796585,
+        12.846758484158778
+      ],
+      "block_rates": [
+        -20.09800865800866,
+        1.5643203463203468,
+        4.546305916305915,
+        21.149161616161617,
+        -1.9836060606060606,
+        -2.7872164502164507,
+        12.538342712842711,
+        6.601189754689754,
+        -0.024595238095238295,
+        20.24741702741703
+      ]
+    },
+    "checkpoint_sha256": "73d9512f076b1b55b7cca733267bec4635249bbeeeeee9f44a23067bcb5a8b9e",
+    "ledger_sha256": "4db5eaa40b42f8533b94ccbeb87179717a44ab763fb44f554da98d03a0275078",
+    "protocol_sha256": "f5c6647c1b7dc1f6d97359d2f2cd27e0d0b7ed3b8a9d057cdd6de20e8c7663cb"
+  }
+}

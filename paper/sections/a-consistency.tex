@@ -1,0 +1,30 @@
+\series{XX \enspace The frozen supervised reference}
+\parthead{sec:aconsistency}{Where does reference A lose chips?}
+A played 10,000 consecutive, newly dealt heads-up hands against Slumbot, starting each hand with 200 BB. The same checkpoint played both seats. The protocol specified the sample size, the two decision thresholds and five alternative policies before the first hand. A replay of the server ledger verified all \RefDecisions{} sampled decisions, their action probabilities and the final chip transfers. Opponent cards first appear at settlement.
+
+A finished at \RefNet{} BB, or \RefRate{} BB/100. The two-sided 95\% interval across 100 consecutive blocks of 100 hands runs from \RefLo{} to \RefHi{} BB/100. \RefResult{} The earlier frozen supervised deployment returned $-81.18$ BB/100 on 5,000 hands. A separate 3,000-deal run of the same reference returned $-20.03$. Each of those measurements uses its own deals.
+
+\chart{a-consistency}{.92}{Cumulative net BB and return per 100 hands in each thousand-hand batch. The two marked settlements delimit the maximum drawdown.}
+
+A won \RefWins{} hands, lost \RefLosses{} and tied \RefTies{}. It finished ahead in \RefPositive{} of the 100 blocks. The first and second halves returned \RefFirst{} and \RefSecond{} BB/100. The maximum drawdown was \RefDraw{} BB from hand \RefPeak{} to hand \RefTrough{}. Using only deals in each seat, the big blind earned \RefBB{} and the button earned \RefBTN{} BB/100.
+
+\subhead{Where the chips changed hands}
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Matched final pot (BB) & Deals & Net BB & BB/100, all deals\\\midrule
+\RefPotRows\bottomrule\end{tabular}\end{center}
+The matched pot is twice the smaller final contribution. It excludes the unmatched part of a bet that wins a fold. The last column adds up to the overall win rate. Final pot size depends on earlier actions and Slumbot's replies. The table therefore describes exposure. The separate hand file records the last betting street and the first action on which both players had invested at least 20 BB.
+
+In pots of at least 100 BB, the button accounted for \RefBigBtnNet{} BB across \RefBigBtnHands{} hands and the big blind for \RefBigBlindNet{} BB across \RefBigBlindHands{}. This seat breakdown identifies the trajectories to inspect when reviewing large commitments. An alternative action taken earlier can change whether the hand reaches this pot size at all.
+
+\subhead{What happens when one decision changes?}
+\begin{center}\footnotesize\begin{tabular}{@{}p{.41\linewidth}rrrr@{}}\toprule
+Alternative to A & Cases & Gain & Lower & Upper\\\midrule
+\RefProbeRows\bottomrule\end{tabular}\end{center}
+Gains are additional BB per 100 of all deals. Each alternative is scored separately against A and uses only the first qualifying decision per hand. Calling instead of raising on the river, or checking behind, goes straight to showdown. The disclosed cards and pot give the exact alternative settlement. Folding returns the negative of the chips already invested. The turn rule applies when calling the outstanding wager would take the agent's total investment to at least 20 BB.
+
+The flop rule shifts half the check probability to a 1 BB opening bet. It applies in the big blind after calling a 2 BB button open, with estimated equity of at least 80\% and base check probability from 10\% to 90\%. The estimate weights the observed terminal return by the change in probability of the sampled action divided by its original probability. All other hands contribute zero. Each two-sided interval uses 99\% confidence across the same 100 blocks, giving a Bonferroni family confidence level of at least 95\% under the block-interval assumptions. Some alternatives occur on the same deal. \RefPassed{}
+
+The largest point estimate came from the turn. Folding instead of the sampled raise saved 3,679 BB on 52 hands and gave up 2,035 BB on 38 others. In 85 hands, A's turn raise was itself the first action to take both players to 20 BB invested. Those trajectories cost 2,597 BB in total. The fold rule had 90 opportunities because it also applies when the threshold was already reached. An experiment comparing fold, call and raise at these observed prices could evaluate the value of calling through the river. Only 25 river calls cost at least 50 BB. Folding those would have saved 1,891.5 BB on 17 hands while giving up 1,666 BB on eight.
+
+\phantomsection\label{sec:researchconclusion}\subhead{Research conclusion}
+A won \RefWins{} of the 10,000 hands. Its return was \RefRate{} BB per 100 hands (95\% block interval $[\RefLo,\ \RefHi]$). The 182 hands with final matched pots of at least 100 BB accounted for 5,554 BB of the 5,917 BB net loss. This concentration identifies where A lost chips. Of the five prespecified changes, folding in place of a high-commitment turn raise had the largest estimated gain, $+16.44$ BB per 100 hands dealt. Its 99\% interval ran from $-2.43$ to $+35.31$, and all five intervals included zero after adjustment for multiple comparisons. A remains the project's final reference model.

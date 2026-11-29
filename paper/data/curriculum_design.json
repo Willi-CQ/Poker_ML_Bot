@@ -1,0 +1,15 @@
+{
+  "train_deals": 10000,
+  "validation_deals": 6000,
+  "historical_test_deals": 5000,
+  "synthetic_train": 1000000,
+  "synthetic_test": 100000,
+  "seed": 5500000,
+  "cases_per_board": 100,
+  "scope": "First sampled own river raise against a wager; replace a learned fraction with a closing call.",
+  "synthetic": "New legal board and hole cards. Reuse a complete minimum-raise path from training only, matched on both made-hand classes. Balance observed public price/seat/line categories within each pair of classes. Recompute both returns with new cards. Targets after the raise assume the donor actions occur.",
+  "inputs": "Uniform equity enumerates all 990 legal opponent hands. Other inputs are public price, pot, seat, previous aggression, facing bet/raise and board texture. Private opponent cards and replies are target data.",
+  "fit": "Learn signed flat-minus-minimum-raise gain scaled by (10+pot+price). Public pot weight clipped to [0.5,4]. Set 0/25/50/75/100 percent synthetic weight and ridge 0.002,0.02,0.2. Select within each training arm on the validation lower block interval. Evaluate real-only, synthetic-only and mixed on the same reserved deals.",
+  "prior_knowledge": "The historical test run was previously published. No rows from it enter fitting or model selection. Exclude all source river boards from generated cards and keep synthetic test boards separate.",
+  "live": "2000 fresh deals at seed 5600000, frozen supervised parent. On the first proposed own river raise mix the learned policy, minimum raise and legal half-pot raise with equal assignment mass. Combine identical wire actions. Estimate chip contrasts per 100 dealt with 20 chronological blocks."
+}

@@ -1,0 +1,9 @@
+{
+  "format": "small-pot-turn-call-v1",
+  "pot_below_bb": 20.0,
+  "offset_bb": 2.9975493134271183,
+  "training_calls": 38,
+  "baseline_filename": "uncalibrated.json",
+  "baseline_sha256": "c8e308cfbf596769306962cdf6b721e46b08e23ae97dcf15d564bb38e58a688b",
+  "source_sha256": "499e0c50165e98d405f1b2182333f3ba857065dbbe837c92ec286f752fcfad5d"
+}

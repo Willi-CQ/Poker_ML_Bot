@@ -1,0 +1,32 @@
+\series{XVIII \enspace First to act on the flop}
+\parthead{sec:flopopening}{Choosing a flop bet in the big blind}
+Slumbot opens to 2 BB on the button and our big blind calls. The flop pot is 4 BB and the effective stack is 198 BB. Across four earlier deployments this public state occurred on 6,061 of 19,000 deals. The agent bet 1 BB on 4,996 of these occasions. All 13,758 of its flop bets and raises across these deployments used the legal minimum. The observed reach of 31.9\% makes a gain of about 0.16 BB per opportunity worth 5 BB/100 across all deals.
+
+The frozen supervised river agent supplied reference A and every subsequent decision of the challengers. B could check or bet 1 BB. C could also bet 2.67 BB. We solved a restricted opening game separately for both action sets by regret matching. The button could check back or bet after a check, and fold, call or raise after a wager. Each branch included sampled turn and river play up to settlement. Research on continual solving and state-dependent action sets motivated this design \cite{deepstack,licfr2024}. Its values depend on the fitted ranges, the available replies and the policies used later in the hand.
+
+The archive supplied the two preflop ranges, smoothed by starting-hand combination count. Forty-eight texture-stratified flops supplied 1,152 training deals. Each deal used distinct cards and a common runout across alternative actions. The challenger mixes the learned opening strategy equally with A. Twenty-four different flop rank triples were reserved for local evaluation. The table scales the paired big-blind differences by historical reach. With our agent on the button all variants took the same actions. The aggressive profile also tilted the button's starting range toward higher cards.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Frozen opponent & B over A & C over A & C over B\\\midrule
+\FlopLocalRows\bottomrule\end{tabular}\end{center}
+
+The candidate with the larger worst-profile gain was \FlopSelected{}. A separate, 600-deal development pilot assigned each opening action with probability one third. On \FlopPilotSpots{} opportunities the server supplied actual responses. The historical range table lacked a button-specific high-price flop cell, so the simulator borrowed that price band from the other seat. Slumbot folded 27 times on 56 bets of 2.67 BB, against about 16 folds expected from the model. It folded 10 times on 68 minimum bets. These frequencies measure the immediate response. Profitability also depends on the stakes and results after calls and raises.
+
+\chart{flop-opening-pilot}{.84}{Randomized development pilot. The first pair measures bets after a check. The remaining pairs measure folds to each bet size.}
+
+An exploratory comparison of always using 2.67 BB versus 1 BB at the target gave \FlopSizeEffect{} BB/100 over all pilot deals. The six-block interval was $[\FlopSizeLow,\FlopSizeHigh]$. The wide interval includes both substantial gains and losses.
+
+\parthead{sec:flopconfirmation}{A fresh test against Slumbot}
+The pilot variance gave a planned maximum of \FlopPlanned{} independent server deals to distinguish a gain of 5 BB/100 from zero at nominal 80\% power. Within each seat and 100-deal block, randomized pairs assigned the reference and the selected challenger. Both policies were frozen. Every deal and wire action was replayed. The pilot contributed no confirmation hands.
+
+At the opening state let $d_a=p_{\rm new}(a)-p_{\rm A}(a)$, let $m_a$ be the mean of those two probabilities and let $q_a$ denote the frozen local action value. The registered contribution on a hand that took action $a$ and earned net $Y$ was
+\[
+ \sum_j d_j q_j+\frac{d_a}{m_a}(Y-q_a).
+\]
+Other hands contribute zero because the two policies agree everywhere else. Marginalizing over the assigned policy and using a fixed value estimate reduces action noise \cite{dudik2011context}. We also report actual seat-standardized arm results and their direct difference. The intervals use consecutive 100-hand block sums.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Measure & BB/100 & Lower & Upper\\\midrule
+\FlopLiveRows\bottomrule\end{tabular}\end{center}
+
+The confirmation settled \FlopDealt{} hands and reached the opening decision \FlopSpots{} times. \FlopDisposition{} The predeclared rule could stop for futility when conditional power under the observed trend fell below 10\%. At an interim stop the displayed intervals are descriptive. Adoption requires a completed final estimate of at least 5 BB/100 and a lower 95\% limit above zero.

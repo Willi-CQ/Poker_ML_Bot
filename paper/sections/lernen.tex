@@ -1,0 +1,95 @@
+\series{II \enspace Learning from losses}
+\parthead{sec:reward}{What fourfold weighting buys}
+The direct fold head can only increase the chance of folding in its target region. When a few costly continuations dominate the fit, even a largely constant score can achieve a positive training objective. To see this, let $w_{it}=1+(m-1)\Ind\{|D_{it}|\ge20\}$ with multiplier $m$. The real-data term in the objective is proportional to
+\begin{equation}
+ J_{\rm real}(\theta)=\frac{1}{n_{\rm active}}\sum_{i=1}^{n_{\rm active}}
+              \sum_t S_{it}q_{it}\,w_{it}D_{it}. \label{eq:direct}
+\end{equation}
+The original fit used 785 decisions from 658 active hands. Evaluation divides by every dealt hand. Training mixed in a 10\% synthetic all-in objective and penalised the squared weights of the linear head. A $1\times$ control used the same samples and selection rule. The saved epoch maximised unweighted paired net return on 1,000 validation hands.
+
+\subhead{A constant-score diagnostic}
+With one active decision per hand and constant $q$, $J(q)=q\,\overline{wD}$. A positive average pushes $q$ toward one. A fourfold multiplier changes the average and the gradient without adding information to distinguish a bad continuation from a successful bluff. In the fit, 90 costly and 60 profitable continuations received the higher weight.
+
+A realised $+80$ BB for folding supplies $+320$ before multiplying by $S q$. A continuation worth 60 BB over folding supplies $-240$. At the table the monetary effects remain $+80$ and $-60$. This distinction is why we report the unweighted payoff and the frequency of folding profitable reference lines. Mining six severe-loss blocks did not assign a common sign to their hands. A profitable bluff in one of those blocks could still receive fourfold weight for continuing.
+
+\parthead{sec:guard}{Keeping profitable continuations}
+The guarded head gives each reward sign half of the training objective. Let $\ell$ be its fold logit, $e$ the exposure and $a=e|D|w$. Exposure equals one on recorded continuations and the reference call probability on synthetic all-ins. For $A_\pm=\sum_{\pm D>0}a$,
+\begin{align}
+ L_\pm={}&\frac{1}{2A_+}\sum_{D>0}a\log(1+\exp(-\ell))\\
+         &+\frac{1}{2A_-}\sum_{D<0}a\log(1+\exp(\ell)).
+\end{align}
+At equal logits, observations with $D=30$ and $D=5$ have a gradient magnitude ratio of $4(30)/5=24$ within their sign group. The resulting sigmoid is an action-control parameter. Its output has no direct interpretation as the probability that the original play was an error.
+
+\subhead{A calibration constraint that can fail out of sample}
+For profitable references $\mathcal P=\{(i,t):D_{it}\le-20\}$, find a constant logit offset $b\le0$ satisfying
+\begin{equation}
+ \frac{\sum_{\mathcal P}(1-p_{f,it})\,\sigma(\ell_{it}+b)}
+      {\sum_{\mathcal P}(1-p_{f,it})}\le0.35. \label{eq:guard}
+\end{equation}
+The fraction is the additional share of profitable continuation mass removed. Its monotonicity in $b$ permits bisection. Fit and validation each yield an admissible offset, and the stricter one is used. The weighted guarded model selected epoch 210 and $b=-1.095$.
+
+On 18 profitable archive-test continuations, mean fold probability rose from 22.64\% to 54.59\%. It retained $(1-0.5459)/(1-0.2264)=58.7\%$ of the original continuation mass. The fitting target was at least 65\%. The shortfall illustrates why a training constraint needs independent measurement, particularly when the valuable tail contains few hands.
+
+\parthead{sec:synthetik}{How much information is in 640,000 decks?}
+The first augmentation keeps all known cards and actions through the last actual betting decision. Each source hand receives 512 legal completions. A fold has a deterministic payout. A completed river has a deterministic showdown. A called all-in with board cards outstanding is the case in which a new runout changes the recorded payoff.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Source & States & Completions & Decks\\\midrule
+Recorded trajectories & 994 & 512 & 508,928\\
+New hole cards on recorded all-in lines & 2,048 & 64 & 131,072\\\midrule
+Total & & & 640,000\\\bottomrule
+\end{tabular}\end{center}
+Only five of the 994 trajectories had a called all-in with an incomplete board. One also contained a targeted decision. Given both private hands after a turn all-in, only 44 river cards remain. A flop all-in has $\binom{45}{2}=990$ unordered runouts. Exact enumeration is feasible in both cases.
+
+The second deck uses 68 training all-in situations as donors for the board, opponent hand and public line. New hero cards respect blockers. Of the 2,048 states, half fall within the target action region. With only call and fold legal, the expected gain from an additional fold is proportional to $p_{\rm call}D_{\rm fold-call}$. A weak hand the parent already almost always folds contributes little to this policy change.
+
+\subhead{The cluster is the unit of replication}
+For $M$ independent source states and $K$ conditionally independent completions per state, the law of total variance gives
+\[
+ \operatorname{Var}(\bar Y)=\frac{\operatorname{Var}(\E[Y\mid S])}{M}
+                     +\frac{\E[\operatorname{Var}(Y\mid S)]}{MK}.
+\]
+Adding completions reduces only the second term. Different hero-card samples can also share a donor. The trainer averages completions within state, and the split is made above the deck level.
+
+\parthead{sec:trennung}{Does the fold score rank the right hands?}
+The final 3,000 archive hands reached 379 target decisions across 317 hands. The direct model increased fold probability on 41 costly continuations from 19.6\% to 98.3\%. On 18 profitable ones it increased the rate from 22.6\% to 98.8\%. Those two numbers are consistent with a general increase in folding across both tails.
+
+\chart{selektion}{.97}{Empirical distributions of the guarded head's additional fold chance. A desirable score places the costly-continuation distribution farther to the right. Labels use a realised difference of at least 20 BB.}
+
+For costly cases $L$ and profitable cases $W$, define
+\[
+ \widehat{\mathrm{AUC}}=\frac{\sum_{i\in L}\sum_{j\in W}
+       [\Ind\{q_i>q_j\}+\tfrac12\Ind\{q_i=q_j\}]}{|L||W|}.
+\]
+The result is \ArchivAUC{} on the archive test and \FrischAUC{} on the subsequent reference arms, which contained 34 costly and 24 profitable continuations. A score with no ranking information has expected AUC 0.5. These small samples do not establish that reversing the score would help. AUC discards magnitudes and depends on which states the reference reaches.
+
+On 2,000 fresh reference hands, the direct model would have saved 972 BB on costly continuations and given up 1,054 BB on profitable ones. The guarded model's amounts were 333 and 506 BB. Smaller changes inside the two cutoffs complete the net result. Equation~\eqref{eq:stopping} discounts opportunities by the probability of surviving earlier interventions in the same hand.
+
+\parthead{sec:proben}{Six counterfactual checks}
+Five previously specified probes and a river rule selected on a separate 2,000-hand sample were tested on the 10,000-hand archive. Each acts only at the first qualifying decision in a hand. A fold, closing call or check behind can be settled on the revealed cards. The two nonterminal flop/turn probes use the recorded action probabilities.
+
+Let $p_L,p_R$ be the probabilities of two legal actions and $v=p_L/(p_L+p_R)$. Multiplying their odds by four in favour of $L$ gives importance ratios
+\[
+ r_L=\frac4{1+3v},\qquad r_R=\frac1{1+3v},\qquad r_a=1\quad(a\notin\{L,R\}).
+\]
+The observed action contributes $(r_a-1)(X+u)$ to a payoff difference. Adding the sunk amount $u$ preserves the conditional expectation because $\E_{\pi_0}[r_a-1\mid I]=0$. Actions receiving weight must have support under the reference.
+
+\chart{gegenproben}{.98}{Raw payoff changes, with simultaneous intervals from twenty chronological blocks and a six-test Bonferroni correction.}
+
+For $m=6$, the two-sided critical value is $t_{19,1-.05/(2m)}$. All six intervals include zero. Flat-calling in place of 473 small river raises would have gained 578 BB, or $100(578)/10{,}000=5.78$ bb/100. Adding the six point estimates could assign different interventions to a single trajectory and would not evaluate a jointly deployed policy.
+
+A later fold rule was recorded at hand 6,177. The final 3,000 hands yielded $+37.37$ bb/100 with a block interval of $[8.63,66.10]$ for that separately timed test. This observation motivated the subsequent learned fold heads.
+
+\parthead{sec:abba}{Fresh deals versus shared trajectories}
+Each of the first two controlled live trials consisted of 500 consecutive four-hand groups. The order A--B--B--A gave each policy both seats. A denotes that trial's candidate, B the parent. Every deal was new. For net returns measured in BB,
+\[
+ d_j=(X_{j1}+X_{j4}-X_{j2}-X_{j3})/2,\quad
+ \hat\delta=100\bar d,\quad \widehat{\mathrm{SE}}=100s_d/\sqrt{500}.
+\]
+A common additive linear trend within groups cancels because $1+4=2+3$. Nonlinear shifts can remain. The deals within a group are not duplicates.
+
+\chart{kontraste}{.97}{The two live contrasts use separate deals. Each paired replay uses the same 2,000 fresh parent hands and four 500-hand blocks. The two replay estimates are correlated.}
+
+The direct head returned $-17.65$ against the parent's $-86.40$ bb/100, a difference of $+68.75$ with approximate 95\% interval $[-85.95,223.45]$. The guarded head returned $-19.05$ against $-31.35$, a difference of $+12.30$ with interval $[-130.11,154.71]$.
+
+On the common parent trajectories, the stopping calculation gave $-6.41$ and $-8.70$ bb/100. Their paired difference was $+2.29$ with block interval $[-46.79,51.37]$. The guarded $4\times$ versus $1\times$ comparison was $-5.30$ with interval $[-18.18,7.58]$. The apparent improvement in a particular live series therefore gives little information about the marginal benefit of fourfold weighting.

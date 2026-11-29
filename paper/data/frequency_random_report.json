@@ -1,0 +1,15 @@
+{
+  "seed": 5810000,
+  "hole": [
+    "8h",
+    "8c"
+  ],
+  "board": [
+    "Ks",
+    "7d",
+    "3s"
+  ],
+  "net_bb": 3.0,
+  "decisions": 2,
+  "action": "b200b300c/b100f"
+}

@@ -1,0 +1,137 @@
+{
+  "design": {
+    "hands": 5000,
+    "seed": 3700000,
+    "block_size": 500,
+    "sequence": "ABBA; A=candidate; B=guarded parent",
+    "parent_sha256": "1404b5d12bece94508652c3acd0f0e8f441cb78ff61226e41e1ea2366cd0797c",
+    "candidate_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "source_sha256": "b6564a63dd6a319cd87ce4af9276b35841038a93a9390bc6831253248e88337f",
+    "primary": "A minus B raw bb/100, ten chronological 500-hand blocks, two-sided t(9) interval",
+    "secondary": "absolute arm rates and single-intervention replay on the 2500 parent hands",
+    "features": [
+      "intercept",
+      "equity_centered",
+      "is_river",
+      "is_turn",
+      "price_fraction_centered",
+      "facing_raise"
+    ],
+    "request_interval_seconds": 0.2,
+    "future_data": "Per-arm chronological 60/20/20 split by trial hand number. Outcomes held fixed until all hands settle."
+  },
+  "result": {
+    "hands": 5000,
+    "primary": {
+      "bb100": 103.16000000000001,
+      "ci95": [
+        -1.6850405723143211,
+        208.00504057231433
+      ],
+      "block_rates": [
+        7.6000000000000085,
+        98.4,
+        -209.8,
+        11.800000000000011,
+        220.0,
+        252.60000000000002,
+        250.2,
+        91.4,
+        68.6,
+        240.8
+      ]
+    },
+    "parent_replay": {
+      "bb100": 11.782388547164555,
+      "ci95": [
+        -2.9316949849518874,
+        26.496472079281
+      ],
+      "block_rates": [
+        -7.634015538476421,
+        22.985289182904648,
+        -6.59551276608243,
+        -7.033858907236456,
+        31.34306182512262,
+        -22.98737537287606,
+        33.05541856094152,
+        28.474327660558767,
+        27.239573452612703,
+        18.97697737417664
+      ]
+    },
+    "replayed_decisions": {
+      "continued": 7978,
+      "starting": 8001
+    },
+    "opportunities": {
+      "continued": {
+        "river": 68,
+        "turn": 32,
+        "flop": 13
+      },
+      "starting": {
+        "flop": 26,
+        "river": 68,
+        "turn": 41
+      }
+    },
+    "arms": {
+      "continued": {
+        "bb100": -17.88,
+        "ci95": [
+          -72.99408878285202,
+          37.23408878285201
+        ],
+        "block_rates": [
+          -77.6,
+          -30.0,
+          -16.0,
+          -105.6,
+          59.4,
+          109.2,
+          -137.8,
+          42.2,
+          -41.4,
+          18.8
+        ],
+        "hands": 2500,
+        "net_bb": -447.0,
+        "seats": {
+          "big_blind": 1250,
+          "button_sb": 1250
+        }
+      },
+      "starting": {
+        "bb100": -121.04,
+        "ci95": [
+          -224.78307008653005,
+          -17.296929913469967
+        ],
+        "block_rates": [
+          -85.2,
+          -128.4,
+          193.8,
+          -117.4,
+          -160.6,
+          -143.4,
+          -388.0,
+          -49.2,
+          -110.0,
+          -222.0
+        ],
+        "hands": 2500,
+        "net_bb": -3026.0,
+        "seats": {
+          "button_sb": 1250,
+          "big_blind": 1250
+        }
+      }
+    },
+    "sha256": {
+      "hands.jsonl": "e5edbb2c49748f002c52a8324bc3ac36f9e2eb8f8ceae7fac713b9d2dc801e71",
+      "finetuning.jsonl": "334202c8135f999a973dd84be9cd1c020bf58559e0743f483abc3b37c1a00cd4",
+      "manifest.json": "d1caf232d8ced26da1b11ded4f48315693e274602056daede9d27d71854e4a4e"
+    }
+  }
+}

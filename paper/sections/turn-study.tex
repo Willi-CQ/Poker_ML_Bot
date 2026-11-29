@@ -1,0 +1,91 @@
+\series{VI \enspace Pricing the turn decision}
+\parthead{sec:turnfit}{Learning the value of stopping on the turn}
+In the preceding experiment, eight of the candidate's sixteen losses of at least 50 BB first reached the large-raise trigger on the turn. A player who folds at that decision ends the hand with $F=-s$, where $s$ is the amount already invested. If continuing yields terminal net $X$, then $F-X$ prices an executable alternative on the same history. A successful bluff or a profitable call produces a negative training target whenever its payoff exceeds $F$.
+
+The late filter reuses the first postflop minimum-raise crossing defined in Section~\ref{sec:raise}. It can act only if that first crossing opportunity falls on the turn. Conditional on a planned call or raise $a$, its design vector is
+\[
+ x_a=(1,\ 2e-1,\ 2c/(P+c)-1,\ \Ind\{\text{facing a raise}\},\
+        \Ind\{a=\text{raise}\}).
+\]
+Here $P$ includes the opponent's wager, $c$ is the call price and $e$ is equity against a uniform holding with a sampled river. Ordinary folds provide exposure counts. Only observed continuations carry a label for continuing.
+
+For each of the two previous 5,000-hand files we use deals 1--3,000 for fitting, 3,001--4,000 for validation and 4,001--5,000 for an internal check. The parent is the previous raise-control policy. Before the first crossing the archived behaviour and parent coincide; after that one crossing the previous raise controller cannot fire again. We weight each continuation by the ratio of its parent and logged action probabilities at the crossing. The early-street mass limit bounds the ratio by 1.75. With $W$ diagonal in those weights,
+\[
+ \hat\beta=(X^\top W X+8I)^{-1}X^\top Wg,\qquad
+ q_a=\tfrac12\min\{1,\max(0,x_a^\top\hat\beta/50)\}.
+\]
+The candidate moves $q_Cp_C+q_Rp_R$ of the parent's total probability to folding. The weighted regression sees 22 calls and 38 raises among 92 fit opportunities. Its centred equity coefficient is $-15.41$ BB and its planned-raise coefficient is $-6.32$ BB.
+
+If both players already put all their chips in on the turn, training can average the payoff over the 44 legal rivers given the two revealed holdings. Each deal retains one training weight. None of the 60 fit continuations in this experiment met that condition. Six qualifying deals appeared across the two internal checks. The primary prospective measure uses actual settlements.
+
+\parthead{sec:turnearly}{Moving the decision earlier}
+On the 6,000 fit deals, the late filter would change only 0.232 actions in expectation. A fixed secondary comparison applies a constant reduction of \TurnConstant{}\% to every eligible continuation, matching the learned policy's expected fold mass in that fit population. This comparison was specified during collection, before inspecting fresh payouts.
+
+We trained a second challenger from the 2,500 previous hands actually played by raise control. At the first wager our player faces on the turn, the filter checks whether the call price is at least 2 BB. A prior check or opening bet by our player can precede this decision. If the first price is smaller, a later raise cannot activate the filter. This rule operates earlier in the betting sequence and can also reach a two-action fold-or-call node.
+
+We match continuations in 24 public cells. The axes are uniform equity below 35\%, from 35\% to below 60\%, or at least 60\%; call price below or at least a quarter of the pot after calling; an opening wager or a raise by the opponent; and a planned call or raise by our player. For a cell $j$ with $n_j$ prior continuations, the fitted action reduction is
+\[
+ \bar g_j=\frac{\sum_{i\in j}(F_i-X_i)}{n_j+8},
+ \qquad q_j=\tfrac12\min\{1,\max(0,\bar g_j/25)\}.
+\]
+Eight observations at zero gain define the shrinkage towards the parent. An unobserved cell gives $q_j=0$. With seven observations totalling $+120$ BB, for example, the smoothed estimate is $+8$ BB and the fraction redirected is $0.16$.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Late filter}&\multicolumn{2}{c}{Earlier filter}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& Reached & Replay bb/100 & Reached & Replay bb/100\\\midrule
+\TurnSplits\bottomrule\end{tabular}\end{center}
+The earlier filter used 1,500 fit hands and two separate sets of 500 internal check hands. Its positive fit estimate reversed on both checks. We froze the table before inspecting fresh payoffs and evaluated it in shadow on the 2,500 new parent deals. The late filter and its parent were the two policies actually deployed.
+
+\parthead{sec:turnlive}{A paired test with two live policies}
+Each four-hand group assigns the late filter, parent, parent and late filter in order. A completed turn fold closes the hand. Until the one eligible decision both strategies coincide. On a parent deal that continues with action $a$, the single-deal score for the new policy is $q_a(F-X)$. On a new-policy deal, action $a$ occurs with probability $(1-q_a)p_a$; replacing the lost sampling mass gives the score
+\[
+ D_i=\begin{cases}
+ q_a(F-X),&\text{parent arm, observed continuation},\\
+ \dfrac{q_a}{1-q_a}(F-X),&\text{new arm, observed continuation},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Both expectations give the same policy difference under a common environment. The multiplier on the new arm is at most one. The registered primary measure is $100\sum_i D_i/5000$ with a two-sided $t_9$ interval from ten chronological 500-hand blocks. Absolute live results and the independent-deal raw arm contrast are secondary measures.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Policy (2,500 hands) & Net BB & bb/100 & Lower 95\% & Upper 95\%\\\midrule
+\TurnArms\bottomrule\end{tabular}\end{center}
+The live candidate-minus-parent difference was \TurnRaw{} bb/100. The late candidate had positive net returns in \TurnPositive{} of ten blocks. The primary paired estimate was \TurnPrimary{} bb/100 with interval $[\TurnLo,\TurnHi]$. The two figures use different information from the same deals.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Change relative to the specified reference & bb/100 & Lower 95\% & Upper 95\%\\\midrule
+\TurnResults\bottomrule\end{tabular}\end{center}
+The integrated-river row changes the payoff estimator only for hands where future betting had already ended. Learned minus constant uses the same observed action and the actual behaviour arm as the paired score. The earlier filter uses only unchanged parent deals. Secondary intervals are pointwise.
+
+The raise-control checkpoint played 2,500 hands in each of the two successive experiments. Across its 5,000 actual hands it returned \TurnPooled{} bb/100 ($[\TurnPooledLo,\TurnPooledHi]$, 20 equal blocks of 250 hands). This descriptive series assumes comparable service conditions across the two collection periods.
+
+\parthead{sec:turncoverage}{How many decisions tested the hypothesis?}
+The expected number of switched continuations across the late-filter and parent states was \TurnExposure{}. We recovered the parent's probability on a candidate continuation by dividing its logged probability by $1-q_a$. Only \TurnActive{} observed continuations had a positive fitted reduction. The registered paired block mean differed from zero in \TurnBlocks{} of ten blocks. Sparse exposure limits how much the estimated interval can tell us about future rare losses. In particular, ten identical zero blocks would produce a zero-width empirical interval without establishing exact population equivalence.
+
+On \TurnShadowN{} reached parent states, the earlier filter moved \TurnShadowMass{} actions in expectation and assigned positive fold probability to \TurnShadowActive{} observed continuations. Its paired estimate was \TurnShadow{} bb/100. Adding the shadow score to each reference hand's actual payoff gives an estimated absolute rate of \TurnShadowValue{} bb/100, with block interval $[\TurnShadowAbsLo,\TurnShadowAbsHi]$. This calculation preserves the within-block covariance between reference payoffs and the fold adjustment. The earlier filter was evaluated on those 2,500 recorded parent deals.
+
+\chart{turn-blocks}{.89}{Contribution per 100 dealt hands. The upper panel uses both live arms with the correction specified in Section~\ref{sec:turnlive}. The lower panel uses 250 parent hands per block. The two vertical scales are independent.}
+
+All \TurnVerified{} logged decisions were reconstructed with their original policy seeds; wire actions, settlement and card disclosure were audited for every hand. The release includes the fit cases in \path{data/turn_fit.json}, the independent-deal and paired observations in \path{data/turn_hands.csv}, and the registered protocols and checksums in \path{data/turn_trial.json} and \path{data/turn_ablation_protocol.json}. The portable rebuild refits both candidates and checks the block results. The first six parts of the report cover 34,500 distinct deals.
+
+\parthead{sec:turnlimits}{What could the strategy change on these deals?}
+The probability of switching sets a limit on the chip effect available to a fold filter. At reached state $i$ let $m_i=p_Cq_C+p_Rq_R$ be the parent's action mass redirected to folding, and let $s_i$ be the agent's sunk investment. A continuation's net hand return is between $-200$ and $+200$ BB. Folding returns $-s_i$ BB. For the same observed states, the conditional policy-value change therefore satisfies
+\[
+ \frac{100}{N}\sum_i m_i(-200-s_i)
+ \;\le\; \bar\delta_{\rm states} \;\le\;
+ \frac{100}{N}\sum_i m_i(200-s_i),
+\]
+with zero mass at unreached decisions. For the late filter this gives $[\TurnFloor,\ \TurnCeil]$ bb/100. The calculation uses known stacks and the frozen policies' public probabilities. It conditions on the empirical mix of states rather than modelling which hands the server may deal next. The paired payoff estimate uses realised action draws, so it need not fall inside these conditional bounds on every sample.
+
+\subhead{Two reference hands behind the earlier filter}
+The table picks the lowest and highest nonzero weighted scores among actual reference-arm continuations. A positive fold gain means that folding at this turn price would have saved money. A negative value measures the payoff that the fold would have given away. The last column multiplies the realised alternative by the fraction of planned continuations actually suppressed. Case selection favours extremes; the all-deal estimate includes their profitable and losing counterparts as well as the unexposed hands.
+\begin{center}\small\begin{tabular}{@{}rlrrr@{}}\toprule
+Deal & Planned action & Reduction (\%) & Fold gain (BB) & Weighted gain (BB)\\\midrule
+\TurnCases\bottomrule\end{tabular}\end{center}
+
+\subhead{Where the shadow gain came from}
+One group supplied 3.55 of the 4.18 bb/100 estimated gain. These were 28 planned re-raises against an opponent raise, at 35--60\% uniform equity (upper end excluded) and call price of at least 25\% of the pot after calling. Folding would have saved chips on 13 continuations and given up profit on 15. The saved amounts were larger in aggregate. Both extreme cases above belong to this group. The group was identified after the test. A new confirmation sample should target this public situation and retain its profitable re-raises alongside the losses.
+
+\subhead{Reusing these hands}
+The late filter's actual deals document what happens following both deployed policies. The earlier filter's paired scores support changes that substitute one terminal fold at its defined trigger. A policy that also changes what happens after a call would require new continuation evidence. A future fit using these rows must reserve a fresh set of hands for confirmation.

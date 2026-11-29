@@ -1,0 +1,12 @@
+{
+  "hands": 10000,
+  "first_policy_seed": 5100000,
+  "candidate_sha256": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+  "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+  "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+  "opponent": "Anonymous server-dealt Slumbot, 200 BB per hand. Frozen candidate in both seats.",
+  "primary": "Realised net BB per 100 hands and a two-sided t interval across 100 consecutive 100-hand blocks.",
+  "secondary": "Block signs, worst and best block, peak-to-trough drawdown, halves, seats and eligible river actions.",
+  "river": "Score the public pre-action forecast on the final reveal. Price the call-to-fold shift against the parent on the same river states.",
+  "previous_hands_included": 0
+}

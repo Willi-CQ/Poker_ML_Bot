@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "overnight-supervised-5400000": "3c1a0fcfe42655647d7e57963fa50eb0d19d927d83106054bdc0b711b12d7f6a",
+    "river-frequency-confirmation-5800000": "9655e3dd7ff56e83cdc72abc355da1de770bfb14c58b1e66e868ba9641d313e3",
+    "flop-opening-pilot-6100000": "226d2424981b07f351c88a85e6c86a31d292c53980ebbdae4b49f695c5fb66ef",
+    "flop-opening-confirmation-6200000": "c2450fc3f1d2ad11a3281d43b5035d3818fd12458a8aa3972f59f24a6ee2ede9"
+  },
+  "synthetic_bank": "d4c31fe253ef80db0ea2a1e93391478d11f1783fe92db5427c69c432c278b0b3",
+  "base_model": "e3bd6527b58df816325e107f25fed14e04bd39c841fc7973963ba5b03ea2abac",
+  "parent": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+  "code": {
+    "train_flop_response.py": "00bb473a68e1a273bc7558cb59c4218c8c5b0dc11c247de79be0dc4d7645e829",
+    "flop_response_math.py": "c012c6dffa8b29faf87e68a7a26dc4d8a0f833049969e278f417f94948b464ba",
+    "flop_opening_pilot.py": "910a3d7d3578afb520095674456d63fcb49ac6227e7747b767d228edc53caad8",
+    "flop_opening_model.py": "495e2e5ba989bbecbf5c25f16ac1f17e198c159618664c60109310a58fa18f5d"
+  },
+  "inputs": "Opening b200c/ as BB; hero equity quintile and original public check probability. Each dealt hand contributes at most once. Chip target is terminal net BB. Conditional values keep observed opponent folds, calls and raises including later payments.",
+  "fit": "Use known action propensities and Kish effective counts within action. Size calibration borrows other equity groups and a 24-case simulated prior. Chip values use the same prior strength. Subtract one bootstrap SE of each action advantage over 1 BB; mix 30% learned policy with A. In highest equity bucket only add check mass if the one-sided 90% bootstrap lower point of check minus small bet is positive. 400 resamples of 100-deal blocks within run.",
+  "validation": "1000 new deals starting at 6400000 after freeze. At target play 75% D and 25% uniform over check/1 BB/2.67 BB for support. Primary known-propensity doubly robust D minus A in BB/100 over all deals. Secondary Brier of reply calibration, isolated calibration and strong-check controls. 100-hand block t intervals, no interim selection. Promotion requires primary mean >=5 and 95% lower bound >0."
+}

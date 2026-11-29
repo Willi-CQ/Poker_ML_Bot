@@ -1,0 +1,254 @@
+{
+  "model": {
+    "format": "open-turn-continuation-v1",
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "features": [
+      "intercept",
+      "range_equity_centered",
+      "log_pot",
+      "equity_log_pot",
+      "price_fraction",
+      "opponent_raise",
+      "button",
+      "range_minus_uniform"
+    ],
+    "coef": {
+      "call": [
+        2.454474159600138,
+        -0.021213069446101032,
+        -7.109742957582012,
+        -0.9392465621876436,
+        -0.025197815754178888,
+        -1.6496494139514373,
+        -0.7021356669868907,
+        1.1003455283441659
+      ],
+      "raise": [
+        -7.184710628020565,
+        4.44718572324745,
+        11.608022032392075,
+        -15.942639939432901,
+        -1.4189351246688438,
+        -4.2115109757667675,
+        -1.867492767365666,
+        4.171813638128232
+      ]
+    },
+    "ridge": 32.0,
+    "min_probability": 0.05,
+    "cap": 0.5,
+    "temperature_bb": 10.0,
+    "fits": {
+      "call": {
+        "rows": 220,
+        "ess": 173.1196210028652
+      },
+      "raise": {
+        "rows": 746,
+        "ess": 657.3106140914396
+      }
+    },
+    "sources": {
+      "slumbot-raise-control-3700000": {
+        "hands": 2500,
+        "split": "train",
+        "sha256": "e5edbb2c49748f002c52a8324bc3ac36f9e2eb8f8ceae7fac713b9d2dc801e71",
+        "arm": "continued"
+      },
+      "slumbot-turn-fold-3900000": {
+        "hands": 2500,
+        "split": "train",
+        "sha256": "89c521e1725fe2cd2329152ded93a42027ee08ce5c0c89667cfd4e0153007ef0",
+        "arm": "starting"
+      },
+      "slumbot-turn-priority-4100000": {
+        "hands": 5000,
+        "split": "train",
+        "sha256": "d0f33bd8b87120d44d7acba768a5c8d756fcda55a0a6c0af7e84e6b5a5abf4a2",
+        "arm": null
+      },
+      "equity-observer-4300000": {
+        "hands": 1000,
+        "split": "validation",
+        "sha256": "6a8a4bb7b1c456ce5e6abb137530109951f53ae6f63e62cc496aa785f41b8a79",
+        "arm": null
+      }
+    },
+    "historical_cases_sha256": "0eff7c63e8592b3c26ab0a28bb329e15999c9f60c9e965159b486777811acf0e"
+  },
+  "design": {
+    "hands": 2000,
+    "first_seed": 4500000,
+    "candidate_sha256": "c8e308cfbf596769306962cdf6b721e46b08e23ae97dcf15d564bb38e58a688b",
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "policy_code_sha256": "97c4aaf49fa0c23dc4ecaebf8238b644f8c6a6795d4198fa8592e38f5c8263a5",
+    "eligibility": "First turn wager faced, call price >= 2 BB, legal non-all-in minraise, both parent action probabilities >= 0.05.",
+    "behaviour": "Preserve fold. Randomize remaining probability equally to call or minimum raise at this one decision. Parent thereafter.",
+    "primary": "Frozen candidate minus Raise-Control in BB per 100 all deals, augmented inverse-propensity score, 20 consecutive blocks of 100, two-sided t19.",
+    "secondary": "Unadjusted inverse probability check, action-specific return, minraise replies, prediction error against checkdown proxy and observed bankroll.",
+    "split": "Chronological 60/20/20 for future training; study frozen before new deals."
+  },
+  "audit": {
+    "hands": 2000,
+    "verified_decisions": 6447,
+    "seats": {
+      "big_blind": 1000,
+      "button_sb": 1000
+    },
+    "cases": 256,
+    "moves": {
+      "call": 104,
+      "raise": 100,
+      "fold": 52
+    },
+    "raise_responses": {
+      "call": 63,
+      "fold": 32,
+      "raise": 5
+    },
+    "branches": {
+      "call": {
+        "n": 104,
+        "mean_fold_relative_bb": 7.240384615384615,
+        "sum_y_bb": 753.0,
+        "river_betting": 104,
+        "rmse_bb": 29.997555009553004,
+        "checkdown_rmse_bb": 27.768484619956126
+      },
+      "raise": {
+        "n": 100,
+        "mean_fold_relative_bb": 6.245,
+        "sum_y_bb": 624.5,
+        "river_betting": 64,
+        "rmse_bb": 30.85984619079801,
+        "checkdown_rmse_bb": 32.045757263838176
+      },
+      "fold": {
+        "n": 52,
+        "mean_fold_relative_bb": 0.0,
+        "sum_y_bb": 0.0,
+        "river_betting": 0
+      }
+    },
+    "expected_switches_vs_parent": 10.871386226761766,
+    "metrics": {
+      "dr_bb": {
+        "bb100": -1.1404029973555398,
+        "ci95": [
+          -10.01912959334079,
+          7.738323598629709
+        ],
+        "block_rates": [
+          -6.318155058308355,
+          0.5390135448618654,
+          -41.447720916456134,
+          17.298175331217404,
+          -0.4377809059824859,
+          -15.103836875011991,
+          -0.9461231045424885,
+          58.26508373385879,
+          -0.36736203425886815,
+          -1.7035680753191456,
+          6.205450441141295,
+          -3.1128670089475863,
+          -6.8446342569149135,
+          7.089449110618555,
+          -22.80795379766998,
+          7.5293722391400655,
+          2.7214529168344037,
+          1.0228198951608556,
+          -3.4868161696752527,
+          -20.902058956856823
+        ]
+      },
+      "ipw_bb": {
+        "bb100": -0.3292576648706572,
+        "ci95": [
+          -9.476827879396389,
+          8.818312549655076
+        ],
+        "block_rates": [
+          17.51444446368337,
+          2.9526163317948386,
+          -48.093048533091675,
+          28.93838362761357,
+          -0.06741027294441793,
+          -30.559191613781795,
+          -2.0038062120571394,
+          42.14333502479793,
+          0.5012299272520466,
+          -2.7751696642022647,
+          -1.0826638300606106,
+          -3.326633025696342,
+          -7.66439698337088,
+          8.503817909716329,
+          -28.789561002030585,
+          7.311264645349349,
+          5.9518123599773025,
+          1.6504180363693923,
+          2.9598910063639092,
+          -0.6504854930954682
+        ]
+      },
+      "net_bb": {
+        "bb100": -26.1,
+        "ci95": [
+          -121.86831331434269,
+          69.66831331434267
+        ],
+        "block_rates": [
+          -117.5,
+          -56.99999999999999,
+          -9.5,
+          -25.5,
+          -81.5,
+          143.0,
+          -32.5,
+          -8.0,
+          78.0,
+          83.5,
+          325.5,
+          -109.5,
+          144.5,
+          -565.0,
+          -111.00000000000001,
+          -194.0,
+          -109.5,
+          -307.5,
+          361.5,
+          70.0
+        ]
+      }
+    },
+    "sha256": {
+      "manifest.json": "5c2e673a56531984f98e46c6e05d27d9a079346aeb23af59dee5f7c4bbbbd168",
+      "hands.jsonl": "938f2e8c7328ed241b3fa69c38943d1f6ef7e391dbe36cbc093c3aade07ec174",
+      "hands.csv": "83d4222d0483470ac72ea86120e9d62d6b8a7040f5f935e011c4b058a4ca1019",
+      "cases.csv": "499e0c50165e98d405f1b2182333f3ba857065dbbe837c92ec286f752fcfad5d"
+    }
+  },
+  "historical_checks": {
+    "train": {
+      "hands": 10000,
+      "cases": 1254,
+      "moves": {
+        "raise": 746,
+        "fold": 288,
+        "call": 220
+      },
+      "dr_bb100": 5.48296607859105
+    },
+    "validation": {
+      "hands": 1000,
+      "cases": 119,
+      "moves": {
+        "raise": 68,
+        "call": 19,
+        "fold": 32
+      },
+      "dr_bb100": 2.9051829879322635
+    }
+  }
+}

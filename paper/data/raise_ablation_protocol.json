@@ -1,0 +1,7 @@
+{
+  "parent_trial": "slumbot-raise-control-3700000",
+  "status": "Secondary diagnostic specified during collection, after inspecting collection counts and before reading any fresh payoff.",
+  "comparator": "Constant q=0.375, the sigmoid controller at a zero score. Use the same first public opportunity and identical street-specific mass limits.",
+  "estimand": "Learned minus constant intervention on the same guarded reference hands; sum of (q(x)-0.375) times the unit payoff contrast, with zeros on all other hands.",
+  "uncertainty": "Ten consecutive 500-deal blocks, 250 guarded reference hands per block, paired two-sided Student t interval with nine degrees of freedom."
+}

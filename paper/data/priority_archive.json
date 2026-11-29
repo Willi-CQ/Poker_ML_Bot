@@ -1,0 +1,2479 @@
+{
+  "inventory": {
+    "hands": 42300,
+    "turn_decisions": 27430,
+    "sources": [
+      {
+        "path": "evaluations/slumbot-200-1700000/hands.jsonl",
+        "run": "slumbot-200-1700000",
+        "rows": 200,
+        "first_seed": 1700000,
+        "sha256": "5dd4337a57a7dee1cdac2d62a43b0b64f02722c71f2e130b93695c941c342aeb"
+      },
+      {
+        "path": "evaluations/slumbot-audit-2000-2400000/hands.jsonl",
+        "run": "slumbot-audit-2000-2400000",
+        "rows": 2000,
+        "first_seed": 2400000,
+        "sha256": "48632ef5f718fa5969eac1fbd1a1bd5badcad6d78152d4cbadf6a269ab8465d7"
+      },
+      {
+        "path": "evaluations/slumbot-bb-defense-2500000/hands.jsonl",
+        "run": "slumbot-bb-defense-2500000",
+        "rows": 1000,
+        "first_seed": 2500000,
+        "sha256": "625e620d4dc2482bbfa1c9dacdfe6981bd25c90ff047a06cfb7f1fd09de684dc"
+      },
+      {
+        "path": "evaluations/slumbot-continuation-1900000/train-01/hands.jsonl",
+        "run": "slumbot-continuation-1900000",
+        "rows": 200,
+        "first_seed": 1900000,
+        "sha256": "2c276cc3752d85f7ddb38c07a6e40c7bf130184d195a023f5a99f1d3b01c0adc"
+      },
+      {
+        "path": "evaluations/slumbot-continuation-1900000/train-02/hands.jsonl",
+        "run": "slumbot-continuation-1900000",
+        "rows": 200,
+        "first_seed": 1900200,
+        "sha256": "f30e03b674555623de530acdb729ce52ed442eef28b594c017338f3a05f64f88"
+      },
+      {
+        "path": "evaluations/slumbot-continuation-1900000/train-03/hands.jsonl",
+        "run": "slumbot-continuation-1900000",
+        "rows": 200,
+        "first_seed": 1900400,
+        "sha256": "7733f2f955a22702815095e146bc6a0e151b2d0dc7e77acdd80c8668ab105930"
+      },
+      {
+        "path": "evaluations/slumbot-continuation-1900000/train-04/hands.jsonl",
+        "run": "slumbot-continuation-1900000",
+        "rows": 200,
+        "first_seed": 1900600,
+        "sha256": "b00f9fcc7ffc779c85a5291a387e9ee390b7d009bc4582321dbb9c5e50291c0e"
+      },
+      {
+        "path": "evaluations/slumbot-continuation-1900000/train-05/hands.jsonl",
+        "run": "slumbot-continuation-1900000",
+        "rows": 200,
+        "first_seed": 1900800,
+        "sha256": "961e8535d5ed14288b491bfa63fd1bb682bad24d9327ca9433c175b35020df51"
+      },
+      {
+        "path": "evaluations/slumbot-continuation-1900000/test/hands.jsonl",
+        "run": "slumbot-continuation-1900000",
+        "rows": 400,
+        "first_seed": 1901000,
+        "sha256": "1ad8dc51f97516b75d40fc15b1d83c94b33de01d1d4a8cd3eb8f678ea97809ee"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-01/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3100000,
+        "sha256": "f4e9dc0f10070d564fb0d4571e3830a6af939d3d999e4a07afcf9328d5811428"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-02/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3100500,
+        "sha256": "36311fe94ef2c781a1aeb40ac6ec4003afef4670dcea597308b29f82a5402cf8"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-03/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3101000,
+        "sha256": "403fb15f3cc58710e26bc65b803a364e6d6cb43327a277d3ee255ac3e474f863"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-04/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3101500,
+        "sha256": "797b48a29972aaf5dfe93a01228641b62aa21ccd0cd7da610b140e81e28c9a7d"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-05/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3102000,
+        "sha256": "b0ccb56dc30f4a9b2b4094924f527bf0ac5a60a08db1d6ba86147f407b5a69a9"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-06/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3102500,
+        "sha256": "19a27c7c8a6d3d449d39b93c8aba0c215baa70fd35a24ca6a7a98ba0c910e57b"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-07/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3103000,
+        "sha256": "784e450829046e767efbc709deff63843125a9f66e54f615e1588c0de8760c87"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-08/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3103500,
+        "sha256": "276b37fd9518f2a2fbcbc697a7b070a40a7cbec30ccc26049496eb023d3203f6"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-09/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3104000,
+        "sha256": "47405cd04d31d10247e9c7d875c28777369cb1093d205515fca9711f614d2bdf"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-10/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3104500,
+        "sha256": "63bfebd8e265acc1a5f882a4041931f626bc95cb14ea949785789e159859f9af"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-11/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3105000,
+        "sha256": "0732a49ce0a562beebe19e6894ec2c0d4f220c354de6e4323c15c9759cd7c6c6"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-12/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3105500,
+        "sha256": "2466d2d294c2ca0a4b7f8a3b65260f73a6762a740d9bc9f77d0b7af08ec658b6"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-13/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3106000,
+        "sha256": "a6658177fa0759a94f042f6149e18dea4cbb61e7b000e7afa4346c66884af35c"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-14/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3106500,
+        "sha256": "00c4d7090e492013a7205d6a41ba45a4725f99c109012696f04f13c247a9adb4"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-15/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3107000,
+        "sha256": "abb671f650fd307227e608e626f839a83bb38215af853ef809c756c2a41db4ea"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-16/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3107500,
+        "sha256": "eb80ee0af16266b2c3bdfbb8af6da5e246ceb0d4fcd8920da998b4b1f11dcdd2"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-17/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3108000,
+        "sha256": "ab17b6a58133949a7ce4bc42be970849c0f646ed85bfff8987f84eb2928fdef8"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-18/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3108500,
+        "sha256": "5dd10cd3d0fbaf8ab275c2afc48e178bfdb0a8c681bc8f0217ca90ed11468699"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-19/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3109000,
+        "sha256": "16538635d334272458ae7884a1356327ec171e6759da2b82b325c54e60d582ee"
+      },
+      {
+        "path": "evaluations/slumbot-errors-10000-3100000/block-20/hands.jsonl",
+        "run": "slumbot-errors-10000-3100000",
+        "rows": 500,
+        "first_seed": 3109500,
+        "sha256": "82766bf97acdc9f9fdea50ca96d969e7d1f5cccc5d14fd5bc5a2d95fe9794323"
+      },
+      {
+        "path": "evaluations/slumbot-guarded-5000-3500000/hands.jsonl",
+        "run": "slumbot-guarded-5000-3500000",
+        "rows": 5000,
+        "first_seed": 3500000,
+        "sha256": "b6564a63dd6a319cd87ce4af9276b35841038a93a9390bc6831253248e88337f"
+      },
+      {
+        "path": "evaluations/slumbot-loss-replay-3300000/hands.jsonl",
+        "run": "slumbot-loss-replay-3300000",
+        "rows": 2000,
+        "first_seed": 3300000,
+        "sha256": "54a3da70b94f98f072a26556d0ff74f3fbb334ea334b56515310d0ce806e9ee3"
+      },
+      {
+        "path": "evaluations/slumbot-loss-replay-guarded-3400000/hands.jsonl",
+        "run": "slumbot-loss-replay-guarded-3400000",
+        "rows": 2000,
+        "first_seed": 3400000,
+        "sha256": "219b4f3f2a577860711ba3eb60ba1d9d03362f73efa4c7382bd6cc7131d9bfae"
+      },
+      {
+        "path": "evaluations/slumbot-phase-b-2000000/live/hands.jsonl",
+        "run": "slumbot-phase-b-2000000",
+        "rows": 400,
+        "first_seed": 2000000,
+        "sha256": "adddc65e19a4d571d5947fd5b9047420f67adac4fdbf3805c5494aed09cc8af1"
+      },
+      {
+        "path": "evaluations/slumbot-phase-b-500-2200000/hands.jsonl",
+        "run": "slumbot-phase-b-500-2200000",
+        "rows": 500,
+        "first_seed": 2200000,
+        "sha256": "bbf7b2259d1c9d3849998fca89a57c9f32db26583c56514bb49be40a153c7d18"
+      },
+      {
+        "path": "evaluations/slumbot-pilot-1800000/train-01/hands.jsonl",
+        "run": "slumbot-pilot-1800000",
+        "rows": 200,
+        "first_seed": 1800000,
+        "sha256": "89cf0aced6563248fbb3a04e18cb03722fa65c876d94360b3ea4b494b17f8d57"
+      },
+      {
+        "path": "evaluations/slumbot-pilot-1800000/train-02/hands.jsonl",
+        "run": "slumbot-pilot-1800000",
+        "rows": 200,
+        "first_seed": 1800200,
+        "sha256": "38a3b33a80cfbd9c475cd0cdd8d4f279ed7b0a6a445eae72d80fdf0dbdedb0ef"
+      },
+      {
+        "path": "evaluations/slumbot-pilot-1800000/train-03/hands.jsonl",
+        "run": "slumbot-pilot-1800000",
+        "rows": 200,
+        "first_seed": 1800400,
+        "sha256": "853e5abf6c3e5610ebd6ef4a05209a7f5383588761a635e859d395a416eabbba"
+      },
+      {
+        "path": "evaluations/slumbot-pilot-1800000/train-04/hands.jsonl",
+        "run": "slumbot-pilot-1800000",
+        "rows": 200,
+        "first_seed": 1800600,
+        "sha256": "51fa78b55ddfbb94dc9b9dd0844bcd2999e9aac8af852bbdacf74768a4ec426e"
+      },
+      {
+        "path": "evaluations/slumbot-pilot-1800000/train-05/hands.jsonl",
+        "run": "slumbot-pilot-1800000",
+        "rows": 200,
+        "first_seed": 1800800,
+        "sha256": "73dd780820cbb9b7630be9cb1b5d70ff8a33606b8aac6a95f758794bcd5336cb"
+      },
+      {
+        "path": "evaluations/slumbot-pilot-1800000/test/hands.jsonl",
+        "run": "slumbot-pilot-1800000",
+        "rows": 200,
+        "first_seed": 1801000,
+        "sha256": "7e95f3f3d73d0d6d13f56108d758098cece82fb493a06bfb5828d7c81cee1685"
+      },
+      {
+        "path": "evaluations/slumbot-pot-control-3000000/abba/hands.jsonl",
+        "run": "slumbot-pot-control-3000000",
+        "rows": 1000,
+        "first_seed": 3000000,
+        "sha256": "6762cb5b8dcc6be2a2ddb5c7cd046541e9f83cc2da43f9ee4c7a8a06287045bd"
+      },
+      {
+        "path": "evaluations/slumbot-pot-control-3000000/continuation/hands.jsonl",
+        "run": "slumbot-pot-control-3000000",
+        "rows": 1500,
+        "first_seed": 3001000,
+        "sha256": "60340ae5884243a07d912985b14cb9e512320e1aa0dc9104d2dffc7890d26955"
+      },
+      {
+        "path": "evaluations/slumbot-raise-control-3700000/hands.jsonl",
+        "run": "slumbot-raise-control-3700000",
+        "rows": 5000,
+        "first_seed": 3700000,
+        "sha256": "e5edbb2c49748f002c52a8324bc3ac36f9e2eb8f8ceae7fac713b9d2dc801e71"
+      },
+      {
+        "path": "evaluations/slumbot-synthetic-folds-1500-2800000/hands.jsonl",
+        "run": "slumbot-synthetic-folds-1500-2800000",
+        "rows": 1500,
+        "first_seed": 2800000,
+        "sha256": "c6b1625d45f6171df7bf3bab4b84a195af4020dc0b762ea2e9471a7bb71a3118"
+      },
+      {
+        "path": "evaluations/slumbot-synthetic-folds-2700000/hands.jsonl",
+        "run": "slumbot-synthetic-folds-2700000",
+        "rows": 1000,
+        "first_seed": 2700000,
+        "sha256": "4b58380aa25cf78e48ebf71427646977d057c07261167e2f8926d0fe08aa665d"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/train-01/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 200,
+        "first_seed": 2300000,
+        "sha256": "e956f7ab8edaf2cc08cafb0f73550a66c5bb6fe5aa1eb896cd13d9c716cf3349"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/train-02/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 200,
+        "first_seed": 2300200,
+        "sha256": "b2d6c765209bf3304e9dad0d969bc3971d590b607dfb0aab63fbb3f6aaf1fdeb"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/train-03/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 200,
+        "first_seed": 2300400,
+        "sha256": "27710e9db06310dc461f5e6b8910ac35b71fd3ced9f3f4ceb72335cb4f762094"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/train-04/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 200,
+        "first_seed": 2300600,
+        "sha256": "046d7ea0e7cb1cc7ef60425d3cfc9805912c7c25c9d8b11e34facb673eda49f1"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/train-05/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 200,
+        "first_seed": 2300800,
+        "sha256": "4c135b469bd83cab1578a16c75ec7f903f429da111430239fe90fba2a77e5f72"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/train-06/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 200,
+        "first_seed": 2301000,
+        "sha256": "8ea044ebd9fc3403dc3e9c5dd8fefa73259c3c93483f62ab151259f596dd575a"
+      },
+      {
+        "path": "evaluations/slumbot-targeted-2300000/test/hands.jsonl",
+        "run": "slumbot-targeted-2300000",
+        "rows": 400,
+        "first_seed": 2301200,
+        "sha256": "86bedab463435e5892c7fa1a04f32e1905b3746c06aabad3fbd60339e1f743e7"
+      },
+      {
+        "path": "evaluations/slumbot-turn-fold-3900000/hands.jsonl",
+        "run": "slumbot-turn-fold-3900000",
+        "rows": 5000,
+        "first_seed": 3900000,
+        "sha256": "89c521e1725fe2cd2329152ded93a42027ee08ce5c0c89667cfd4e0153007ef0"
+      }
+    ],
+    "by_run": {
+      "slumbot-200-1700000": 200,
+      "slumbot-audit-2000-2400000": 2000,
+      "slumbot-bb-defense-2500000": 1000,
+      "slumbot-continuation-1900000": 1400,
+      "slumbot-errors-10000-3100000": 10000,
+      "slumbot-guarded-5000-3500000": 5000,
+      "slumbot-loss-replay-3300000": 2000,
+      "slumbot-loss-replay-guarded-3400000": 2000,
+      "slumbot-phase-b-2000000": 400,
+      "slumbot-phase-b-500-2200000": 500,
+      "slumbot-pilot-1800000": 1200,
+      "slumbot-pot-control-3000000": 2500,
+      "slumbot-raise-control-3700000": 5000,
+      "slumbot-synthetic-folds-1500-2800000": 1500,
+      "slumbot-synthetic-folds-2700000": 1000,
+      "slumbot-targeted-2300000": 1600,
+      "slumbot-turn-fold-3900000": 5000
+    },
+    "aliases": {
+      "dataset/loss-replay-3200000/loss-runs/block-03/hands.jsonl": "evaluations/slumbot-errors-10000-3100000/block-03/hands.jsonl",
+      "dataset/loss-replay-3200000/loss-runs/block-07/hands.jsonl": "evaluations/slumbot-errors-10000-3100000/block-07/hands.jsonl",
+      "dataset/loss-replay-3200000/loss-runs/block-09/hands.jsonl": "evaluations/slumbot-errors-10000-3100000/block-09/hands.jsonl",
+      "dataset/loss-replay-3200000/loss-runs/block-14/hands.jsonl": "evaluations/slumbot-errors-10000-3100000/block-14/hands.jsonl",
+      "dataset/loss-replay-3200000/loss-runs/block-15/hands.jsonl": "evaluations/slumbot-errors-10000-3100000/block-15/hands.jsonl",
+      "dataset/loss-replay-3200000/loss-runs/block-18/hands.jsonl": "evaluations/slumbot-errors-10000-3100000/block-18/hands.jsonl"
+    },
+    "duplicate_rows_within_sources": 0,
+    "categories": {
+      "free_turn_only": 17503,
+      "no_turn_betting": 18608,
+      "facing_raise_raise": 1436,
+      "facing_raise_call": 398,
+      "facing_bet_raise": 2344,
+      "facing_bet_call": 592,
+      "facing_raise_fold": 781,
+      "facing_bet_fold": 620,
+      "price_under_2bb": 18
+    },
+    "splits": {
+      "train": 25380,
+      "validation": 8460,
+      "test": 8460
+    },
+    "outputs": {
+      "hands.csv": "33497c8aace5a47997c194b82c25e275a46ebfcea58429fbfbc8602a00786a9a",
+      "turn-decisions.jsonl": "b4e0437a64ab4948b99e1983380b63a2cbe5679f78598f986c9bebeee1cb8768"
+    }
+  },
+  "training": {
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "inventory_sha256": "c47c64e2c32331b7407113c0a0829346f8157108ab74eef98d8f52688c372fd5",
+    "hands": 42300,
+    "eligible": 6171,
+    "training_examples": {
+      "4": 286,
+      "2": 827,
+      "1": 1743
+    },
+    "models": {
+      "weighted": {
+        "old_n": [
+          [
+            [
+              [
+                6.0,
+                40.0
+              ],
+              [
+                1.0,
+                12.0
+              ]
+            ],
+            [
+              [
+                71.0,
+                285.0
+              ],
+              [
+                64.0,
+                200.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                21.0,
+                43.0
+              ],
+              [
+                4.0,
+                11.0
+              ]
+            ],
+            [
+              [
+                104.0,
+                397.0
+              ],
+              [
+                84.0,
+                257.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                19.0,
+                53.0
+              ],
+              [
+                5.0,
+                10.0
+              ]
+            ],
+            [
+              [
+                95.0,
+                438.0
+              ],
+              [
+                54.0,
+                287.0
+              ]
+            ]
+          ]
+        ],
+        "parent_n": [
+          [
+            [
+              [
+                2.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                5.0,
+                23.0
+              ],
+              [
+                12.0,
+                24.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                2.0
+              ],
+              [
+                0.0,
+                2.0
+              ]
+            ],
+            [
+              [
+                23.0,
+                56.0
+              ],
+              [
+                12.0,
+                29.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                2.0,
+                7.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            [
+              [
+                11.0,
+                40.0
+              ],
+              [
+                4.0,
+                36.0
+              ]
+            ]
+          ]
+        ],
+        "old_reward_sum": [
+          [
+            [
+              [
+                30.0,
+                -234.0
+              ],
+              [
+                18.0,
+                -86.0
+              ]
+            ],
+            [
+              [
+                474.0,
+                631.8181818181819
+              ],
+              [
+                1617.2727272727273,
+                3828.454545454546
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -82.27272727272728,
+                664.0
+              ],
+              [
+                96.0,
+                -382.0
+              ]
+            ],
+            [
+              [
+                870.4545454545455,
+                766.0
+              ],
+              [
+                599.4545454545455,
+                1405.4545454545455
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -1588.8181818181815,
+                -1490.5
+              ],
+              [
+                -724.0,
+                -485.0
+              ]
+            ],
+            [
+              [
+                -289.0,
+                -2902.4545454545455
+              ],
+              [
+                -2107.090909090909,
+                -2356.0909090909095
+              ]
+            ]
+          ]
+        ],
+        "parent_reward_sum": [
+          [
+            [
+              [
+                13.0,
+                0.0
+              ],
+              [
+                0.0,
+                34.0
+              ]
+            ],
+            [
+              [
+                11.0,
+                105.0
+              ],
+              [
+                351.0,
+                -309.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                13.0
+              ],
+              [
+                0.0,
+                64.0
+              ]
+            ],
+            [
+              [
+                84.0,
+                -130.0
+              ],
+              [
+                77.0,
+                1058.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -48.0,
+                -350.0
+              ],
+              [
+                0.0,
+                -314.0
+              ]
+            ],
+            [
+              [
+                -167.0,
+                -458.0
+              ],
+              [
+                142.0,
+                -1257.0
+              ]
+            ]
+          ]
+        ],
+        "prior_bb": [
+          [
+            [
+              [
+                -3.795888711619281,
+                -4.681892096864281
+              ],
+              [
+                -6.128600539419718,
+                -3.9134028567900963
+              ]
+            ],
+            [
+              [
+                6.734261631875407,
+                2.9103932806582122
+              ],
+              [
+                11.154831425357228,
+                9.465686816201389
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -6.23781186544865,
+                6.4908831796167075
+              ],
+              [
+                -5.111498722369725,
+                -10.911816491384519
+              ]
+            ],
+            [
+              [
+                7.470558551347013,
+                2.290650250806417
+              ],
+              [
+                3.464336578422282,
+                1.5019709189098887
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -47.39483060728409,
+                -26.443183989247093
+              ],
+              [
+                -38.20111491552488,
+                -24.46586477100038
+              ]
+            ],
+            [
+              [
+                -5.69642094510715,
+                -6.948409500884789
+              ],
+              [
+                -18.526178688701815,
+                -4.537034914287508
+              ]
+            ]
+          ]
+        ],
+        "gain_bb": [
+          [
+            [
+              [
+                -2.6519010769949163,
+                -4.681892096864281
+              ],
+              [
+                -6.128600539419718,
+                -1.5896914282578634
+              ]
+            ],
+            [
+              [
+                5.654675529047929,
+                3.8863151920649077
+              ],
+              [
+                13.236932570142892,
+                -2.4617032959496528
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -6.23781186544865,
+                6.491896159659295
+              ],
+              [
+                -5.111498722369725,
+                -5.529453193107615
+              ]
+            ],
+            [
+              [
+                5.218690687732108,
+                -1.2965221664874629
+              ],
+              [
+                3.3107346313689128,
+                8.197208596231501
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -44.79540498425253,
+                -33.61264973165015
+              ],
+              [
+                -38.20111491552488,
+                -29.39390984733359
+              ]
+            ],
+            [
+              [
+                -9.560842041544978,
+                -10.163831285967081
+              ],
+              [
+                -6.43411912580121,
+                -15.109006348052274
+              ]
+            ]
+          ]
+        ],
+        "rates": [
+          [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.26473865140285785,
+                0.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.06621469262737825,
+                0.16394417192463004
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        ],
+        "sha256": "c43f863c87b278acaf8cfb0f3be7db0a98763f7127480f388b0131c37f27d3c0"
+      },
+      "uniform": {
+        "old_n": [
+          [
+            [
+              [
+                6.0,
+                40.0
+              ],
+              [
+                1.0,
+                12.0
+              ]
+            ],
+            [
+              [
+                71.0,
+                285.0
+              ],
+              [
+                64.0,
+                200.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                21.0,
+                43.0
+              ],
+              [
+                4.0,
+                11.0
+              ]
+            ],
+            [
+              [
+                104.0,
+                397.0
+              ],
+              [
+                84.0,
+                257.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                19.0,
+                53.0
+              ],
+              [
+                5.0,
+                10.0
+              ]
+            ],
+            [
+              [
+                95.0,
+                438.0
+              ],
+              [
+                54.0,
+                287.0
+              ]
+            ]
+          ]
+        ],
+        "parent_n": [
+          [
+            [
+              [
+                2.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                5.0,
+                23.0
+              ],
+              [
+                12.0,
+                24.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                2.0
+              ],
+              [
+                0.0,
+                2.0
+              ]
+            ],
+            [
+              [
+                23.0,
+                56.0
+              ],
+              [
+                12.0,
+                29.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                2.0,
+                7.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            [
+              [
+                11.0,
+                40.0
+              ],
+              [
+                4.0,
+                36.0
+              ]
+            ]
+          ]
+        ],
+        "old_reward_sum": [
+          [
+            [
+              [
+                30.0,
+                -234.0
+              ],
+              [
+                9.0,
+                -43.0
+              ]
+            ],
+            [
+              [
+                474.0,
+                631.8181818181819
+              ],
+              [
+                808.6363636363636,
+                1914.227272727273
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -82.27272727272728,
+                664.0
+              ],
+              [
+                48.0,
+                -191.0
+              ]
+            ],
+            [
+              [
+                870.4545454545455,
+                766.0
+              ],
+              [
+                299.72727272727275,
+                351.3636363636364
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -1588.8181818181815,
+                -1490.5
+              ],
+              [
+                -362.0,
+                -242.5
+              ]
+            ],
+            [
+              [
+                -289.0,
+                -2902.4545454545455
+              ],
+              [
+                -1053.5454545454545,
+                -1178.0454545454547
+              ]
+            ]
+          ]
+        ],
+        "parent_reward_sum": [
+          [
+            [
+              [
+                13.0,
+                0.0
+              ],
+              [
+                0.0,
+                17.0
+              ]
+            ],
+            [
+              [
+                11.0,
+                105.0
+              ],
+              [
+                175.5,
+                -154.5
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                13.0
+              ],
+              [
+                0.0,
+                32.0
+              ]
+            ],
+            [
+              [
+                84.0,
+                -130.0
+              ],
+              [
+                38.5,
+                264.5
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -48.0,
+                -350.0
+              ],
+              [
+                0.0,
+                -157.0
+              ]
+            ],
+            [
+              [
+                -167.0,
+                -458.0
+              ],
+              [
+                71.0,
+                -628.5
+              ]
+            ]
+          ]
+        ],
+        "prior_bb": [
+          [
+            [
+              [
+                -3.7392179226418167,
+                -4.693717691258582
+              ],
+              [
+                -5.93045917448896,
+                -3.620093382888655
+              ]
+            ],
+            [
+              [
+                6.516575304146085,
+                2.830183108627759
+              ],
+              [
+                10.137799461100666,
+                9.34155474684314
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -6.003608944111832,
+                6.61632080699429
+              ],
+              [
+                -6.125928290637406,
+                -8.63052033841655
+              ]
+            ],
+            [
+              [
+                7.381128941741042,
+                2.2552951000279897
+              ],
+              [
+                3.452511996997952,
+                1.87041106989329
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -46.62889178380907,
+                -26.018972845485997
+              ],
+              [
+                -31.996491104157514,
+                -23.2368839748284
+              ]
+            ],
+            [
+              [
+                -5.582344580855473,
+                -6.92397808496472
+              ],
+              [
+                -17.51300102339356,
+                -4.83447349247903
+              ]
+            ]
+          ]
+        ],
+        "gain_bb": [
+          [
+            [
+              [
+                -2.6015270423482817,
+                -4.693717691258582
+              ],
+              [
+                -5.93045917448896,
+                -2.407146713306969
+              ]
+            ],
+            [
+              [
+                5.488819279349398,
+                3.8534084548216447
+              ],
+              [
+                12.060885406343237,
+                -0.12587810126274376
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -6.003608944111832,
+                6.603396272883813
+              ],
+              [
+                -6.125928290637406,
+                -5.893795856370267
+              ]
+            ],
+            [
+              [
+                5.182001617124531,
+                -1.3043788666604468
+              ],
+              [
+                3.347863998284544,
+                6.542812824850947
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -44.11457047449695,
+                -33.31754632729461
+              ],
+              [
+                -31.996491104157514,
+                -26.439507179862723
+              ]
+            ],
+            [
+              [
+                -9.493241233099539,
+                -10.15685088141849
+              ],
+              [
+                -10.460400818714849,
+                -13.574068766916623
+              ]
+            ]
+          ]
+        ],
+        "rates": [
+          [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.24121770812686474,
+                0.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.06695727996569088,
+                0.13085625649701893
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        ],
+        "sha256": "113fca43c7a9fcfd50fffd45d1abbc47ee4f2028643cc83075583420599785f1"
+      }
+    },
+    "parent_splits": {
+      "weighted": {
+        "train": {
+          "hands": 3000,
+          "spots": 397,
+          "bb100": 3.079137748714009,
+          "expected_switches": 8.005606138086126
+        },
+        "validation": {
+          "hands": 1000,
+          "spots": 145,
+          "bb100": 2.7036287309435907,
+          "expected_switches": 2.8829556453044414
+        },
+        "test": {
+          "hands": 1000,
+          "spots": 132,
+          "bb100": 2.426248129140787,
+          "expected_switches": 2.2037352594659576
+        }
+      },
+      "uniform": {
+        "train": {
+          "hands": 3000,
+          "spots": 397,
+          "bb100": 2.650768096613512,
+          "expected_switches": 6.811379304965608
+        },
+        "validation": {
+          "hands": 1000,
+          "spots": 145,
+          "bb100": 2.254376429265901,
+          "expected_switches": 2.4370923798070563
+        },
+        "test": {
+          "hands": 1000,
+          "spots": 132,
+          "bb100": 2.006398618992012,
+          "expected_switches": 1.8773089895522692
+        }
+      }
+    },
+    "ridge": 32.0,
+    "prior": 16.0,
+    "min_support": 4,
+    "cap": 0.5,
+    "scale": 25.0
+  },
+  "incumbent_blocks": {
+    "preflop": [
+      69.6,
+      11.4,
+      8.2,
+      35.2,
+      15.4,
+      62.4,
+      -12.4,
+      2.2,
+      19.2,
+      17.6,
+      43.4,
+      10.0,
+      22.0,
+      -6.4,
+      9.6,
+      18.4,
+      43.2,
+      -7.0,
+      19.8,
+      15.4
+    ],
+    "flop": [
+      -22.4,
+      -38.4,
+      -18.0,
+      -109.6,
+      28.4,
+      22.4,
+      35.6,
+      10.8,
+      -13.2,
+      14.4,
+      19.6,
+      58.0,
+      16.8,
+      22.4,
+      12.8,
+      28.8,
+      7.6,
+      -59.2,
+      -77.6,
+      2.0
+    ],
+    "turn": [
+      -105.2,
+      27.6,
+      23.6,
+      -20.8,
+      29.2,
+      -9.4,
+      -84.2,
+      -35.6,
+      -32.8,
+      13.0,
+      -14.4,
+      12.4,
+      -18.0,
+      -56.2,
+      -23.2,
+      12.2,
+      -27.8,
+      -134.6,
+      10.0,
+      -119.6
+    ],
+    "river": [
+      -19.6,
+      -30.6,
+      -29.8,
+      -10.4,
+      -13.6,
+      33.8,
+      -76.8,
+      64.8,
+      -14.6,
+      -26.2,
+      17.6,
+      -21.4,
+      -95.0,
+      -168.8,
+      43.8,
+      -19.6,
+      26.0,
+      -100.0,
+      22.8,
+      -17.4
+    ],
+    "net_bb": [
+      -77.6,
+      -30.0,
+      -16.0,
+      -105.6,
+      59.4,
+      109.2,
+      -137.8,
+      42.2,
+      -41.4,
+      18.8,
+      66.2,
+      59.0,
+      -74.2,
+      -209.0,
+      43.0,
+      39.8,
+      49.0,
+      -300.8,
+      -25.0,
+      -119.6
+    ]
+  },
+  "by_run": {
+    "slumbot-200-1700000": {
+      "n": 200,
+      "wins": 142,
+      "losses": 55,
+      "ties": 3,
+      "won_bb": 1630.5,
+      "lost_bb": -3506.0,
+      "net_bb": -1875.5,
+      "preflop": 159.5,
+      "flop": -225.0,
+      "turn": -860.0,
+      "river": -950.0
+    },
+    "slumbot-audit-2000-2400000": {
+      "n": 2000,
+      "wins": 1323,
+      "losses": 653,
+      "ties": 24,
+      "won_bb": 11069.0,
+      "lost_bb": -15407.0,
+      "net_bb": -4338.0,
+      "preflop": -695.5,
+      "flop": -405.0,
+      "turn": -968.0,
+      "river": -2269.5
+    },
+    "slumbot-bb-defense-2500000": {
+      "n": 1000,
+      "wins": 635,
+      "losses": 353,
+      "ties": 12,
+      "won_bb": 5185.5,
+      "lost_bb": -7387.0,
+      "net_bb": -2201.5,
+      "preflop": -338.0,
+      "flop": -437.0,
+      "turn": -851.5,
+      "river": -575.0
+    },
+    "slumbot-continuation-1900000": {
+      "n": 1400,
+      "wins": 896,
+      "losses": 475,
+      "ties": 29,
+      "won_bb": 8577.5,
+      "lost_bb": -13911.5,
+      "net_bb": -5334.0,
+      "preflop": -1677.0,
+      "flop": -440.0,
+      "turn": -1609.0,
+      "river": -1608.0
+    },
+    "slumbot-errors-10000-3100000": {
+      "n": 10000,
+      "wins": 5627,
+      "losses": 4244,
+      "ties": 129,
+      "won_bb": 34444.5,
+      "lost_bb": -45474.5,
+      "net_bb": -11030.0,
+      "preflop": 1959.0,
+      "flop": -2192.0,
+      "turn": -5281.5,
+      "river": -5515.5
+    },
+    "slumbot-guarded-5000-3500000": {
+      "n": 5000,
+      "wins": 2819,
+      "losses": 2123,
+      "ties": 58,
+      "won_bb": 17736.0,
+      "lost_bb": -20123.0,
+      "net_bb": -2387.0,
+      "preflop": 1090.0,
+      "flop": -420.0,
+      "turn": -1771.5,
+      "river": -1285.5
+    },
+    "slumbot-loss-replay-3300000": {
+      "n": 2000,
+      "wins": 1080,
+      "losses": 897,
+      "ties": 23,
+      "won_bb": 7141.0,
+      "lost_bb": -8181.5,
+      "net_bb": -1040.5,
+      "preflop": 284.5,
+      "flop": -329.0,
+      "turn": -508.5,
+      "river": -487.5
+    },
+    "slumbot-loss-replay-guarded-3400000": {
+      "n": 2000,
+      "wins": 1128,
+      "losses": 856,
+      "ties": 16,
+      "won_bb": 6731.5,
+      "lost_bb": -7235.5,
+      "net_bb": -504.0,
+      "preflop": 452.0,
+      "flop": -167.0,
+      "turn": -404.5,
+      "river": -384.5
+    },
+    "slumbot-phase-b-2000000": {
+      "n": 400,
+      "wins": 271,
+      "losses": 127,
+      "ties": 2,
+      "won_bb": 3036.0,
+      "lost_bb": -2433.5,
+      "net_bb": 602.5,
+      "preflop": 537.5,
+      "flop": 147.0,
+      "turn": 273.0,
+      "river": -355.0
+    },
+    "slumbot-phase-b-500-2200000": {
+      "n": 500,
+      "wins": 326,
+      "losses": 165,
+      "ties": 9,
+      "won_bb": 3258.0,
+      "lost_bb": -4690.0,
+      "net_bb": -1432.0,
+      "preflop": -528.5,
+      "flop": -296.0,
+      "turn": -188.5,
+      "river": -419.0
+    },
+    "slumbot-pilot-1800000": {
+      "n": 1200,
+      "wins": 792,
+      "losses": 389,
+      "ties": 19,
+      "won_bb": 8568.0,
+      "lost_bb": -12908.0,
+      "net_bb": -4340.0,
+      "preflop": -142.0,
+      "flop": -450.0,
+      "turn": -1063.5,
+      "river": -2684.5
+    },
+    "slumbot-pot-control-3000000": {
+      "n": 2500,
+      "wins": 1405,
+      "losses": 1074,
+      "ties": 21,
+      "won_bb": 9259.0,
+      "lost_bb": -10683.5,
+      "net_bb": -1424.5,
+      "preflop": 711.0,
+      "flop": -128.0,
+      "turn": -916.5,
+      "river": -1091.0
+    },
+    "slumbot-raise-control-3700000": {
+      "n": 5000,
+      "wins": 2774,
+      "losses": 2168,
+      "ties": 58,
+      "won_bb": 17615.0,
+      "lost_bb": -21088.0,
+      "net_bb": -3473.0,
+      "preflop": 1003.5,
+      "flop": -665.0,
+      "turn": -1841.0,
+      "river": -1970.5
+    },
+    "slumbot-synthetic-folds-1500-2800000": {
+      "n": 1500,
+      "wins": 872,
+      "losses": 616,
+      "ties": 12,
+      "won_bb": 5967.0,
+      "lost_bb": -7030.5,
+      "net_bb": -1063.5,
+      "preflop": 395.5,
+      "flop": -290.0,
+      "turn": -553.0,
+      "river": -616.0
+    },
+    "slumbot-synthetic-folds-2700000": {
+      "n": 1000,
+      "wins": 577,
+      "losses": 409,
+      "ties": 14,
+      "won_bb": 5021.0,
+      "lost_bb": -6420.0,
+      "net_bb": -1399.0,
+      "preflop": 513.0,
+      "flop": -149.0,
+      "turn": 177.0,
+      "river": -1940.0
+    },
+    "slumbot-targeted-2300000": {
+      "n": 1600,
+      "wins": 1043,
+      "losses": 547,
+      "ties": 10,
+      "won_bb": 9374.0,
+      "lost_bb": -12879.5,
+      "net_bb": -3505.5,
+      "preflop": 161.5,
+      "flop": -801.0,
+      "turn": -1620.5,
+      "river": -1245.5
+    },
+    "slumbot-turn-fold-3900000": {
+      "n": 5000,
+      "wins": 2728,
+      "losses": 2226,
+      "ties": 46,
+      "won_bb": 16963.5,
+      "lost_bb": -19772.0,
+      "net_bb": -2808.5,
+      "preflop": 580.5,
+      "flop": -311.0,
+      "turn": -2235.5,
+      "river": -842.5
+    }
+  },
+  "by_hand_category": {
+    "free_turn_only": {
+      "n": 17503,
+      "wins": 9205,
+      "losses": 7898,
+      "ties": 400,
+      "won_bb": 74457.0,
+      "lost_bb": -88324.5,
+      "net_bb": -13867.5,
+      "preflop": 1994.0,
+      "flop": 984.0,
+      "turn": -1420.0,
+      "river": -15425.5
+    },
+    "no_turn_betting": {
+      "n": 18608,
+      "wins": 12917,
+      "losses": 5689,
+      "ties": 2,
+      "won_bb": 44089.5,
+      "lost_bb": -35223.0,
+      "net_bb": 8866.5,
+      "preflop": 8687.5,
+      "flop": 179.0,
+      "turn": 0.0,
+      "river": 0.0
+    },
+    "facing_raise_raise": {
+      "n": 1436,
+      "wins": 711,
+      "losses": 705,
+      "ties": 20,
+      "won_bb": 19137.5,
+      "lost_bb": -32022.0,
+      "net_bb": -12884.5,
+      "preflop": 180.0,
+      "flop": -292.0,
+      "turn": -7947.5,
+      "river": -4825.0
+    },
+    "facing_raise_call": {
+      "n": 398,
+      "wins": 109,
+      "losses": 280,
+      "ties": 9,
+      "won_bb": 4161.5,
+      "lost_bb": -9672.5,
+      "net_bb": -5511.0,
+      "preflop": -766.0,
+      "flop": -517.0,
+      "turn": -3107.5,
+      "river": -1120.5
+    },
+    "facing_bet_raise": {
+      "n": 2344,
+      "wins": 1254,
+      "losses": 1045,
+      "ties": 45,
+      "won_bb": 23618.5,
+      "lost_bb": -31067.0,
+      "net_bb": -7448.5,
+      "preflop": 207.0,
+      "flop": -405.0,
+      "turn": -5229.0,
+      "river": -2021.5
+    },
+    "facing_bet_call": {
+      "n": 592,
+      "wins": 232,
+      "losses": 351,
+      "ties": 9,
+      "won_bb": 6051.0,
+      "lost_bb": -9650.0,
+      "net_bb": -3599.0,
+      "preflop": -242.0,
+      "flop": -798.0,
+      "turn": -1756.0,
+      "river": -803.0
+    },
+    "facing_raise_fold": {
+      "n": 781,
+      "wins": 0,
+      "losses": 781,
+      "ties": 0,
+      "won_bb": 0.0,
+      "lost_bb": -7548.0,
+      "net_bb": -7548.0,
+      "preflop": -2772.0,
+      "flop": -3995.0,
+      "turn": -781.0,
+      "river": 0.0
+    },
+    "facing_bet_fold": {
+      "n": 620,
+      "wins": 0,
+      "losses": 620,
+      "ties": 0,
+      "won_bb": 0.0,
+      "lost_bb": -5544.0,
+      "net_bb": -5544.0,
+      "preflop": -2830.0,
+      "flop": -2714.0,
+      "turn": 0.0,
+      "river": 0.0
+    },
+    "price_under_2bb": {
+      "n": 18,
+      "wins": 10,
+      "losses": 8,
+      "ties": 0,
+      "won_bb": 62.0,
+      "lost_bb": -80.0,
+      "net_bb": -18.0,
+      "preflop": 8.0,
+      "flop": 0.0,
+      "turn": 18.0,
+      "river": -44.0
+    }
+  },
+  "parent_last_betting": {
+    "preflop_last": {
+      "n": 1029,
+      "wins": 484,
+      "losses": 545,
+      "ties": 0,
+      "won_bb": 840.0,
+      "lost_bb": -1210.0,
+      "net_bb": -370.0,
+      "preflop": -370.0,
+      "flop": 0.0,
+      "turn": 0.0,
+      "river": 0.0
+    },
+    "later_betting": {
+      "n": 3971,
+      "wins": 2281,
+      "losses": 1638,
+      "ties": 52,
+      "won_bb": 16139.5,
+      "lost_bb": -17395.5,
+      "net_bb": -1256.0,
+      "preflop": 1363.0,
+      "flop": -147.0,
+      "turn": -1384.5,
+      "river": -1087.5
+    }
+  },
+  "archive": {
+    "n": 42300,
+    "wins": 24438,
+    "losses": 17377,
+    "ties": 485,
+    "won_bb": 171577.0,
+    "lost_bb": -219131.0,
+    "net_bb": -47554.0,
+    "preflop": 4466.5,
+    "flop": -7558.0,
+    "turn": -20223.0,
+    "river": -24239.5
+  },
+  "cells": [
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "n": 6,
+      "label_sum": 30.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "n": 40,
+      "label_sum": -234.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "n": 1,
+      "label_sum": 9.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "n": 12,
+      "label_sum": -43.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "n": 71,
+      "label_sum": 474.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "n": 285,
+      "label_sum": 631.8181818181819
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "n": 64,
+      "label_sum": 808.6363636363636
+    },
+    {
+      "population": "historical",
+      "cell": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "n": 200,
+      "label_sum": 1914.227272727273
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "n": 21,
+      "label_sum": -82.27272727272728
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "n": 43,
+      "label_sum": 664.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "n": 4,
+      "label_sum": 48.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "n": 11,
+      "label_sum": -191.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "n": 104,
+      "label_sum": 870.4545454545455
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "n": 397,
+      "label_sum": 766.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "n": 84,
+      "label_sum": 299.72727272727275
+    },
+    {
+      "population": "historical",
+      "cell": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 257,
+      "label_sum": 351.3636363636364
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "n": 19,
+      "label_sum": -1588.8181818181815
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "n": 53,
+      "label_sum": -1490.5
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "n": 5,
+      "label_sum": -362.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "n": 10,
+      "label_sum": -242.5
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "n": 95,
+      "label_sum": -289.0
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "n": 438,
+      "label_sum": -2902.4545454545455
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "n": 54,
+      "label_sum": -1053.5454545454545
+    },
+    {
+      "population": "historical",
+      "cell": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "n": 287,
+      "label_sum": -1178.0454545454547
+    },
+    {
+      "population": "parent",
+      "cell": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "n": 2,
+      "label_sum": 13.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "n": 1,
+      "label_sum": 17.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "n": 5,
+      "label_sum": 11.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "n": 23,
+      "label_sum": 105.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "n": 12,
+      "label_sum": 175.5
+    },
+    {
+      "population": "parent",
+      "cell": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "n": 24,
+      "label_sum": -154.5
+    },
+    {
+      "population": "parent",
+      "cell": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "n": 2,
+      "label_sum": 13.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "n": 2,
+      "label_sum": 32.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "n": 23,
+      "label_sum": 84.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "n": 56,
+      "label_sum": -130.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "n": 12,
+      "label_sum": 38.5
+    },
+    {
+      "population": "parent",
+      "cell": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 29,
+      "label_sum": 264.5
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "n": 2,
+      "label_sum": -48.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "n": 7,
+      "label_sum": -350.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "n": 4,
+      "label_sum": -157.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "n": 11,
+      "label_sum": -167.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "n": 40,
+      "label_sum": -458.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "n": 4,
+      "label_sum": 71.0
+    },
+    {
+      "population": "parent",
+      "cell": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "n": 36,
+      "label_sum": -628.5
+    }
+  ],
+  "example_counts": [
+    {
+      "split": "test",
+      "weight": 1,
+      "n": 601
+    },
+    {
+      "split": "test",
+      "weight": 2,
+      "n": 263
+    },
+    {
+      "split": "test",
+      "weight": 4,
+      "n": 90
+    },
+    {
+      "split": "train",
+      "weight": 1,
+      "n": 1743
+    },
+    {
+      "split": "train",
+      "weight": 2,
+      "n": 827
+    },
+    {
+      "split": "train",
+      "weight": 4,
+      "n": 286
+    },
+    {
+      "split": "validation",
+      "weight": 1,
+      "n": 592
+    },
+    {
+      "split": "validation",
+      "weight": 2,
+      "n": 272
+    },
+    {
+      "split": "validation",
+      "weight": 4,
+      "n": 96
+    }
+  ],
+  "training_signs": {
+    "4": {
+      "fold_better": 151,
+      "continue_better": 135,
+      "equal": 0
+    },
+    "2": {
+      "fold_better": 432,
+      "continue_better": 395,
+      "equal": 0
+    },
+    "1": {
+      "fold_better": 822,
+      "continue_better": 921,
+      "equal": 0
+    }
+  }
+}

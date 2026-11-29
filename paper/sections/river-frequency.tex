@@ -1,0 +1,36 @@
+\series{XVI \enspace Training at observed betting frequencies}
+\parthead{sec:frequencydonors}{How much should a rare river raise count?}
+Eight observed continuations supplied the previous curriculum's expensive wagers. We expanded the source to 62,800 earlier Slumbot hands. Each contributed at most one first minimum river raise. We checked every settlement against the chip ledger and recovered \FreqTemplates{} eligible continuations. At prices of at least 50 BB there are now \FreqExpensive{} separate observed replies. The source includes several earlier policies. Their prior betting choices affect which river states they reached and how they played after a further raise.
+
+We generated another million practice situations with new board and private cards. Each borrows a complete legal betting trace from an observed hand of similar showdown strength for both players. The returned chips are repriced with the newly dealt cards. Cases with a price of at least 50 BB appeared \FreqSynth{} times. They improve card coverage while sharing the opponent responses found in the archive.
+
+The expensive hands include \FreqCallCount{} calls by Slumbot and \FreqFoldCount{} folds. Converting every proposed raise into a closing call would have changed the payoff by \FreqCallGain{} BB on the first group and \FreqFoldGain{} BB on the second. Slumbot's response is revealed after the action. During play the model can use only cards and betting information visible before raising.
+
+If trace $i$ supplies $n_i$ practice examples, each receives weight $1/n_i$. Summing over its descendants therefore assigns the same unit mass to each actual observed raise. Every subgroup of donors then has its empirical share before the common pot-dependent reward weight. The live and synthetic objectives are normalised separately. The policy keeps the same public features and rule for moving a fraction of the first minimum raise into a closing call.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Call price & Live & Practice & Raw (\%) & Fit (\%) & Fresh & Gain$^*$\\\midrule
+\FreqPrices\bottomrule\end{tabular}\end{center}
+Fresh counts the sampled first raises in the prospective deals. $^*$Gain is the contribution to the change over the previous mixed model in BB per 100 of all 3,000 fresh deals. After applying the additional pot weight, expensive situations account for \FreqCostFit\% of the synthetic objective, compared with \FreqCostRaw\% under raw sampling on the same cards.
+
+\chart{river-frequency}{.95}{Frequency of the three price bands among synthetic examples, before and after correcting for repeated betting traces. All \FreqTemplates{} donor hands have positive training mass.}
+
+\parthead{sec:frequencyfresh}{Pricing both policies on the same newly dealt cards}
+The earlier 6,000-hand validation archive selected the synthetic objective share (\FreqMix\%) and ridge coefficient (\FreqRidge{}) from nine settings. The 5,000 archived test deals had already appeared in Part XV. For the prospective comparison, we sealed the model and evaluated it on 3,000 new server deals using the frozen supervised parent in both seats. The parent played each of its \FreqRaised{} first proposed minimum raises through settlement, preserving Slumbot's observed response. The final reveal also determines the return of closing with a call on exactly those cards.
+
+Let $f_n$ and $f_o$ denote the two policies' probabilities of converting a proposed raise into a call and let $G$ be the closing-call payoff minus the observed continuation. A hand with a first raise contributes $(f_n-f_o)G$. All other hands contribute zero. Playing on after a retained raise uses the same continuation policy in both models. Means and two-sided 95\% intervals use complete consecutive blocks of 100 dealt hands.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{5,000 archived deals}&\multicolumn{3}{c}{3,000 fresh deals}\\
+Weighted model over & Mean & 95\% lo & 95\% hi & Mean & 95\% lo & 95\% hi\\\midrule
+\FreqComparisons\bottomrule\end{tabular}\end{center}
+
+The previous mixed model was the primary comparator. The raw-frequency control uses the same expanded templates, generated cards, hyperparameters and pot weights as the new fit. Its difference isolates the frequency correction. The live-only control uses the same expanded archive and ridge coefficient. Before pot weighting, converting every raise into a call has a mean training value of \FreqRawTarget{} BB per generated case under raw sampling and \FreqWeightedTarget{} BB under equal donor weighting. The observed archive value is \FreqObservedTarget{} BB per raise.
+
+On fresh hands the primary matched gain was \FreqFresh{} BB/100 with interval $[\FreqLower,\FreqUpper]$. \FreqDecision{} Of the \FreqRaised{} opportunities, \FreqDear{} cost at least 50 BB. On those expensive proposals the updated policy would have made \FreqExpCalls{} closing calls in expectation, compared with \FreqExpOld{} under the previous model. A separately recorded single-hand deployment checks execution of the new candidate.
+
+\subhead{Every expensive raise on the new deals}
+\begin{center}\small\begin{tabular}{@{}rllrrrr@{}}\toprule
+Hand & Hero & River board & Price & Call gain & Old (\%) & New (\%)\\\midrule
+\FreqExamples\bottomrule\end{tabular}\end{center}
+Price and call gain are in BB. The final columns give the probability of converting the proposed raise into a closing call. On hand 2,246 the opponent's nine-eight of clubs made a flush. The bot's kings and fours lost at showdown. Both learned rules kept the proposed raise, giving up the 90 BB a call would have saved on this deal.

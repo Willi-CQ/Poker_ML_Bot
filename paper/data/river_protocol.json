@@ -1,0 +1,9 @@
+{
+  "question": "Does public betting history improve out-of-sample prediction of showdown share at the first river price of at least 10 BB?",
+  "fit": "First 6000 hands of slumbot-errors-10000-3100000, one observation per reached hand",
+  "test": "Prospective single-policy run of 5000 hands at policy seed 3500000. Protocol written during collection, after checking the hand count and before inspecting its outcomes.",
+  "baseline": "Uniform-equity bands: weak <0.2, middle <=0.8, strong >0.8. Shrink each band towards pooled training share with 12 pseudo-observations.",
+  "challenger": "Within the same band, additionally split on bet versus raise and whether the price exceeds the already matched pot (price > current_pot - price). Shrink each cell towards its band estimate with 12 pseudo-observations.",
+  "metric": "Mean paired squared error difference, challenger minus band baseline, on reached hands. Ties count as 0.5; hand-block bootstrap resamples all ten consecutive 500-hand blocks with replacement; 10000 resamples with fixed seed 3500101.",
+  "secondary": "Uniform-equity comparator and realized fold-versus-flat utility of forecasts on reached river scenarios. Diagnostics only; no live policy changes."
+}

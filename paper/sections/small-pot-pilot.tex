@@ -1,0 +1,13 @@
+\series{XI \enspace A fresh deployment}
+\parthead{sec:smallpilot}{Five hundred hands with the small-pot candidate}
+Slumbot dealt 500 new hands to the frozen candidate. It used the trained continuation policy at supported turn wagers and added 3.00 BB to its call estimate when the pot was below 20 BB. River decisions followed Raise-Control. Before the first deal we fixed the sample size, checkpoints, comparison policies and ten consecutive blocks of 50 hands.
+
+The candidate earned \PilotNet{} BB. The 500 deals contained \PilotCases{} eligible turn decisions, of which \PilotSmall{} had a pot below 20 BB. The bot called on \PilotCalls{} of these small-pot decisions. Summing the changes in call probability over the reached states gives \PilotExpected{} expected action changes attributable specifically to the calibration.
+\chart{small-pot-pilot}{.88}{Settled bankroll relative to the start of this 500-hand run. Each step includes all bets through the end of the hand.}
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Quantity (bb/100) & Estimate & 95\% lower & 95\% upper\\\midrule
+\PilotRates\bottomrule\end{tabular}\end{center}
+The first row is the realised win rate. The two comparisons use the logged action probabilities and the augmented estimator in Section~\ref{sec:conttrial}. Each contrast uses the same frozen action values for both policies. Only states at which the compared probabilities differ contribute to that contrast. The intervals use the variation across the ten blocks and a $t_9$ critical value.
+
+On the \PilotCalls{} sampled small-pot calls, the observed return exceeded the original forecast by \PilotBiasOld{} BB on average and the calibrated forecast by \PilotBiasNew{} BB. The estimated playing effect spans zero. All four river wagers faced after eligible turn calls ended in a fold or a raise. This leaves the earlier river-call hypothesis open. The full archive now covers 52,800 distinct Slumbot deals.

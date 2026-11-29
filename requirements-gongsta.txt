@@ -1,0 +1,11 @@
+# Optional dependencies for the frozen Gongsta CFR training opponent.
+# Its sklearn artifacts were generated with scikit-learn 1.5.0.
+numpy==1.26.4
+scipy
+joblib
+phevaluator
+treys
+matplotlib
+scikit-learn==1.5.0
+tqdm
+py3-tts

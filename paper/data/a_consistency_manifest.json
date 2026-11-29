@@ -1,0 +1,32 @@
+{
+  "hands": 10000,
+  "seed": 6500000,
+  "block": 100,
+  "model": "A, supervised river reference, 200 BB, fixed throughout",
+  "checkpoint": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+  "parent": "c149a14e13036911669ae9c69c95b7f3a8968cff6571d2747825f2a0c5db75d1",
+  "range": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+  "flop_equity_model": "e3bd6527b58df816325e107f25fed14e04bd39c841fc7973963ba5b03ea2abac",
+  "code": {
+    "run_a_consistency.py": "b3a5968fcb1de3fba926213c45a13552d910c39af97517e043e9640a186b2692",
+    "run_river_consistency.py": "5272d0ebf4474393f6cdec4f8f02698023c2f799133a73272124bd3f41986a12",
+    "run_supervised_confirmation.py": "abf4bdb42f2937a2bc8dde6d4df9a89528c65ad269024580cb8c5b6b40a18a54",
+    "evaluate_slumbot.py": "54a6663ba281b0509bdefc549e09ecb7e53565da0255312e6616b87d48afb926",
+    "overnight_policy.py": "4f4bdf5d278c4b6c448bf4885fde98b770b5a6162ead607b2d4744c6c750008f",
+    "overnight_diagnostics.py": "ae535198000402a3572390a17b8dccf2c7329dc4a8d7324b331d36af69d777aa",
+    "flop_opening_model.py": "495e2e5ba989bbecbf5c25f16ac1f17e198c159618664c60109310a58fa18f5d",
+    "../src/slumbot.py": "d30eca75095668f34913731cae075534e5e1bb580d75f6bfff3f9e0e0854f5d9"
+  },
+  "primary": "Observed total net BB / 100 hands; two-sided t99 95% CI using 100 consecutive blocks of 100. Fixed sample, no interim selection or parameter updates. Portfolio margin: lower bound > -10. Winning claim: lower bound > 0.",
+  "stability": "Record ten consecutive 1000-hand rates, first/second halves, seat counts and rates, win/loss/tie, positive 100-hand blocks, maximum peak-to-trough drawdown from a zero bankroll.",
+  "loss_attribution": "Disjoint matched final pots (<10, 10-<40, 40-<100, >=100 BB), last betting street, seats, and street and action first taking both players to >=20 BB invested. Descriptive whole-hand attribution.",
+  "counterfactuals": {
+    "river_flat": "Replace the first sampled own river raise with a closing call.",
+    "river_checkback": "Check behind instead of making an in-position opening river bet after a check.",
+    "turn_fold_raise": "Fold at the first sampled own turn raise facing a wager whose call would bring hero's total investment to at least 20 BB.",
+    "river_fold_call": "Fold at the first sampled own river call costing at least 50 BB.",
+    "flop_value_bet": "At b200c/ as BB, in frozen opening equity bucket 4 and base check probability in [0.1,0.9], move half the check probability to the 1 BB bet; importance-weight terminal net profit, zero elsewhere."
+  },
+  "inference": "Each probe stands alone against A with unchanged upstream/downstream strategy. Average over all 10000 deals; 99% two-sided t99 block interval for each of five probes (Bonferroni family 95%). Use as an improvement candidate only if its lower limit is positive. Never add overlapping effects.",
+  "history": "Keep previous 5000-hand supervised deployment and 3000-hand fixed-parent confirmation descriptive and separate."
+}

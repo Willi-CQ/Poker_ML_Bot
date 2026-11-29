@@ -1,0 +1,12 @@
+\series{XIII \enspace Frozen candidate against Slumbot}
+\parthead{sec:riverconsistency}{Ten thousand consecutive server deals}
+The candidate from Section~\ref{sec:riverreward} played 10,000 new hands with 200 BB starting stacks. Before collection we fixed the checkpoint, sample size and primary interval. Each row in the deal ledger records a new settlement. The preceding one-hand deployment check sits outside the trial. Replay verifies each policy decision against its public state and checks each payout against the chip ledger.
+
+The candidate earned \ConsNet{} BB. Its first and second 5,000 hands returned \ConsFirst{} and \ConsSecond{} bb/100. Among 100 consecutive blocks of 100 hands, \ConsPositive{} finished ahead and \ConsEven{} broke even. The largest peak-to-trough decline was \ConsDraw{} BB.
+\chart{river-consistency}{.88}{Cumulative return in big blinds, with a fresh stack on every deal.}
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Return (bb/100) & Estimate & 95\% lower & 95\% upper\\\midrule
+\ConsistencyRows\bottomrule\end{tabular}\end{center}
+The first row uses realised settlements. The second multiplies the change in call probability by the revealed call-minus-fold payoff, then sums within each deal. The interventions affect only actions that end the hand. Both intervals use the variability of the 100 block means and the two-sided $t_{99}$ critical value.
+
+After a turn call, the candidate faced \ConsSpots{} river wagers and called \ConsCalls{} times. It reduced call probability on \ConsChanged{} decisions by a total of \ConsMass{} expected calls. The three-outcome Brier score was \ConsBaseBrier{} for the original range forecast and \ConsNewBrier{} for the price-weighted forecast. Lower scores indicate more accurate probabilities.

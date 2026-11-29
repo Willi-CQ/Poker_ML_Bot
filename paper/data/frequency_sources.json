@@ -1,0 +1,527 @@
+[
+  {
+    "path": "evaluations/slumbot-200-1700000/hands.jsonl",
+    "run": "slumbot-200-1700000",
+    "rows": 200,
+    "first_seed": 1700000,
+    "sha256": "5dd4337a57a7dee1cdac2d62a43b0b64f02722c71f2e130b93695c941c342aeb",
+    "cases": 29,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-audit-2000-2400000/hands.jsonl",
+    "run": "slumbot-audit-2000-2400000",
+    "rows": 2000,
+    "first_seed": 2400000,
+    "sha256": "48632ef5f718fa5969eac1fbd1a1bd5badcad6d78152d4cbadf6a269ab8465d7",
+    "cases": 152,
+    "expensive": 3
+  },
+  {
+    "path": "evaluations/slumbot-bb-defense-2500000/hands.jsonl",
+    "run": "slumbot-bb-defense-2500000",
+    "rows": 1000,
+    "first_seed": 2500000,
+    "sha256": "625e620d4dc2482bbfa1c9dacdfe6981bd25c90ff047a06cfb7f1fd09de684dc",
+    "cases": 88,
+    "expensive": 4
+  },
+  {
+    "path": "evaluations/slumbot-continuation-1900000/train-01/hands.jsonl",
+    "run": "slumbot-continuation-1900000",
+    "rows": 200,
+    "first_seed": 1900000,
+    "sha256": "2c276cc3752d85f7ddb38c07a6e40c7bf130184d195a023f5a99f1d3b01c0adc",
+    "cases": 25,
+    "expensive": 4
+  },
+  {
+    "path": "evaluations/slumbot-continuation-1900000/train-02/hands.jsonl",
+    "run": "slumbot-continuation-1900000",
+    "rows": 200,
+    "first_seed": 1900200,
+    "sha256": "f30e03b674555623de530acdb729ce52ed442eef28b594c017338f3a05f64f88",
+    "cases": 19,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-continuation-1900000/train-03/hands.jsonl",
+    "run": "slumbot-continuation-1900000",
+    "rows": 200,
+    "first_seed": 1900400,
+    "sha256": "7733f2f955a22702815095e146bc6a0e151b2d0dc7e77acdd80c8668ab105930",
+    "cases": 13,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-continuation-1900000/train-04/hands.jsonl",
+    "run": "slumbot-continuation-1900000",
+    "rows": 200,
+    "first_seed": 1900600,
+    "sha256": "b00f9fcc7ffc779c85a5291a387e9ee390b7d009bc4582321dbb9c5e50291c0e",
+    "cases": 26,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-continuation-1900000/train-05/hands.jsonl",
+    "run": "slumbot-continuation-1900000",
+    "rows": 200,
+    "first_seed": 1900800,
+    "sha256": "961e8535d5ed14288b491bfa63fd1bb682bad24d9327ca9433c175b35020df51",
+    "cases": 18,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-continuation-1900000/test/hands.jsonl",
+    "run": "slumbot-continuation-1900000",
+    "rows": 400,
+    "first_seed": 1901000,
+    "sha256": "1ad8dc51f97516b75d40fc15b1d83c94b33de01d1d4a8cd3eb8f678ea97809ee",
+    "cases": 46,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-01/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3100000,
+    "sha256": "f4e9dc0f10070d564fb0d4571e3830a6af939d3d999e4a07afcf9328d5811428",
+    "cases": 22,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-02/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3100500,
+    "sha256": "36311fe94ef2c781a1aeb40ac6ec4003afef4670dcea597308b29f82a5402cf8",
+    "cases": 26,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-03/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3101000,
+    "sha256": "403fb15f3cc58710e26bc65b803a364e6d6cb43327a277d3ee255ac3e474f863",
+    "cases": 29,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-04/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3101500,
+    "sha256": "797b48a29972aaf5dfe93a01228641b62aa21ccd0cd7da610b140e81e28c9a7d",
+    "cases": 41,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-05/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3102000,
+    "sha256": "b0ccb56dc30f4a9b2b4094924f527bf0ac5a60a08db1d6ba86147f407b5a69a9",
+    "cases": 23,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-06/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3102500,
+    "sha256": "19a27c7c8a6d3d449d39b93c8aba0c215baa70fd35a24ca6a7a98ba0c910e57b",
+    "cases": 30,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-07/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3103000,
+    "sha256": "784e450829046e767efbc709deff63843125a9f66e54f615e1588c0de8760c87",
+    "cases": 25,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-08/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3103500,
+    "sha256": "276b37fd9518f2a2fbcbc697a7b070a40a7cbec30ccc26049496eb023d3203f6",
+    "cases": 24,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-09/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3104000,
+    "sha256": "47405cd04d31d10247e9c7d875c28777369cb1093d205515fca9711f614d2bdf",
+    "cases": 33,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-10/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3104500,
+    "sha256": "63bfebd8e265acc1a5f882a4041931f626bc95cb14ea949785789e159859f9af",
+    "cases": 35,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-11/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3105000,
+    "sha256": "0732a49ce0a562beebe19e6894ec2c0d4f220c354de6e4323c15c9759cd7c6c6",
+    "cases": 18,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-12/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3105500,
+    "sha256": "2466d2d294c2ca0a4b7f8a3b65260f73a6762a740d9bc9f77d0b7af08ec658b6",
+    "cases": 44,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-13/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3106000,
+    "sha256": "a6658177fa0759a94f042f6149e18dea4cbb61e7b000e7afa4346c66884af35c",
+    "cases": 40,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-14/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3106500,
+    "sha256": "00c4d7090e492013a7205d6a41ba45a4725f99c109012696f04f13c247a9adb4",
+    "cases": 36,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-15/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3107000,
+    "sha256": "abb671f650fd307227e608e626f839a83bb38215af853ef809c756c2a41db4ea",
+    "cases": 34,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-16/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3107500,
+    "sha256": "eb80ee0af16266b2c3bdfbb8af6da5e246ceb0d4fcd8920da998b4b1f11dcdd2",
+    "cases": 33,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-17/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3108000,
+    "sha256": "ab17b6a58133949a7ce4bc42be970849c0f646ed85bfff8987f84eb2928fdef8",
+    "cases": 26,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-18/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3108500,
+    "sha256": "5dd10cd3d0fbaf8ab275c2afc48e178bfdb0a8c681bc8f0217ca90ed11468699",
+    "cases": 27,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-19/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3109000,
+    "sha256": "16538635d334272458ae7884a1356327ec171e6759da2b82b325c54e60d582ee",
+    "cases": 37,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-errors-10000-3100000/block-20/hands.jsonl",
+    "run": "slumbot-errors-10000-3100000",
+    "rows": 500,
+    "first_seed": 3109500,
+    "sha256": "82766bf97acdc9f9fdea50ca96d969e7d1f5cccc5d14fd5bc5a2d95fe9794323",
+    "cases": 29,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-guarded-5000-3500000/hands.jsonl",
+    "run": "slumbot-guarded-5000-3500000",
+    "rows": 5000,
+    "first_seed": 3500000,
+    "sha256": "b6564a63dd6a319cd87ce4af9276b35841038a93a9390bc6831253248e88337f",
+    "cases": 349,
+    "expensive": 9
+  },
+  {
+    "path": "evaluations/slumbot-loss-replay-3300000/hands.jsonl",
+    "run": "slumbot-loss-replay-3300000",
+    "rows": 2000,
+    "first_seed": 3300000,
+    "sha256": "54a3da70b94f98f072a26556d0ff74f3fbb334ea334b56515310d0ce806e9ee3",
+    "cases": 123,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-loss-replay-guarded-3400000/hands.jsonl",
+    "run": "slumbot-loss-replay-guarded-3400000",
+    "rows": 2000,
+    "first_seed": 3400000,
+    "sha256": "219b4f3f2a577860711ba3eb60ba1d9d03362f73efa4c7382bd6cc7131d9bfae",
+    "cases": 130,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-phase-b-2000000/live/hands.jsonl",
+    "run": "slumbot-phase-b-2000000",
+    "rows": 400,
+    "first_seed": 2000000,
+    "sha256": "adddc65e19a4d571d5947fd5b9047420f67adac4fdbf3805c5494aed09cc8af1",
+    "cases": 28,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-phase-b-500-2200000/hands.jsonl",
+    "run": "slumbot-phase-b-500-2200000",
+    "rows": 500,
+    "first_seed": 2200000,
+    "sha256": "bbf7b2259d1c9d3849998fca89a57c9f32db26583c56514bb49be40a153c7d18",
+    "cases": 40,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-pilot-1800000/train-01/hands.jsonl",
+    "run": "slumbot-pilot-1800000",
+    "rows": 200,
+    "first_seed": 1800000,
+    "sha256": "89cf0aced6563248fbb3a04e18cb03722fa65c876d94360b3ea4b494b17f8d57",
+    "cases": 15,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-pilot-1800000/train-02/hands.jsonl",
+    "run": "slumbot-pilot-1800000",
+    "rows": 200,
+    "first_seed": 1800200,
+    "sha256": "38a3b33a80cfbd9c475cd0cdd8d4f279ed7b0a6a445eae72d80fdf0dbdedb0ef",
+    "cases": 23,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-pilot-1800000/train-03/hands.jsonl",
+    "run": "slumbot-pilot-1800000",
+    "rows": 200,
+    "first_seed": 1800400,
+    "sha256": "853e5abf6c3e5610ebd6ef4a05209a7f5383588761a635e859d395a416eabbba",
+    "cases": 15,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-pilot-1800000/train-04/hands.jsonl",
+    "run": "slumbot-pilot-1800000",
+    "rows": 200,
+    "first_seed": 1800600,
+    "sha256": "51fa78b55ddfbb94dc9b9dd0844bcd2999e9aac8af852bbdacf74768a4ec426e",
+    "cases": 20,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-pilot-1800000/train-05/hands.jsonl",
+    "run": "slumbot-pilot-1800000",
+    "rows": 200,
+    "first_seed": 1800800,
+    "sha256": "73dd780820cbb9b7630be9cb1b5d70ff8a33606b8aac6a95f758794bcd5336cb",
+    "cases": 20,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-pilot-1800000/test/hands.jsonl",
+    "run": "slumbot-pilot-1800000",
+    "rows": 200,
+    "first_seed": 1801000,
+    "sha256": "7e95f3f3d73d0d6d13f56108d758098cece82fb493a06bfb5828d7c81cee1685",
+    "cases": 20,
+    "expensive": 3
+  },
+  {
+    "path": "evaluations/slumbot-pot-control-3000000/abba/hands.jsonl",
+    "run": "slumbot-pot-control-3000000",
+    "rows": 1000,
+    "first_seed": 3000000,
+    "sha256": "6762cb5b8dcc6be2a2ddb5c7cd046541e9f83cc2da43f9ee4c7a8a06287045bd",
+    "cases": 64,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-pot-control-3000000/continuation/hands.jsonl",
+    "run": "slumbot-pot-control-3000000",
+    "rows": 1500,
+    "first_seed": 3001000,
+    "sha256": "60340ae5884243a07d912985b14cb9e512320e1aa0dc9104d2dffc7890d26955",
+    "cases": 94,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/slumbot-raise-control-3700000/hands.jsonl",
+    "run": "slumbot-raise-control-3700000",
+    "rows": 5000,
+    "first_seed": 3700000,
+    "sha256": "e5edbb2c49748f002c52a8324bc3ac36f9e2eb8f8ceae7fac713b9d2dc801e71",
+    "cases": 317,
+    "expensive": 9
+  },
+  {
+    "path": "evaluations/slumbot-synthetic-folds-1500-2800000/hands.jsonl",
+    "run": "slumbot-synthetic-folds-1500-2800000",
+    "rows": 1500,
+    "first_seed": 2800000,
+    "sha256": "c6b1625d45f6171df7bf3bab4b84a195af4020dc0b762ea2e9471a7bb71a3118",
+    "cases": 117,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-synthetic-folds-2700000/hands.jsonl",
+    "run": "slumbot-synthetic-folds-2700000",
+    "rows": 1000,
+    "first_seed": 2700000,
+    "sha256": "4b58380aa25cf78e48ebf71427646977d057c07261167e2f8926d0fe08aa665d",
+    "cases": 82,
+    "expensive": 3
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/train-01/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 200,
+    "first_seed": 2300000,
+    "sha256": "e956f7ab8edaf2cc08cafb0f73550a66c5bb6fe5aa1eb896cd13d9c716cf3349",
+    "cases": 14,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/train-02/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 200,
+    "first_seed": 2300200,
+    "sha256": "b2d6c765209bf3304e9dad0d969bc3971d590b607dfb0aab63fbb3f6aaf1fdeb",
+    "cases": 7,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/train-03/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 200,
+    "first_seed": 2300400,
+    "sha256": "27710e9db06310dc461f5e6b8910ac35b71fd3ced9f3f4ceb72335cb4f762094",
+    "cases": 10,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/train-04/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 200,
+    "first_seed": 2300600,
+    "sha256": "046d7ea0e7cb1cc7ef60425d3cfc9805912c7c25c9d8b11e34facb673eda49f1",
+    "cases": 10,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/train-05/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 200,
+    "first_seed": 2300800,
+    "sha256": "4c135b469bd83cab1578a16c75ec7f903f429da111430239fe90fba2a77e5f72",
+    "cases": 15,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/train-06/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 200,
+    "first_seed": 2301000,
+    "sha256": "8ea044ebd9fc3403dc3e9c5dd8fefa73259c3c93483f62ab151259f596dd575a",
+    "cases": 20,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-targeted-2300000/test/hands.jsonl",
+    "run": "slumbot-targeted-2300000",
+    "rows": 400,
+    "first_seed": 2301200,
+    "sha256": "86bedab463435e5892c7fa1a04f32e1905b3746c06aabad3fbd60339e1f743e7",
+    "cases": 30,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-turn-fold-3900000/hands.jsonl",
+    "run": "slumbot-turn-fold-3900000",
+    "rows": 5000,
+    "first_seed": 3900000,
+    "sha256": "89c521e1725fe2cd2329152ded93a42027ee08ce5c0c89667cfd4e0153007ef0",
+    "cases": 285,
+    "expensive": 5
+  },
+  {
+    "path": "evaluations/slumbot-turn-priority-4100000/hands.jsonl",
+    "rows": 5000,
+    "first_seed": 4100000,
+    "sha256": "d0f33bd8b87120d44d7acba768a5c8d756fcda55a0a6c0af7e84e6b5a5abf4a2",
+    "cases": 329,
+    "expensive": 4
+  },
+  {
+    "path": "evaluations/equity-observer-4300000/hands.jsonl",
+    "rows": 1000,
+    "first_seed": 4300000,
+    "sha256": "6a8a4bb7b1c456ce5e6abb137530109951f53ae6f63e62cc496aa785f41b8a79",
+    "cases": 50,
+    "expensive": 1
+  },
+  {
+    "path": "evaluations/turn-continuation-trial-4500000/hands.jsonl",
+    "rows": 2000,
+    "first_seed": 4500000,
+    "sha256": "938f2e8c7328ed241b3fa69c38943d1f6ef7e391dbe36cbc093c3aade07ec174",
+    "cases": 135,
+    "expensive": 4
+  },
+  {
+    "path": "evaluations/turn-call-calibration-trial-4700000/hands.jsonl",
+    "rows": 2000,
+    "first_seed": 4700000,
+    "sha256": "097b25261afdc372863ca2abd7c04fac817f30fc9cbc87467aa3823081b70321",
+    "cases": 123,
+    "expensive": 2
+  },
+  {
+    "path": "evaluations/slumbot-small-pot-500-4800000/hands.jsonl",
+    "rows": 500,
+    "first_seed": 4800000,
+    "sha256": "da0b95efce20d00f8efbc7d6b4d9bc119565ef0a326a71337c11b93804cf61a5",
+    "cases": 24,
+    "expensive": 0
+  },
+  {
+    "path": "evaluations/slumbot-river-consistency-5100000/hands-00001.jsonl.gz",
+    "rows": 10000,
+    "first_seed": 5100000,
+    "sha256": "66194b14714bde34f9b1fc6a8426f92f244778c38a7e5ce16f869870a1af860c",
+    "cases": 574,
+    "expensive": 8
+  }
+]

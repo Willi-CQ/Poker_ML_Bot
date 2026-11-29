@@ -1,0 +1,571 @@
+{
+  "model": {
+    "format": "open-turn-continuation-v1",
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "features": [
+      "intercept",
+      "range_equity_centered",
+      "log_pot",
+      "equity_log_pot",
+      "price_fraction",
+      "opponent_raise",
+      "button",
+      "range_minus_uniform"
+    ],
+    "coef": {
+      "call": [
+        12.672585716627857,
+        -0.021213069446101032,
+        -7.109742957582012,
+        -0.9392465621876436,
+        -0.025197815754178888,
+        -1.6496494139514373,
+        -0.7021356669868907,
+        1.1003455283441659
+      ],
+      "raise": [
+        -7.184710628020565,
+        4.44718572324745,
+        11.608022032392075,
+        -15.942639939432901,
+        -1.4189351246688438,
+        -4.2115109757667675,
+        -1.867492767365666,
+        4.171813638128232
+      ]
+    },
+    "ridge": 32.0,
+    "min_probability": 0.05,
+    "cap": 0.5,
+    "temperature_bb": 10.0,
+    "fits": {
+      "call": {
+        "rows": 220,
+        "ess": 173.1196210028652
+      },
+      "raise": {
+        "rows": 746,
+        "ess": 657.3106140914396
+      }
+    },
+    "sources": {
+      "slumbot-raise-control-3700000": {
+        "hands": 2500,
+        "split": "train",
+        "sha256": "e5edbb2c49748f002c52a8324bc3ac36f9e2eb8f8ceae7fac713b9d2dc801e71",
+        "arm": "continued"
+      },
+      "slumbot-turn-fold-3900000": {
+        "hands": 2500,
+        "split": "train",
+        "sha256": "89c521e1725fe2cd2329152ded93a42027ee08ce5c0c89667cfd4e0153007ef0",
+        "arm": "starting"
+      },
+      "slumbot-turn-priority-4100000": {
+        "hands": 5000,
+        "split": "train",
+        "sha256": "d0f33bd8b87120d44d7acba768a5c8d756fcda55a0a6c0af7e84e6b5a5abf4a2",
+        "arm": null
+      },
+      "equity-observer-4300000": {
+        "hands": 1000,
+        "split": "validation",
+        "sha256": "6a8a4bb7b1c456ce5e6abb137530109951f53ae6f63e62cc496aa785f41b8a79",
+        "arm": null
+      }
+    },
+    "historical_cases_sha256": "0eff7c63e8592b3c26ab0a28bb329e15999c9f60c9e965159b486777811acf0e",
+    "call_calibration": {
+      "source_model_sha256": "c8e308cfbf596769306962cdf6b721e46b08e23ae97dcf15d564bb38e58a688b",
+      "cases_sha256": "499e0c50165e98d405f1b2182333f3ba857065dbbe837c92ec286f752fcfad5d",
+      "training_deals": 1200,
+      "observed_calls": 58,
+      "pseudo_calls": 12,
+      "offset_bb_before_clipping": 10.218111557027719
+    }
+  },
+  "small_model": {
+    "format": "small-pot-turn-call-v1",
+    "pot_below_bb": 20.0,
+    "offset_bb": 2.9975493134271183,
+    "training_calls": 38,
+    "baseline_filename": "uncalibrated.json",
+    "baseline_sha256": "c8e308cfbf596769306962cdf6b721e46b08e23ae97dcf15d564bb38e58a688b",
+    "source_sha256": "499e0c50165e98d405f1b2182333f3ba857065dbbe837c92ec286f752fcfad5d"
+  },
+  "design": {
+    "hands": 2000,
+    "first_seed": 4700000,
+    "candidate_sha256": "8d24a812c06c5cae6c2b9e5227a4de5abcdbf9f196855ca7b1d23247bcddc817",
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "policy_code_sha256": "97c4aaf49fa0c23dc4ecaebf8238b644f8c6a6795d4198fa8592e38f5c8263a5",
+    "eligibility": "First turn wager faced, call price >= 2 BB, legal non-all-in minraise, both parent action probabilities >= 0.05.",
+    "behaviour": "Preserve fold. Randomize remaining probability equally to call or minimum raise at this one decision. Parent thereafter.",
+    "primary": "Mean paired reduction in squared error (old minus calibrated, BB^2) over actual randomized calls. Ratio of sums, t19 cluster-linearized interval over twenty consecutive 100-deal blocks.",
+    "secondary": "Observed minus forecast, RMSE, pot groups (<20,20-<100,100+ BB); doubly robust calibrated minus uncalibrated and calibrated minus Raise-Control per 100 all deals, unadjusted IPW, actual cash.",
+    "split": "Chronological 60/20/20 for future training; study frozen before new deals.",
+    "uncalibrated_sha256": "c8e308cfbf596769306962cdf6b721e46b08e23ae97dcf15d564bb38e58a688b",
+    "training_check_sha256": "6fa99b00a9adbf531d4466c4464e6e2317d7a5150d4ce5fd07fd7eae80ca3cb5",
+    "decision": "Confirm forecast improvement if primary lower bound >0. Change live reference only if primary and calibrated-vs-Raise-Control lower bounds both exceed zero. Fixed 2000 deals.",
+    "fit": "One global call intercept fitted on the first 1200 of the previous 2000 deals, using 12 zero-residual pseudo-calls. Previous last 400 validation and 400 test deals are descriptive because the aggregate result motivated this hypothesis."
+  },
+  "addendum": {
+    "hands": [
+      501,
+      2000
+    ],
+    "first_seed": 4700500,
+    "last_seed": 4701999,
+    "spec_sha256": "c4e9e25c5ec91851cdbd6065dc150ce22cc2f132709cbff139b3bf09cb805b1b",
+    "inference_sha256": "be65c51d8a6fb37e1aa17bea7f91ff670a718d4a545605a94c7f809f7b73b38b",
+    "primary_subgroup": "Paired reduction in squared error among actual calls at pot <20 BB. Cluster t14, fifteen consecutive 100-hand blocks. Secondary prospectively reserved analysis.",
+    "decision": "Report separately from the original 2000-hand primary. Require both tails of a two-sided 97.5% interval to be positive for an additional forecast claim (as well as reporting the 95% interval). No policy promotion from a subgroup endpoint alone.",
+    "policy": "Compare the small-pot candidate against the uncalibrated continuation and Raise-Control on all 1500 deals.",
+    "complete_deals_at_registration": 133
+  },
+  "checks": {
+    "train": {
+      "calls": 58,
+      "observed_bb": 10.801724137931034,
+      "old_bias_bb": 12.332203603309317,
+      "new_bias_bb": 2.1140920462815966,
+      "old_rmse_bb": 35.813019164157886,
+      "new_rmse_bb": 33.68914485585848
+    },
+    "validation": {
+      "calls": 24,
+      "observed_bb": 2.125,
+      "old_bias_bb": 2.531919610348703,
+      "new_bias_bb": -7.686191946679017,
+      "old_rmse_bb": 24.95587707390371,
+      "new_rmse_bb": 25.989665835784
+    },
+    "test": {
+      "calls": 22,
+      "observed_bb": 3.4318181818181817,
+      "old_bias_bb": 5.057493578888586,
+      "new_bias_bb": -5.160617978139132,
+      "old_rmse_bb": 13.896449600229394,
+      "new_rmse_bb": 13.93431189931922
+    }
+  },
+  "result": {
+    "hands": 2000,
+    "first_seed": 4700000,
+    "global": {
+      "calls": 93,
+      "observed_bb": 2.21505376344086,
+      "old_mean_bb": 0.029209283600409187,
+      "new_mean_bb": 10.247320840628129,
+      "old_bias_bb": 2.1858444798404504,
+      "new_bias_bb": -8.032267077187269,
+      "old_rmse_bb": 43.41895750945701,
+      "new_rmse_bb": 44.10153364132874,
+      "mse_gain_bb2": -59.73939830921759,
+      "observed_blocks": 20,
+      "ci95": [
+        -239.3860411357089,
+        119.90724451727371
+      ],
+      "ci975": [
+        -268.60434831863563,
+        149.12555170020048
+      ]
+    },
+    "global_by_pot": {
+      "under20": {
+        "calls": 73,
+        "observed_bb": -0.8287671232876712,
+        "old_mean_bb": -0.5880716442145335,
+        "new_mean_bb": 9.630039912813187,
+        "old_bias_bb": -0.24069547907313835,
+        "new_bias_bb": -10.45880703610086,
+        "old_rmse_bb": 26.977607190865147,
+        "new_rmse_bb": 28.933026112893298,
+        "mse_gain_bb2": -109.32871030474654,
+        "observed_blocks": 20,
+        "ci95": [
+          -238.67047674908497,
+          20.01305613959191
+        ],
+        "ci975": [
+          -259.70703721074125,
+          41.04961660124816
+        ]
+      },
+      "20to100": {
+        "calls": 19,
+        "observed_bb": 8.026315789473685,
+        "old_mean_bb": 1.1322164323519193,
+        "new_mean_bb": 11.35032798937964,
+        "old_bias_bb": 6.894099357121763,
+        "new_bias_bb": -3.3240121999059533,
+        "old_rmse_bb": 77.50022364682924,
+        "new_rmse_bb": 77.26451395348195,
+        "mse_gain_bb2": 36.479548840742666,
+        "observed_blocks": 11,
+        "ci95": [
+          -774.187558012004,
+          847.1466556934895
+        ],
+        "ci975": [
+          -906.0370608941432,
+          978.9961585756284
+        ]
+      },
+      "100plus": {
+        "calls": 1,
+        "observed_bb": 114.0,
+        "old_mean_bb": 24.13358118781252,
+        "new_mean_bb": 34.35169274484024,
+        "old_bias_bb": 89.86641881218748,
+        "new_bias_bb": 79.64830725515975,
+        "old_rmse_bb": 89.86641881218748,
+        "new_rmse_bb": 79.64830725515975,
+        "mse_gain_bb2": 1732.1203815151503,
+        "observed_blocks": 1,
+        "ci95": null,
+        "ci975": null
+      }
+    },
+    "exploratory_river_after_turn_call": {
+      "opportunities": 49,
+      "observed_calls": 13,
+      "negative_forecast_calls": 3,
+      "negative_call_ids": [
+        149,
+        861,
+        1865
+      ],
+      "realised_negative_calls_vs_river_fold_bb": -311.5
+    },
+    "global_vs_parent": {
+      "bb100": -0.5596300552877475,
+      "ci95": [
+        -11.296307788464139,
+        10.177047677888643
+      ],
+      "block_rates": [
+        -2.713803586816123,
+        -37.22676019552946,
+        16.68895788221793,
+        45.19402327213571,
+        6.321143435420557,
+        13.17719141923982,
+        -38.544469637455805,
+        2.4301714138128636,
+        -46.92946636797796,
+        4.939382731363919,
+        3.456066191208195,
+        -8.543614070382564,
+        4.814642604574432,
+        -3.6418561729828838,
+        6.159230452666038,
+        -4.66799052405503,
+        17.221515835559302,
+        -29.6140463870426,
+        29.975029914574485,
+        10.312050683714201
+      ]
+    },
+    "global_vs_old": {
+      "bb100": 2.9725968463648007,
+      "ci95": [
+        -6.790879814825765,
+        12.736073507555368
+      ],
+      "block_rates": [
+        7.064482693658242,
+        -4.097540707296888,
+        -0.36961237567316374,
+        -15.281445111252301,
+        10.909215837851669,
+        -18.333319585545453,
+        5.707936530278913,
+        -27.723228807552182,
+        -5.783104584171217,
+        8.12563178557179,
+        -2.4440116240029592,
+        -20.05226579384161,
+        -5.871930037943847,
+        26.238408514413138,
+        12.389719308438785,
+        28.295213293787313,
+        -13.236087323762993,
+        67.10813981187216,
+        4.5147529030484215,
+        2.290982199418192
+      ]
+    },
+    "ipw_vs_old": {
+      "bb100": 3.1091934659135427,
+      "ci95": [
+        -6.948126879403129,
+        13.166513811230214
+      ],
+      "block_rates": [
+        10.28138625649019,
+        -6.415502432513801,
+        -1.4993110415890483,
+        -13.210476851251606,
+        13.511494071728535,
+        -17.64620014051502,
+        3.875554880455908,
+        -38.32093849695549,
+        0.7917832109622731,
+        7.502511445648557,
+        -1.683165536622913,
+        -22.732992209915245,
+        -2.9143014962790375,
+        26.675544433443356,
+        12.36392211351852,
+        33.652010109992794,
+        -9.157315010573289,
+        63.188307369598505,
+        2.109112518570086,
+        1.812446124077578
+      ]
+    },
+    "small_reserved": {
+      "calls": 55,
+      "observed_bb": 2.609090909090909,
+      "old_mean_bb": -0.6030205723411866,
+      "new_mean_bb": 2.394528741085932,
+      "old_bias_bb": 3.2121114814320957,
+      "new_bias_bb": 0.21456216800497777,
+      "old_rmse_bb": 15.463709065284524,
+      "new_rmse_bb": 15.127943508968887,
+      "mse_gain_bb2": 10.27162324520889,
+      "observed_blocks": 15,
+      "ci95": [
+        -16.378757053719855,
+        36.92200354413764
+      ],
+      "ci975": [
+        -20.91142147416372,
+        41.4546679645815
+      ]
+    },
+    "small_all_descriptive": {
+      "calls": 73,
+      "observed_bb": -0.8287671232876712,
+      "old_mean_bb": -0.5880716442145335,
+      "new_mean_bb": 2.409477669212585,
+      "old_bias_bb": -0.24069547907313835,
+      "new_bias_bb": -3.238244792500256,
+      "old_rmse_bb": 26.977607190865147,
+      "new_rmse_bb": 27.1701966273181,
+      "mse_gain_bb2": -10.428295022508774,
+      "observed_blocks": 20,
+      "ci95": [
+        -48.37154129055553,
+        27.514951245537983
+      ],
+      "ci975": [
+        -54.54275277290975,
+        33.686162727892196
+      ]
+    },
+    "small_vs_old": {
+      "bb100": 0.8407358086125736,
+      "ci95": [
+        -1.689742632782467,
+        3.371214250007614
+      ],
+      "block_rates": [
+        -0.31983487116550924,
+        1.3472092104757007,
+        -2.1065262112219307,
+        -5.725944302036822,
+        0.10405397231067172,
+        -0.28517350653591494,
+        -5.30805216496862,
+        1.2977260046889396,
+        4.169242425282729,
+        3.456894266324607,
+        -1.6800594046399573,
+        -0.8948603423327418,
+        13.070098139295483,
+        5.48130551879194,
+        0.004958394920029363
+      ]
+    },
+    "small_vs_parent": {
+      "bb100": -5.871464091600228,
+      "ci95": [
+        -24.747485825261684,
+        13.00455764206123
+      ],
+      "block_rates": [
+        31.190676133619768,
+        -42.90519695725901,
+        28.04687401014312,
+        -46.87230608584357,
+        -3.0821950818972033,
+        5.614904308675238,
+        6.200599558490422,
+        11.984298647207218,
+        -25.711022262113293,
+        -2.773594589448142,
+        -34.643263222482304,
+        29.562742816989555,
+        -83.65208805961927,
+        30.94158253031801,
+        8.026026879216037
+      ]
+    },
+    "small_reserved_hands": 1500,
+    "forecast_confirmed": false,
+    "global_promotion": false,
+    "small_forecast_confirmed": false,
+    "sha256": {
+      "small-pot-protocol.json": "c49f8eb9bb1ef9f3b5aae1d2034dbdc58824fb975df62a97fe8e70f162e78f8c",
+      "small-pot.json": "c4e9e25c5ec91851cdbd6065dc150ce22cc2f132709cbff139b3bf09cb805b1b",
+      "candidate.json": "8d24a812c06c5cae6c2b9e5227a4de5abcdbf9f196855ca7b1d23247bcddc817",
+      "call-audit.csv": "ca889454389826d022944e1eb680dff172632d9b32d5f83d360d84bfa4fe6244",
+      "river-followups.csv": "32d915e0f6e653f9c3538e3c261844a07a40daffc0154718d87ae1d48ecf933a",
+      "summary.json": "d29fe4480dbe2c0f7e458b4700ae9475efef4dd10961a87da3c0ba0fe9581ce5"
+    }
+  },
+  "audit": {
+    "hands": 2000,
+    "verified_decisions": 6397,
+    "seats": {
+      "big_blind": 1000,
+      "button_sb": 1000
+    },
+    "cases": 280,
+    "moves": {
+      "call": 93,
+      "fold": 84,
+      "raise": 103
+    },
+    "raise_responses": {
+      "raise": 9,
+      "call": 67,
+      "fold": 27
+    },
+    "branches": {
+      "call": {
+        "n": 93,
+        "mean_fold_relative_bb": 2.21505376344086,
+        "sum_y_bb": 206.0,
+        "river_betting": 93,
+        "rmse_bb": 44.10153364132874,
+        "checkdown_rmse_bb": 42.90340192228803
+      },
+      "raise": {
+        "n": 103,
+        "mean_fold_relative_bb": 4.461165048543689,
+        "sum_y_bb": 459.5,
+        "river_betting": 69,
+        "rmse_bb": 47.62810701004105,
+        "checkdown_rmse_bb": 47.89220149182904
+      },
+      "fold": {
+        "n": 84,
+        "mean_fold_relative_bb": 0.0,
+        "sum_y_bb": 0.0,
+        "river_betting": 0
+      }
+    },
+    "expected_switches_vs_parent": 13.41312858900532,
+    "metrics": {
+      "dr_bb": {
+        "bb100": -0.559630055287748,
+        "ci95": [
+          -11.296307788464137,
+          10.177047677888641
+        ],
+        "block_rates": [
+          -2.713803586816123,
+          -37.22676019552946,
+          16.688957882217935,
+          45.194023272135716,
+          6.321143435420557,
+          13.17719141923982,
+          -38.544469637455805,
+          2.4301714138128636,
+          -46.92946636797796,
+          4.939382731363913,
+          3.4560661912081936,
+          -8.543614070382562,
+          4.814642604574432,
+          -3.6418561729828838,
+          6.159230452666037,
+          -4.66799052405503,
+          17.221515835559302,
+          -29.6140463870426,
+          29.97502991457448,
+          10.312050683714201
+        ]
+      },
+      "ipw_bb": {
+        "bb100": -0.2975861012029414,
+        "ci95": [
+          -11.98737523340189,
+          11.392203030996006
+        ],
+        "block_rates": [
+          -3.606364068866131,
+          -47.94390283720726,
+          15.98517524160987,
+          52.99962149766411,
+          9.384293820912577,
+          18.199740718912178,
+          -38.023668375653095,
+          -1.4313506032491716,
+          -44.57045669544048,
+          19.62071267759099,
+          8.772833807788844,
+          -9.841806995746055,
+          2.3234794380998016,
+          -3.517741922216991,
+          6.886711183765713,
+          -5.8703406202554,
+          7.915594686146707,
+          -30.743403336925855,
+          30.06399605231229,
+          7.445154306698509
+        ]
+      },
+      "net_bb": {
+        "bb100": -64.7,
+        "ci95": [
+          -175.5172366002591,
+          46.117236600259105
+        ],
+        "block_rates": [
+          -312.0,
+          -197.5,
+          104.0,
+          172.5,
+          50.0,
+          54.50000000000001,
+          -313.5,
+          -244.49999999999997,
+          -79.5,
+          123.0,
+          23.5,
+          29.5,
+          146.0,
+          -26.5,
+          152.5,
+          267.5,
+          -50.5,
+          -463.0,
+          -669.5,
+          -60.5
+        ]
+      }
+    },
+    "sha256": {
+      "manifest.json": "26cfea179c13f8f9ecbee60fbd096c4158c35cc483f4d7ec97753fa2f8acb9cb",
+      "hands.jsonl": "097b25261afdc372863ca2abd7c04fac817f30fc9cbc87467aa3823081b70321",
+      "hands.csv": "5c234d1cb6573726c952aeb26ab3c6ffd904d4178492fc67dd8bccf4d9ea4969",
+      "cases.csv": "3ab3935d069a9f20962c9f0b81d36c30b6360650a193aa2b7d55ca46d36b7f05"
+    }
+  }
+}

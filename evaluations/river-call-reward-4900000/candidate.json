@@ -1,0 +1,17 @@
+{
+  "format": "turn-call-river-brier-v1",
+  "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+  "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+  "coef": [
+    0.21919581894798237,
+    -0.5473015029121107
+  ],
+  "training_ledgers": {
+    "equity-observer-4300000": "6a8a4bb7b1c456ce5e6abb137530109951f53ae6f63e62cc496aa785f41b8a79",
+    "turn-continuation-trial-4500000": "938f2e8c7328ed241b3fa69c38943d1f6ef7e391dbe36cbc093c3aade07ec174"
+  },
+  "extra_reward": 3.0,
+  "ridge": 0.01,
+  "price_scale_bb": 50.0,
+  "call_reduction_cap": 0.5
+}

@@ -1,0 +1,16 @@
+{
+  "hands": 2000,
+  "seed": 5600000,
+  "block_size": 100,
+  "design": "af661334148e55a31919ddd84ee82f68e78be632d52197872f8fab18ecaaf564",
+  "model": "2ef2d8f64629eb83f3408ce89aaac582156ff9a2dc79a4640637d1c0c44c1abf",
+  "source_report": "556835f4d8a6a7d15735624b0fda452585b8cfe7f05096e6f65bfb784d99db91",
+  "code": {
+    "run_river_raise_pilot.py": "f3f3632fef2aab03c25f5765b58cbdc94d61e63f1f7795fe570f880dbd054065",
+    "river_raise_curriculum.py": "793cbc20e205324521a3ae078aadf692866e8eacca2ecbf4d3731fa4837f1e7f",
+    "evaluate_slumbot.py": "54a6663ba281b0509bdefc549e09ecb7e53565da0255312e6616b87d48afb926",
+    "run_river_consistency.py": "5272d0ebf4474393f6cdec4f8f02698023c2f799133a73272124bd3f41986a12",
+    "../src/slumbot.py": "d30eca75095668f34913731cae075534e5e1bb580d75f6bfff3f9e0e0854f5d9"
+  },
+  "primary": "Per-deal mixed minus parent. On a sampled minimum branch use its exact flat-minus-played payoff multiplied by the learned replacement rate and inverse assignment probability. Secondary: mixed minus real-only, half-pot minus minimum. Two-sided 95% t intervals on 20 blocks."
+}

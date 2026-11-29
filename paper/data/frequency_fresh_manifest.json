@@ -1,0 +1,13 @@
+{
+  "design": "a7799ccc5dbe4585575caf7fd94c16587e0670cfbccf29e30066515c4f77c8c5",
+  "fit": "1441151cc5300445d1e45fb60eeb0f6fc23b8caaa7d730ed197158fd0007e391",
+  "candidate": "82a932c435e8866ef7b2c48da6ad44de3ca1ae7a6084cd4dd1f1c063ba6362f0",
+  "controls": "ae7f471a207e049f00e34dca9db6c6bafcb3198aa5a2183582782a6175983b78",
+  "previous": "2ef2d8f64629eb83f3408ce89aaac582156ff9a2dc79a4640637d1c0c44c1abf",
+  "parent": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+  "runner": "54218fbfe4d718c868233e5dedc89f85a7fb7014153b9f027246fda46404adfc",
+  "trainer": "4a553693d1c6fcca47fd979d65f518b215c343ae64c62aced43a9c6de5ab89ee",
+  "hands": 3000,
+  "first_seed": 5800000,
+  "primary": "3000 entirely new Slumbot hands from the fixed supervised minimum-raise parent, seed 5800000. Compare the sealed weighted policy with the previous mixed candidate on identical deals. Multiply the difference in flat fractions by exact closing-call minus observed continuation payout. Zero on deals with no first raise. Two-sided 95% t interval over 30 consecutive 100-hand blocks."
+}

@@ -1,0 +1,64 @@
+\series{XIV \enspace Learning from the consistency test}
+\parthead{sec:overnight}{What the source agent paid to see a showdown}
+The first 7,000 deals of the consistency trial supplied the training data. The bot faced \OverSpots{} priced river decisions. At the \OverExpCount{} opportunities costing at least 50 BB, its mean forecast was \OverExpPred\% of the pot. The final holdings implied \OverExpActual\%. Its \OverExpCalls{} observed calls at that price earned \OverExpGain{} BB over folding. Calls costing less than 10 BB earned \OverCheapGain{} BB over folding. The last decision of a losing hand can also follow an expensive earlier investment. The closing-call comparison excludes that sunk cost.
+
+We fitted two corrections that can act at any river wager. They redistribute the total probability of call and fold. A nine-feature model uses public range equity, pot odds, price, position, the betting line and the gap between uniform and range equity. The cost-weighted fit penalises a wrong call or fold in proportion to its chip cost, with a multiplier increasing to four at a call price of 50 BB. Its logistic regression uses the parent's log odds as an offset. Synthetic deals impose a margin on its change in log odds when the call has at least a ten-percentage-point equity edge in either direction against uniform holdings. For each newly drawn board and hero holding, all 990 legal opponent holdings determine that synthetic price.
+
+The supervised alternative fits a regularised multinomial log loss against revealed wins, ties and losses. It preserves the support of the original forecast, compares its revised equity with the pot odds and adjusts the original call odds. Both candidates move 65\% of the way toward their predicted action mixture. We selected regularisation on hands 7,001--9,000 and sealed the checkpoints before scoring hands 9,001--10,000.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Synthetic decisions}&\multicolumn{3}{c}{Blind 1,000 deals (bb/100)}\\
+Fit & Strong (pp) & Weak (pp) & BB/spot & Gain & 95\% lower & 95\% upper\\\midrule
+\OverHoldRows\bottomrule\end{tabular}\end{center}
+The held-out set contained \OverHoldSpots{} priced river decisions. Each shift is multiplied by the revealed payoff of a call over folding. Other hands contribute zero. Intervals use ten consecutive 100-deal blocks. Unit weighting serves as an ablation of the price multiplier with the selected training settings.
+
+\parthead{sec:overnightfresh}{An independent 6,000-deal comparison}
+Every new deal came from Slumbot. Within each 120-hand block we randomised the order of active policies separately for each seat, using a new permutation on each cycle. The reference arm was the frozen agent that played the original 10,000 deals. The holdout rule determined whether to add the separately frozen supervised challenger. Each action was sampled by its assigned policy. We independently reproduced the sampled actions, public forecasts, legal bets, seat assignments and final chip settlements.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Arm & Deals & Net BB & bb/100 & 95\% lower & 95\% upper\\\midrule
+\OverRateRows\bottomrule\end{tabular}\end{center}
+Each block's rate gives equal weight to the two seat means. The 50 blocks determine a two-sided $t_{49}$ interval. Net BB is the sum of actual settlements. The direct comparisons below subtract the reference result from each challenger result within block.
+
+\chart{overnight-confirmation}{.98}{Gains over the source policy. Each panel has its own horizontal scale. Bars show \OverConfidence\% intervals for the individual contrasts, with a Bonferroni correction across active challengers.}
+The right-hand panel uses all \OverFreshSpots{} reached river decisions across arms. A call and a fold both end the hand, while the probability of raising stays fixed. Repricing each shift using the revealed holding therefore isolates the change at that decision. A positive matched contrast measures the value of the repair against its parent. The absolute bankroll interval in the table measures the separate question of winning against Slumbot.
+
+For penalty weighting the direct contrast was \OverPenaltyDirect{} bb/100 $[\OverPenaltyDirectLo,\OverPenaltyDirectHi]$. The matched contrast was \OverPenaltyLocal{} bb/100 $[\OverPenaltyLocalLo,\OverPenaltyLocalHi]$.
+
+\ifdefined\OverFallbackRate
+\parthead{sec:supervisedlive}{The supervised forecast in live play}
+\fi
+On the independent cards, the presealed supervised model's matched effect was \OverShadowGain{} bb/100 $[\OverShadowLo,\OverShadowHi]$. Prices of 50 BB or more contributed \OverShadowExp{} bb/100 to that total. Its three-class Brier score moved from \OverShadowBrierOld{} to \OverShadowBrierNew{}.
+
+\ifdefined\OverFallbackRate
+The penalty-only comparison left the performance gap open. A condition registered before inspecting that comparison's returns triggered a further 5,000 independent server deals using the previously sealed supervised agent on every hand. The agent returned \OverFallbackNet{} BB, or \OverFallbackRate{} bb/100 with a 95\% block interval of $[\OverFallbackLo,\OverFallbackHi]$. On its \OverFallbackSpots{} priced river decisions the matched gain over the source agent was \OverFallbackGain{} bb/100 $[\OverFallbackGainLo,\OverFallbackGainHi]$, counting every deal in the denominator. The Brier score moved from \OverFallbackOld{} to \OverFallbackNew{}. This comparison prices the terminal action on identical cards. The net return measures performance over complete hands.
+\fi
+
+\subhead{How much came from learning the probabilities?}
+Setting the supervised coefficients to zero restores the original range probabilities. The resulting comparator uses exactly the same pot-odds rule, temperature and mixing strength as the trained forecast. Repricing this comparator on each reached decision splits the gain into the contribution from changing the action rule and the further contribution from probability calibration. The first 6,000 hands motivated this decomposition. The contrast on the separate live trial was fixed before examining its returns.
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Action rule alone (bb/100)}&\multicolumn{3}{c}{Additional calibration (bb/100)}\\
+Sample & Mean & 95\% lo & 95\% hi & Mean & 95\% lo & 95\% hi\\\midrule
+\OverAttributionRows\bottomrule\end{tabular}\end{center}
+\ifdefined\OverFallbackRate
+\chart{overnight-price}{.9}{Matched return of the supervised correction by public call price. Each contribution uses all deals in its sample as the denominator. Price-band intervals are exploratory and use whole-deal blocks.}
+The separate 5,000-deal trial confirms better showdown probabilities and a positive overall closing-action effect. The further chip gain specifically attributable to recalibration was positive in point estimate, but its interval includes zero. Most of the total matched gain came from wagers priced at 50 BB or more. The supervised agent still lost over complete hands, with the entire absolute interval below zero.
+\fi
+
+\parthead{sec:overnightupstream}{The decision before the next wager}
+Two exploratory interventions can be priced using the cards Slumbot reveals at settlement. In the first, we replace the first sampled river raise in a hand with a closing call. In the second, we replace an in-position bet after a river check with a closing check. Each intervention follows the logged policy up to its first trigger. The payoff difference at that point compares the alternative showdown with the complete observed continuation. Unaffected hands contribute zero. A hand can enter both comparisons, so the rows cannot be added.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+& Discovery & Blind & \multicolumn{3}{c}{Fresh 6,000 deals}\\
+Intervention & bb/100 & bb/100 & bb/100 & 95\% lower & 95\% upper\\\midrule
+\OverUpstreamRows\bottomrule\end{tabular}\end{center}
+The fresh estimates apply to the randomised mixture of deployed agents. The intervals use 50 blocks of 120 hands. Changing the wager size itself would leave Slumbot an open response. Those responses require fresh exploration with logged action probabilities.
+
+\ifdefined\OverFallbackRate
+On the separate supervised trial, replacing the first sampled raise with a call gave another positive estimate of \OverFlatGain{} bb/100 $[\OverFlatLo,\OverFlatHi]$ across \OverFlatCases{} interventions. Checking behind instead of betting returned \OverCheckGain{} bb/100 $[\OverCheckLo,\OverCheckHi]$ after giving a negative estimate in the randomised 6,000. The first-raise intervention therefore merits a targeted test with price, equity, position and prior aggression specified before the deal. Its advantage over raising remains uncertain.
+\fi
+
+A separate hindsight bound quantifies how much a closing-call model could possibly recover on the reached deals. Let $g$ be the realised call-minus-fold gain and let $p_c,p_f$ be the parent's probabilities for call and fold. With access to the opponent's actual cards, reallocating all that mass to the better closing action yields an incremental $\max(-p_c g,p_f g)$. Other action probabilities stay fixed. This gives \OverCeilingSource{} bb/100 on the 10,000 source deals and \OverCeilingFresh{} on the independent hands. Both figures assume unavailable private information.
+
+\subhead{Precision of the bankroll comparison}
+A retrospective control fitted separate ridge coefficients for both players' 169 starting-hand classes in each seat on the original 10,000 deals. Centering each set over its exact 1,326-combination marginal gives a zero-mean control in each randomised arm. Subtracting the control on the independent 6,000 deals gave a block standard deviation of \OverCardAdjusted{} bb/100, compared with \OverCardRaw{} for the raw difference. This simple preflop adjustment offered no precision gain. A later-street control using frozen state values and the agent's known action probabilities would require its own independent check \cite{aivat}.

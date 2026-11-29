@@ -1,0 +1,47 @@
+\series{V \enspace Replication and interpretation}
+\parthead{sec:daten}{What the next training run can learn}
+The earlier guarded benchmark supplied one chronological row per hand, including hands with no targeted decision. Its 3,000 fit, 1,000 validation and 1,000 internal test hands contain 398, 107 and 133 fold opportunities. Across \NeuDec{} audited decisions those make \NeuTarget{} target decisions. Multiple nodes in a hand share the same terminal outcome. Splitting individual decision rows at random would leak information between data partitions.
+
+The raise-control trial keeps full transcripts, native settlements, chosen actions and action probabilities. Its derived export retains the existing fold data and adds the first eligible raise-control node, public features, invested amount, call price, actual action and the unit-transfer label appropriate to that street. Each hand carries its behaviour-policy identifier. A 60/20/20 chronological division gives each arm 1,500 fit, 500 validation and 500 internal test hands. The ablation and published aggregate results have already used the trial for evaluation.
+\ifdefined\TrialDelta All \TrialDecisions{} actual decisions across both arms were replayed from their original seeds. \fi
+
+\subhead{When the behaviour policy matters}
+If a later policy reduces folds where the observed policy almost always folded, few useful continuations may exist. Importance weights $w_i=\pi_{\rm proposed}(a_i\mid I_i)/\pi_b(a_i\mid I_i)$ can be formally finite and still concentrate on a handful of observations. A diagnostic is
+\[
+ n_{\rm eff}=\frac{(\sum_i w_i)^2}{\sum_iw_i^2}.
+\]
+Multi-step interventions require products or an alternative identification argument. The old fold formula has a known terminal payoff, whereas the early-street raise control relies on measured action support. These two reasons for trustworthy replay should be checked separately when changing the model.
+
+\subhead{A limit of all the archived rounds}
+All 22,303 own bets and raises in the 10,000-hand pot-control archive used the minimum legal size. For an untried size $a^\star$, $\pi_b(a^\star\mid I)=0$ and the ordinary importance ratio is undefined. Even seeing every opponent hand at settlement supplies no observation of how Slumbot would respond to $a^\star$. A wager-size experiment would require prospectively assigned legal sizes and their known sampling probabilities.
+
+\parthead{sec:ausblick}{How to interpret an apparent improvement}
+There are three comparisons in this report that can share a unit while answering different questions. The absolute live rate estimates the value of playing a fixed policy against the service. A contemporaneous ABBA contrast estimates the effect of deploying the candidate in place of the parent on fresh deals. A reference-trajectory replay estimates one particular, explicitly coupled change in action probabilities. The precision of the third comparison comes from structure in that intervention.
+
+\ifdefined\TrialDelta
+\casehand{RAISE-CONTROL EXPERIMENT}{The raw candidate rate was \TrialCandidate{} bb/100.}
+The candidate earned a positive return in \TrialProfitBlocks{} of ten 250-hand blocks. Its first and second halves returned \TrialHalfOne{} and \TrialHalfTwo{} bb/100. \TrialAbsoluteVerdict{} The parent returned \TrialParent{} bb/100 overall. Their live difference was \TrialDelta{}, while the independently reconstructed parent replay was \TrialReplay{} bb/100. Relative to the constant controller, the fitted six coefficients contributed \TrialLearned{} bb/100 on those same reference hands. \TrialFitVerdict{}
+\fi
+
+\subhead{A falsifiable next question}
+\ifdefined\TrialDelta Of the candidate's \TrialTailLosses{} losses of at least 50 BB, \TrialFlopLosses{} first reached the intervention on the flop and \TrialTurnLosses{} on the turn. Those same two streets also accounted for \TrialEarlyWins{} large wins. \fi
+For the next fit, compare calls and raises at similar public price, equity and prior aggression on the turn. Include winning continuations and record how often the reference assigns meaningful probability to both actions. At the river the closing-call counterfactual also prices successful bluffs that a flat call would forgo. Test any revised policy on a subsequent untouched block.
+
+\subhead{Relation to imperfect-information research}
+Counterfactual Regret Minimization weights alternative-action regret by opponent and chance reach and can approximate equilibrium in suitable two-player zero-sum games. Here the quantity $D_{it}$ compares a realised trajectory against a particular known alternative at a reached node. The report does not estimate exploitability. DeepStack couples public-state reasoning with learned values, while Libratus combines a precomputed blueprint, nested subgame solving and subsequent improvement. Both illustrate approaches to the unknown continuation values that limit our local interventions. AIVAT uses heuristic state values and known parts of strategy to reduce agent-evaluation variance. Our reported confidence intervals use the hand and block estimators specified for each experiment. \cite{cfr,deepstack,libratus,aivat}
+
+\parthead{sec:repro}{Reproducing the exhibits}
+The editable project uses pdfLaTeX and BibTeX. All figures are vector PDFs with relative paths. Opening \texttt{main.tex} in ThesisLeaf or importing the source ZIP into Overleaf requires no Python run. To reproduce the numbers, run \path{analysis/rebuild.py} from the project and compile again. It refits the ridge coefficients from the source table, reconstructs the chronological trial contrast, and compares both the live and replay intervals with the audited result.
+
+\begin{center}\small\begin{tabular}{@{}p{.35\linewidth}p{.56\linewidth}@{}}\toprule Portable file & Contents\\\midrule
+\path{data/hands.csv} & Historical trajectories summarised by cohort, local index, policy seed, seat, matched pot and net payoff.\\
+\path{data/gates.csv}, \path{data/suits.csv} & Fold scores on reference cases and the complete suit-permutation experiment.\\
+\path{data/rivers.csv} & One qualifying river per hand with forecast inputs and settled share.\\
+\path{data/first_spots.csv}, \path{data/commitments.csv} & First fold opportunity and retrospective 50-BB commitment attribution in the guarded trial.\\
+\path{data/raise_fit_cases.csv} & Reached source states, public feature vectors, behaviour probabilities and unit training labels.\\
+\path{data/raise_hands.csv} & All 5,000 fresh interleaved hands, including zero-exposure rows. The arm and hand index reconstruct every time block.\\
+\path{data/raise_trial.json} & Original specification, arm counts, replay counts, primary result and digests.\\
+\path{data/provenance.json} & SHA-256 references to full server ledgers, weights, study protocols and reports.\\\bottomrule
+\end{tabular}\end{center}
+
+The guarded parent digest starts with \texttt{1404b5d12bece945}, the raise-control candidate with \texttt{c449b13f05440610}. The two corresponding raw ledgers and fine-tuning exports reside in the poker workspace under \path{evaluations/slumbot-guarded-5000-3500000/} and \path{evaluations/slumbot-raise-control-3700000/}. The ZIP includes the analytical tables and scripts, while the workspace preserves the complete decision transcripts. An index within an historical ABBA arm counts only that arm's hands. The new trial table preserves the original interleaved index explicitly.

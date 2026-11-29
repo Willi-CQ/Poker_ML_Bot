@@ -1,0 +1,40 @@
+{
+  "deals": 9600,
+  "cases": 3079,
+  "synthetic": 1152,
+  "counts": [
+    [
+      230,
+      317,
+      0
+    ],
+    [
+      515,
+      1326,
+      635
+    ],
+    [
+      27,
+      24,
+      5
+    ]
+  ],
+  "strong_cases": 259,
+  "strong_base_check": 0.17201098126564246,
+  "strong_model_probs": [
+    0.17201098126564246,
+    0.7367122148709326,
+    0.091276803863425
+  ],
+  "strong_action_values": [
+    4.0519397060679125,
+    2.253648146849807,
+    3.0975286463999794
+  ],
+  "strong_check_minus_small_lower_bb": -0.1299045767151315,
+  "protected": true,
+  "model": "3000fc1a25fa66822cfb954407b77faa08385bc3ace13f51a36b86033e2d6db9",
+  "design": "bcd7994a438d0fb130af939d7e220a92ca2bb723171c53fc035cb5bf328f422e",
+  "cases_sha256": "653e3e26b67ef3ec1b88fe24be827acdec5ad0cab47be52164d947acc31d2967",
+  "prior_sha256": "694418e089991cc7668aa417ef9eaad70559fa03a609b41b4b34b9aed4f62696"
+}

@@ -1,0 +1,51 @@
+{
+  "coef": [
+    0.025138007449705364,
+    -0.021150392708355878,
+    -0.039549271442456874,
+    -0.012272284361743251,
+    -0.01207429411190571,
+    0.002602342671663892,
+    0.022665074974068375,
+    -0.008703749214902972,
+    -0.0025805451310997674,
+    0.016004004618925302,
+    0.020971665195565346,
+    -0.018428540636196172,
+    -0.0032091960116362515,
+    -0.016497616183437067,
+    0.010523591180321853,
+    -0.00542770896843925
+  ],
+  "ridge": 0.2,
+  "synthetic_weight": 0.75,
+  "features": [
+    "intercept",
+    "equity",
+    "equity_squared",
+    "log_price",
+    "log_pot",
+    "pot_odds",
+    "opponent_raise",
+    "button",
+    "prior_aggression",
+    "flush_board",
+    "paired_board",
+    "equity_price",
+    "equity_raise",
+    "equity_position",
+    "price_raise",
+    "equity_aggression"
+  ],
+  "format": "first-river-raise-curriculum-v1",
+  "parent_sha256": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+  "previous_sha256": "2ef2d8f64629eb83f3408ce89aaac582156ff9a2dc79a4640637d1c0c44c1abf",
+  "validation_sha256": "7f79ed0a0eb4ea30fbfb55aff550c3a4b3231f47cb8db7b7f2d98a67939ec583",
+  "method": "equal total synthetic mass per live template before public pot weights",
+  "training_files": {
+    "design.json": "a7799ccc5dbe4585575caf7fd94c16587e0670cfbccf29e30066515c4f77c8c5",
+    "sources.json": "88fd4dfe21789188fff10f4b0f96ace0ba3ab60355ac6776d26cf8936719ea03",
+    "templates.csv": "08b8121c1f11484bc4cb44c4de37121a94b5379991e2f4d32a6b30c848c6c79b",
+    "practice.npz": "a658a107af71083153b44f729cfad3966c3b8f96a7437644d0b3fc39559e4914"
+  }
+}

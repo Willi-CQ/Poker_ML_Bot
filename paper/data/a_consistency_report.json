@@ -1,0 +1,436 @@
+{
+  "hands": 10000,
+  "decisions": 32042,
+  "net_bb": -5917.0,
+  "rate": {
+    "mean": -59.17,
+    "ci": [
+      -89.23277102604627,
+      -29.107228973953735
+    ],
+    "confidence": 0.95
+  },
+  "wins": 5493,
+  "losses": 4384,
+  "ties": 123,
+  "positive_blocks": 37,
+  "breakeven_blocks": 0,
+  "blocks_100": [
+    -2.5,
+    158.5,
+    -201.5,
+    106.5,
+    141.0,
+    74.5,
+    301.5,
+    -30.5,
+    32.5,
+    244.0,
+    -219.0,
+    -111.0,
+    45.5,
+    -46.0,
+    -93.0,
+    -46.5,
+    62.0,
+    -332.0,
+    -55.0,
+    -116.5,
+    2.0,
+    110.0,
+    -258.5,
+    40.5,
+    103.5,
+    -504.0,
+    -194.0,
+    75.5,
+    -119.5,
+    -128.5,
+    -389.0,
+    30.0,
+    -16.0,
+    -242.5,
+    -28.0,
+    10.0,
+    -59.5,
+    180.0,
+    -227.5,
+    -377.0,
+    -30.0,
+    -543.0,
+    54.5,
+    -1.0,
+    -93.5,
+    5.5,
+    -38.5,
+    -143.0,
+    39.0,
+    -19.0,
+    -158.5,
+    85.5,
+    69.5,
+    2.0,
+    -26.5,
+    -72.0,
+    -286.5,
+    5.0,
+    144.5,
+    56.5,
+    23.5,
+    -44.5,
+    -49.5,
+    -169.0,
+    76.0,
+    -166.0,
+    -20.0,
+    61.5,
+    -251.5,
+    -178.5,
+    -102.5,
+    90.0,
+    -208.0,
+    -31.5,
+    169.5,
+    56.5,
+    5.5,
+    -11.5,
+    -272.5,
+    -345.0,
+    -163.5,
+    -40.0,
+    95.5,
+    -8.0,
+    -135.0,
+    -46.5,
+    -103.0,
+    -141.5,
+    7.5,
+    113.5,
+    -90.5,
+    -40.5,
+    99.0,
+    -297.0,
+    -81.0,
+    -24.5,
+    -144.0,
+    -130.0,
+    -63.0,
+    -327.5
+  ],
+  "thousands": [
+    82.4,
+    -91.15,
+    -87.3,
+    -111.95,
+    -76.9,
+    -18.05,
+    -71.8,
+    -64.95,
+    -42.1,
+    -109.9
+  ],
+  "halves": [
+    -56.98,
+    -61.36000000000001
+  ],
+  "max_drawdown": {
+    "bb": 6819.0,
+    "from_hand": 968,
+    "to_hand": 9992
+  },
+  "breakdown": {
+    "seat": {
+      "big_blind": {
+        "hands": 5000,
+        "net_bb": -1567.5,
+        "bb100_within": -31.35,
+        "bb100_contribution": -15.675,
+        "gross_won_bb": 18077.5,
+        "gross_lost_bb": 19645.0
+      },
+      "button_sb": {
+        "hands": 5000,
+        "net_bb": -4349.5,
+        "bb100_within": -86.99,
+        "bb100_contribution": -43.495,
+        "gross_won_bb": 15987.5,
+        "gross_lost_bb": 20337.0
+      }
+    },
+    "last_street": {
+      "flop": {
+        "hands": 2355,
+        "net_bb": 2495.0,
+        "bb100_within": 105.9447983014862,
+        "bb100_contribution": 24.95,
+        "gross_won_bb": 5833.0,
+        "gross_lost_bb": 3338.0
+      },
+      "preflop": {
+        "hands": 2133,
+        "net_bb": -1198.0,
+        "bb100_within": -56.16502578527895,
+        "bb100_contribution": -11.98,
+        "gross_won_bb": 1529.0,
+        "gross_lost_bb": 2727.0
+      },
+      "river": {
+        "hands": 4230,
+        "net_bb": -7972.0,
+        "bb100_within": -188.46335697399527,
+        "bb100_contribution": -79.72,
+        "gross_won_bb": 20345.0,
+        "gross_lost_bb": 28317.0
+      },
+      "turn": {
+        "hands": 1282,
+        "net_bb": 758.0,
+        "bb100_within": 59.12636505460218,
+        "bb100_contribution": 7.58,
+        "gross_won_bb": 6358.0,
+        "gross_lost_bb": 5600.0
+      }
+    },
+    "pot_band": {
+      "10-<40": {
+        "hands": 3518,
+        "net_bb": -961.0,
+        "bb100_within": -27.316657191586128,
+        "bb100_contribution": -9.61,
+        "gross_won_bb": 14140.0,
+        "gross_lost_bb": 15101.0
+      },
+      "40-<100": {
+        "hands": 456,
+        "net_bb": -1688.0,
+        "bb100_within": -370.17543859649123,
+        "bb100_contribution": -16.88,
+        "gross_won_bb": 5832.5,
+        "gross_lost_bb": 7520.5
+      },
+      "<10": {
+        "hands": 5844,
+        "net_bb": 2286.0,
+        "bb100_within": 39.1170431211499,
+        "bb100_contribution": 22.86,
+        "gross_won_bb": 7982.0,
+        "gross_lost_bb": 5696.0
+      },
+      ">=100": {
+        "hands": 182,
+        "net_bb": -5554.0,
+        "bb100_within": -3051.6483516483518,
+        "bb100_contribution": -55.54,
+        "gross_won_bb": 6110.5,
+        "gross_lost_bb": 11664.5
+      }
+    },
+    "crossing": {
+      "flop/hero_call": {
+        "hands": 16,
+        "net_bb": -568.0,
+        "bb100_within": -3550.0,
+        "bb100_contribution": -5.68,
+        "gross_won_bb": 165.0,
+        "gross_lost_bb": 733.0
+      },
+      "flop/hero_raise": {
+        "hands": 35,
+        "net_bb": -428.0,
+        "bb100_within": -1222.857142857143,
+        "bb100_contribution": -4.28,
+        "gross_won_bb": 1553.0,
+        "gross_lost_bb": 1981.0
+      },
+      "flop/slumbot_call": {
+        "hands": 45,
+        "net_bb": -77.0,
+        "bb100_within": -171.11111111111111,
+        "bb100_contribution": -0.77,
+        "gross_won_bb": 922.0,
+        "gross_lost_bb": 999.0
+      },
+      "flop/slumbot_raise": {
+        "hands": 11,
+        "net_bb": -160.0,
+        "bb100_within": -1454.5454545454545,
+        "bb100_contribution": -1.6,
+        "gross_won_bb": 290.0,
+        "gross_lost_bb": 450.0
+      },
+      "preflop/slumbot_call": {
+        "hands": 11,
+        "net_bb": 3.0,
+        "bb100_within": 27.272727272727273,
+        "bb100_contribution": 0.03,
+        "gross_won_bb": 349.0,
+        "gross_lost_bb": 346.0
+      },
+      "preflop/slumbot_raise": {
+        "hands": 4,
+        "net_bb": -299.0,
+        "bb100_within": -7475.0,
+        "bb100_contribution": -2.99,
+        "gross_won_bb": 0,
+        "gross_lost_bb": 299.0
+      },
+      "river/hero_call": {
+        "hands": 49,
+        "net_bb": -114.0,
+        "bb100_within": -232.6530612244898,
+        "bb100_contribution": -1.14,
+        "gross_won_bb": 886.5,
+        "gross_lost_bb": 1000.5
+      },
+      "river/hero_raise": {
+        "hands": 98,
+        "net_bb": -357.5,
+        "bb100_within": -364.7959183673469,
+        "bb100_contribution": -3.575,
+        "gross_won_bb": 2776.5,
+        "gross_lost_bb": 3134.0
+      },
+      "river/slumbot_call": {
+        "hands": 113,
+        "net_bb": -781.0,
+        "bb100_within": -691.1504424778761,
+        "bb100_contribution": -7.81,
+        "gross_won_bb": 919.0,
+        "gross_lost_bb": 1700.0
+      },
+      "river/slumbot_raise": {
+        "hands": 20,
+        "net_bb": -794.5,
+        "bb100_within": -3972.5,
+        "bb100_contribution": -7.945,
+        "gross_won_bb": 108.0,
+        "gross_lost_bb": 902.5
+      },
+      "turn/hero_call": {
+        "hands": 55,
+        "net_bb": -459.5,
+        "bb100_within": -835.4545454545455,
+        "bb100_contribution": -4.595,
+        "gross_won_bb": 1169.0,
+        "gross_lost_bb": 1628.5
+      },
+      "turn/hero_raise": {
+        "hands": 85,
+        "net_bb": -2597.0,
+        "bb100_within": -3055.294117647059,
+        "bb100_contribution": -25.97,
+        "gross_won_bb": 1524.0,
+        "gross_lost_bb": 4121.0
+      },
+      "turn/slumbot_call": {
+        "hands": 87,
+        "net_bb": -468.5,
+        "bb100_within": -538.5057471264367,
+        "bb100_contribution": -4.685,
+        "gross_won_bb": 1227.0,
+        "gross_lost_bb": 1695.5
+      },
+      "turn/slumbot_raise": {
+        "hands": 9,
+        "net_bb": -141.0,
+        "bb100_within": -1566.6666666666667,
+        "bb100_contribution": -1.41,
+        "gross_won_bb": 54.0,
+        "gross_lost_bb": 195.0
+      },
+      "under_40bb": {
+        "hands": 9362,
+        "net_bb": 1325.0,
+        "bb100_within": 14.152958769493697,
+        "bb100_contribution": 13.25,
+        "gross_won_bb": 22122.0,
+        "gross_lost_bb": 20797.0
+      }
+    }
+  },
+  "probes": {
+    "river_flat": {
+      "mean": 3.935,
+      "ci": [
+        -14.95076343729293,
+        22.82076343729293
+      ],
+      "confidence": 0.99,
+      "eligible": 662,
+      "positive_cases": 320,
+      "negative_cases": 231,
+      "zero_cases": 111,
+      "positive_sum_bb": 4130.5,
+      "negative_sum_bb": -3737.0
+    },
+    "river_checkback": {
+      "mean": 1.43,
+      "ci": [
+        -11.00588367582461,
+        13.865883675824609
+      ],
+      "confidence": 0.99,
+      "eligible": 993,
+      "positive_cases": 502,
+      "negative_cases": 367,
+      "zero_cases": 124,
+      "positive_sum_bb": 1830.0,
+      "negative_sum_bb": -1687.0
+    },
+    "turn_fold_raise": {
+      "mean": 16.44,
+      "ci": [
+        -2.4343101932041087,
+        35.31431019320411
+      ],
+      "confidence": 0.99,
+      "eligible": 90,
+      "positive_cases": 52,
+      "negative_cases": 38,
+      "zero_cases": 0,
+      "positive_sum_bb": 3679.0,
+      "negative_sum_bb": -2035.0
+    },
+    "river_fold_call": {
+      "mean": 2.255,
+      "ci": [
+        -17.18758255000952,
+        21.697582550009518
+      ],
+      "confidence": 0.99,
+      "eligible": 25,
+      "positive_cases": 17,
+      "negative_cases": 8,
+      "zero_cases": 0,
+      "positive_sum_bb": 1891.5,
+      "negative_sum_bb": -1666.0
+    },
+    "flop_value_bet": {
+      "mean": 0.11453823864327582,
+      "ci": [
+        -1.6463717666886044,
+        1.875448243975156
+      ],
+      "confidence": 0.99,
+      "eligible": 239,
+      "positive_cases": 172,
+      "negative_cases": 61,
+      "zero_cases": 6,
+      "positive_sum_bb": 244.52020821013156,
+      "negative_sum_bb": -233.06638434580398
+    }
+  },
+  "overlap": {
+    "1": 1817,
+    "2": 90,
+    "3": 4
+  },
+  "ledger_sha256": {
+    "hands-00001.jsonl.gz": "1eb7c823cfb13ca61c174d136466464f817eda783e1576b13d7f45eeffb2adb1"
+  },
+  "exports_sha256": {
+    "hands.csv": "b20a90904ed2f8ae607c6e2eabb427267636d61442b97e65462a2f475fb29832",
+    "cases.csv": "17cdbfe46889810a900d9861f4aa2a197dad5ea131324d53d488b5decaa39fc3",
+    "manifest.json": "0410b38ad263cf2915945a6803be3fad85ba2ced1da1a0ef8217c3ea0bff5895"
+  }
+}

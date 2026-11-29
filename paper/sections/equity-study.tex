@@ -1,0 +1,55 @@
+\series{VIII \enspace Forecasting showdown outcomes}
+\parthead{sec:eqrange}{What does a win probability predict?}
+A win before showdown and a winning hand at showdown are different events. This study asks which hand would win if both holdings went to showdown from the current board, with all remaining cards dealt uniformly. The bot reports three probabilities $(p_W,p_T,p_L)$ and equity $e=p_W+\tfrac12p_T$. These probabilities coexist with the policy's action distribution over fold, check, call, bet and raise. In the 1,000-hand measurement only the existing Raise-Control policy chose actions.
+
+\subhead{From betting actions to opponent holdings}
+Let $H$ denote the bot's two cards, $B_t$ the board and $\mathcal C_t$ all legal opponent pairs after removing $H,B_t$. A uniform forecast puts the same weight on each $h\in\mathcal C_t$. The action model reweights each pair by how likely Slumbot would have been to play the observed line with it. For each opponent action $a_j$ we reconstruct its street, seat, outstanding price class and the board then visible. Our own actions enter through the public history and price.
+\[
+ w_t(h)=\frac{\prod_{j\le t}\hat p(a_j\mid c_j,b(h,B_j))}
+                  {\sum_{h'\in\mathcal C_t}\prod_{j\le t}\hat p(a_j\mid c_j,b(h',B_j))}.
+\]
+The bucket $b$ groups preflop hands by rank, pairing, connectivity and suit. Postflop it uses the value of the made hand and an indicator for four cards of one suit. Aggressive actions distinguish small, medium, large and all-in sizes. The model pools each bucket towards its context's action frequencies using 24 pseudo-observations. Given $n_{cba}$ observed actions, the estimate is $(n_{cba}+24\bar p_{ca})/(n_{cb}+24)$, with a half-count for each action when estimating $\bar p_{ca}$.
+
+The fit uses 182,175 opponent actions from 47,300 previously settled hands. Slumbot reveals the opposing holding on settlement, including folds. At prediction time only the bot's cards, public board and prior actions enter. Earlier actions use their own board prefix. The calculation enumerates every feasible opposing pair. For each pair it samples two board completions before the river and uses the exact showdown on the river. Both models share these completions.
+\[
+  p_{W,t}=\sum_{h\in\mathcal C_t} w_t(h)
+       \Pr\{\operatorname{rank}(H,B_5)<\operatorname{rank}(h,B_5)\mid H,h,B_t\}.
+\]
+A smaller evaluator rank wins. The method estimates checkdown strength against a coarse model of Slumbot. It cannot price a bluff that wins through a future fold. Rare lines may have few historical examples, and the rollout approximation contributes sampling error before the river.
+
+\parthead{sec:eqcalibration}{Calibration on 1,000 new server deals}
+The ledger contains \ForecastN{} action forecasts on \ForecastHands{} of the 1,000 deals. It covers \ForecastClasses{} of the 169 preflop starting classes and \ForecastFocal{} occurrences of the earlier expensive turn re-raise. The five absent classes were 54s, 83s, A5s, A6s and J8s. A complementary set of 676 synthetic cases runs all 169 classes through one fixed public line per street. These diagnostic cases have zero weight in the live score. The frozen parent earned \ForecastCash{} bb/100.
+
+For all decisions we evaluate using the opposing cards revealed at settlement and the board visible at that decision. We enumerate all missing boards from the flop onwards. Before the flop we sample 1,024 completions independently of the public forecast. With resulting label probabilities $y$, the expected three-class Brier score is
+\[
+   \E\bigl[\|p-Z\|^2\mid H,h,B_t\bigr]=1-2p^\top y+\|p\|^2.
+\]
+This scores deals ending in folds as well as showdowns. The registered estimate averages over decisions. Intervals resample ten consecutive blocks of 100 deals together, preserving repeated decisions of the same hand. Negative differences favour the range model.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Street & Rows & Deals & Uniform & Range & Diff. & 95\% low & 95\% high\\\midrule
+\EquityStreets\bottomrule\end{tabular}\end{center}
+\chart{equity-calibration}{.9}{Left: average revealed-holding win probability within five bins of the live win forecast. Right: paired differences in the three-class Brier score by street. Both calculations include voluntary folds.}
+
+\casehand{Deal \ForecastExample}{The first recorded turn decision facing a wager with a legal raise illustrates the readout. With \texttt{\ForecastHero} on \texttt{\ForecastBoard}, the price was \ForecastPrice{} BB into \ForecastPot{} BB. Uniform win probability was \ForecastUniform\%, the action-range forecast \ForecastRange\%, and its tie probability \ForecastTie\%. The parent chose \texttt{\ForecastAction}.}
+The largest score improvement was on the river. Among the \ForecastShowdowns{} hands that actually went to showdown, grading forecasts against the realised win, tie or loss gives a decision-weighted difference of \ForecastObserved{}. This secondary comparison conditions on surviving the preceding betting rounds.
+
+\parthead{sec:eqreward}{Converting a probability into a chip reward}
+For a call that ends betting, let $P$ be the pot including the outstanding wager and $C$ the additional call price. Using fold as the zero of incremental value gives
+\[
+       Q_F=0,\qquad Q_C=e(P+C)-C,\qquad e_{\mathrm{break\text{-}even}}=\frac{C}{P+C}.
+\]
+Thus winning less than half the time can still justify calling. A 30 BB call into 70 BB at 40\% equity is worth $+10$ BB compared with folding. This equation applies to an all-in call and to a river call. When a raise is also legal on the river, the comparison prices just the fold and call. With betting still possible on later streets we retain the forecast and leave these reward fields empty.
+
+\subhead{A separate reward fit on synthetic cards}
+The training bank contains 1,536 independently generated card situations on publicly legal historical betting lines. Each of six strata contributes 256 examples: ordinary closing calls on each street, open focal turn raises and focal turn raises with the last opposing wager converted to a legal shove. For the focal examples, sampled hero and board cards must have uniform equity in the historical 35--60\% band (upper end excluded). Each anchor hand belongs to one split. The six strata are deliberately balanced, so their frequencies should not be read as opponent population frequencies.
+
+For the 1,280 terminal examples the range model supplies the chip reward. The 256 open turn examples carry no call reward. A call adjustment is fitted on 770 closing training examples, with 255 each for validation and synthetic test. Let $m=p_C+p_F$ and $q_0=p_C/m$. The model shifts only conditional call probability, $q_\theta=\sigma(\operatorname{logit}q_0+x^\top\theta)$, using an intercept, equity minus the break-even threshold, and its product with $\log(1+(P+C)/10)$. Parameters maximise
+\[
+ \frac1n\sum_i m_i\left[q_{\theta,i}Q_{C,i}
+       -10\,D_{\rm KL}\!\left(\operatorname{Bern}(q_{\theta,i})\,\|\,\operatorname{Bern}(q_{0,i})\right)\right]
+       -0.01\|\theta\|_2^2 .
+\]
+The forecast and reward checkpoint share a historical training source. The fresh assessment uses the disclosed opponent holding to estimate $Q_C^*$ independently. On the first closing opportunity per deal we can price the adjustment as $m(q_\theta-q_0)Q_C^*$ because both alternatives settle the hand and raise mass is preserved. Across \ForecastClosing{} closing decisions, \ForecastReached{} deals reached a first opportunity. Of those first decisions, 134 occurred on the river, one on the flop and one on the turn.
+
+The secondary shadow estimate is \ForecastShadow{} bb/100 over all deals, with a 95\% interval of $[\ForecastShadowLo,\ForecastShadowHi]$. The action range improved the forecast score. The payoff interval leaves the value of changing the calls unresolved, especially on the turn. Raise-Control remains the live reference.

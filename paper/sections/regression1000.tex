@@ -1,0 +1,15 @@
+\series{XVII \enspace Direct deployment of the frequency-corrected agent}
+\parthead{sec:directregression}{Did the new weights improve play?}
+The frequency-corrected agent played 1,000 new Slumbot deals with its checkpoint frozen. It earned \RegNet{} BB, or \RegRate{} BB/100, with a 95\% interval of $[\RegLow,\RegHigh]$ over ten consecutive blocks of 100 hands. We reproduced all \RegMoves{} actions and settlements. At every decision the recorded probabilities agreed with the parent's probabilities after the specified first river raise-to-call adjustment.
+
+\chart{regression1000-bankroll}{.93}{Realised chip return of the candidate from its own actions on fresh cards. Every hand starts with 200 BB per player.}
+
+The agent faced \RegEligible{} public first-raise opportunities and played \RegRaises{} minimum raises. A closing call cost at least 50 BB in \RegDear{} opportunities, with \RegDearRaised{} raises observed at those prices. When the new model retains a proposed raise with probability $1-f_n$, the reveal prices a closing call against the actual continuation. Each retained raise contributes $(f_n-f_c)(R_{\rm call}-R_{\rm raise})/(1-f_n)$ to the comparison with control $c$. All other deals contribute zero. The retention probability is at least 0.2.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{1,000 new deals}&\multicolumn{3}{c}{4,000 combined deals}\\
+Weighted policy over & BB/100 & Lower & Upper & BB/100 & Lower & Upper\\\midrule
+\RegRows\bottomrule\end{tabular}\end{center}
+The previous mixed policy tests for regression. The raw-frequency fit uses the same training hands, synthetic cards, model features and hyperparameters, isolating the effect of the new weights. The two primary contrasts use a nominal familywise 95\% level with Bonferroni block-$t$ intervals. The minimum-raise comparison has a nominal 95\% interval. The secondary combined result weights the earlier parent-dealt trial by three quarters and this deployment by one quarter, using separate block variances and Welch degrees of freedom. The first trial motivated this follow-up.
+
+Both primary intervals include zero in the fresh and combined analyses. Of the three expensive opportunities on the new deals, the bot folded twice. On hand 625 it raised and Slumbot called. Closing for 51 BB would have saved another 51 BB. The new weights gave a proposed raise an 8.9\% chance of becoming a call on that hand, compared with zero under both controls.

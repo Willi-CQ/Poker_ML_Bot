@@ -1,0 +1,11 @@
+{
+  "seed": 5700000,
+  "synthetic_cases": 1000000,
+  "cases_per_board": 100,
+  "sources": "42,300 inventoried hands, subsequent 10,500 archived hands through seed 4800000, and original 10,000 training hands. Include every first observed minimum river raise. Other sizes cannot supply the minimum-raise continuation.",
+  "weighting": "Balance practice by category within made-hand tiers. Give each original live template equal total synthetic mass before the common public pot weight. Cover any missing template by assigning a surplus example from the same pair of strength tiers, repriced with its cards.",
+  "selection": "Maximize the lower block interval on the prior 6000 validation hands over synthetic shares 0.25/0.5/0.75 and ridge 0.002/0.02/0.2. Hold everything else at the original design. Same-hyperparameter controls use raw synthetic frequency and real hands only.",
+  "historical": "5000 published supervised deals for a descriptive check only. Prior randomized sizing pilot excluded.",
+  "primary": "3000 entirely new Slumbot hands from the fixed supervised minimum-raise parent, seed 5800000. Compare the sealed weighted policy with the previous mixed candidate on identical deals. Multiply the difference in flat fractions by exact closing-call minus observed continuation payout. Zero on deals with no first raise. Two-sided 95% t interval over 30 consecutive 100-hand blocks.",
+  "secondary": "Compare against minimum, equal-grid raw-frequency fit and expanded real-only fit. Show price >=50 BB as a descriptive subgroup. Retain the reference unless the primary and gain vs minimum both have positive lower limits. These are one-decision changes, not an absolute winning-rate claim."
+}

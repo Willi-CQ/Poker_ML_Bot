@@ -1,0 +1,10 @@
+{
+  "parent_trial": "slumbot-turn-fold-3900000",
+  "status": "Secondary comparison fixed during collection before reading any new payouts.",
+  "target": "Constant continuation-to-fold fraction on the same eligible turns; matches the learned expected fold mass across both sources, hands 1 through 3,000 in each.",
+  "source_opportunities": 92,
+  "learned_mass": 0.23233970191745087,
+  "continuation_mass": 56.47915292298421,
+  "constant_fraction": 0.004113724974492317,
+  "estimand": "Learned minus constant on observed continuations: (q_a-q0)*(F-X) on reference, divide by (1-q_a) on candidate. Zero on folds and outside trigger; t(9) over the same ten blocks."
+}

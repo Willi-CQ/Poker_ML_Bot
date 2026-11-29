@@ -1,0 +1,43 @@
+\series{XV \enspace Practising the first river raise}
+\parthead{sec:raisecurriculum}{When a closing call earns more than a raise}
+On 10,000 previously dealt hands the source bot raised a river wager for the first time on \CurrTrain{} hands. Slumbot's revealed cards let us reconstruct the payoff of a closing call on each one. We subtract the entire observed continuation after the minimum raise, including folds and re-raises. A positive difference measures the chips a call would have saved. A negative difference measures the value a call would have given up.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Call price (BB) & Raises & Call better & Raise better & Ties & Call gain (BB)\\\midrule
+\CurrPrices\bottomrule\end{tabular}\end{center}
+We group the training hands by seat, facing a bet or raise, and the three price bands above. Each synthetic example receives five new board cards and four private cards. For its betting sequence we draw an actual training hand with the same made-hand tier for each player. The tiers are high card, one pair, two pair or trips, and straight or better. Within each pair of tiers, the eligible price, seat and action categories receive equal sampling mass. The million training examples span 10,000 distinct boards. Each board supplies 100 different legal hero holdings. A further 100,000 cases use separate boards. All boards exposed in the three source archives are excluded from generation.
+
+The simulator replays the donor's settled betting sequence and reprices the two alternatives against the new holdings. This preserves legal stacks, prices and later raises. It assumes the donor's betting decisions would recur with different cards in the same strength tiers. The million cases reuse \CurrUsed{} live continuations. The most frequent donor accounts for \CurrMaxShare\% of the training cases. At prices of at least 50 BB, \CurrLargeSynth{} synthetic situations trace back to \CurrLargeReal{} actual raises.
+
+\subhead{Two hands in the same training category}
+In source hand 2,133 the big blind held pocket nines on \mbox{A--6--4--A--2}. Slumbot raised, holding a five and a three for a straight. Calling the extra 12 BB would have saved 182 BB over the subsequent betting. In hand 2,677 the big blind held ten-nine on \mbox{Q--9--3--4--9}. Slumbot called a further raise with ace-king. Raising earned 37.5 BB more than calling. Both belong to the big-blind, two-pair-or-trips category facing a raise priced between 10 and 50 BB.
+
+\subhead{What the bot learns}
+The regression predicts the signed gain of calling in units of $10+P+C$, where $P$ is the pot and $C$ the outstanding call in big blinds. Larger pots receive more weight, capped at four. The decision uses public action history, seat, board texture and exact equity against 990 legal opponent holdings. Opponent cards and later actions supply the training target. The fitted rule converts up to 80\% of the parent's probability of raising into a closing call.
+
+\parthead{sec:raisevalidation}{From synthetic hands to Slumbot's replies}
+We selected regularisation and training mix on \CurrValid{} raises in a separate 6,000-deal archive. The selected mixed model gave \CurrMixedWeight\% of its objective weight to synthetic examples. After sealing the fit we scored \CurrTest{} raises in a further 5,000 dealt hands. That archive had already been described in Part XIV. Its case outcomes were reserved from fitting and selection in this experiment.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+& Synthetic & Synthetic test & \multicolumn{3}{c}{5,000 archived deals (BB/100)}\\
+Training & weight (\%) & BB/opportunity & Gain & 95\% lo & 95\% hi\\\midrule
+\CurrFits\bottomrule\end{tabular}\end{center}
+
+The training distributions give different incentives. Calling every time yields \CurrSourceFlat{} BB per opportunity on the source hands and \CurrSynthFlat{} BB across the generated cases. Giving each of the \CurrUsed{} donor traces equal total weight brings the synthetic value to \CurrEqualFlat{} BB. Oversampling rare traces changes the practice distribution, and replacing cards within strength tiers also changes payoffs.
+
+\chart{raise-curriculum}{.94}{Changes relative to keeping the parent's proposed minimum raise. Lines give two-sided 95\% block intervals. The prospective estimates use the same randomized deals, described in Section~\ref{sec:raisepilot}.}
+
+The mixed correction's interval includes gains and losses on fresh deals. Training exclusively on live cases gave a higher point estimate, with considerable uncertainty in their paired difference. We retained the existing reference.
+
+\parthead{sec:raisepilot}{How Slumbot responded to the larger raise}
+
+On 2,000 fresh deals the supervised parent proposed a first river raise \CurrCases{} times. Each proposal gave equal weight to the learned call-or-minimum rule, a minimum raise, and a raise by half the pot after calling, clipped to legal limits. Identical wager sizes were pooled. \CurrDistinct{} proposals offered different sizes. Slumbot faced \CurrMin{} minimum raises and \CurrHalf{} distinct half-pot raises. The bot made \CurrFlat{} assigned closing calls. All decisions, legal sizes, conditional assignment probabilities and chip settlements were replayed.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Fresh contrast (BB/100 dealt) & Mean & 95\% lower & 95\% upper\\\midrule
+\CurrLive\bottomrule\end{tabular}\end{center}
+For a minimum-size observation, the known closing-call gain over its observed continuation is divided by the assignment probability and multiplied by the policy's call fraction. The size comparison uses both randomized sizes, centering each on the known closing-call payoff. Deals without a proposal contribute zero. The intervals use 20 consecutive blocks of 100 hands.
+
+The mixed rule assigned positive call mass on \CurrPositive{} fresh proposals. Of those, \CurrInformative{} drew the minimum branch and supplied an observed continuation to the primary estimate. The public price and board filters therefore restrict the effective evidence further than the overall count of dealt hands suggests.
+
+The secondary sizing contrast favoured the minimum raise in this pilot. Facing the \CurrMin{} minimum raises, Slumbot called \CurrMinCall{} times, folded \CurrMinFold{} times and raised again \CurrMinRaise{} times. Facing the \CurrHalf{} larger raises, it called \CurrHalfCall{} times, folded \CurrHalfFold{} times and raised again \CurrHalfRaise{} times. The secondary intervals are nominal. The exploratory mixture returned \CurrAbsolute{} BB/100 over complete hands, with interval $[\CurrAbsLo,\CurrAbsHi]$. A separately dealt execution check of the frozen candidate is excluded from every estimate.

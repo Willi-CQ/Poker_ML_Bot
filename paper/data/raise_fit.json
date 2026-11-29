@@ -1,0 +1,69 @@
+{
+  "source_sha256": "b6564a63dd6a319cd87ce4af9276b35841038a93a9390bc6831253248e88337f",
+  "candidate_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+  "parent_sha256": "1404b5d12bece94508652c3acd0f0e8f441cb78ff61226e41e1ea2366cd0797c",
+  "features": [
+    "intercept",
+    "equity_centered",
+    "is_river",
+    "is_turn",
+    "price_fraction_centered",
+    "facing_raise"
+  ],
+  "coefficients": [
+    -1.8360182046890259,
+    5.7915873527526855,
+    4.239060401916504,
+    -0.09039544314146042,
+    -3.4300107955932617,
+    1.2061740159988403
+  ],
+  "ridge": 12.0,
+  "cap": 0.75,
+  "temperature_bb": 15.0,
+  "train": {
+    "hands": 3000,
+    "opportunities": 140,
+    "moves": {
+      "fold": 74,
+      "raise": 46,
+      "call": 20
+    },
+    "streets": {
+      "turn": 47,
+      "river": 74,
+      "flop": 19
+    },
+    "delta_bb100": 4.942062678727463
+  },
+  "validation": {
+    "hands": 1000,
+    "opportunities": 44,
+    "moves": {
+      "call": 6,
+      "fold": 24,
+      "raise": 14
+    },
+    "streets": {
+      "turn": 8,
+      "river": 27,
+      "flop": 9
+    },
+    "delta_bb100": 6.107618741912284
+  },
+  "internal_test": {
+    "hands": 1000,
+    "opportunities": 46,
+    "moves": {
+      "raise": 16,
+      "fold": 25,
+      "call": 5
+    },
+    "streets": {
+      "flop": 9,
+      "river": 24,
+      "turn": 13
+    },
+    "delta_bb100": -0.8384407939338825
+  }
+}

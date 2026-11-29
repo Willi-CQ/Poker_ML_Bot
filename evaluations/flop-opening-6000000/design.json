@@ -1,0 +1,30 @@
+{
+  "fit_flops": 48,
+  "test_flops": 24,
+  "deals_per_fit_flop": 24,
+  "deals_per_test_flop": 24,
+  "seed": 6000000,
+  "target": "b200c/",
+  "profiles": [
+    "historical",
+    "aggressive"
+  ],
+  "parent": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+  "range_model": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+  "size_chips": [
+    0,
+    100,
+    267
+  ],
+  "texture_shrinkage_deals": 48,
+  "unseen_opponent_context": "Same street and price band on the other seat; for unseen shoves use high-price frequencies, with legal filtering.",
+  "range_source": "66194b14714bde34f9b1fc6a8426f92f244778c38a7e5ce16f869870a1af860c",
+  "reach": 0.319,
+  "selection": "Select B or C maximizing the smaller of the two frequency-weighted validation gains over A; ties select B.",
+  "main_gate": "All-dealt net difference >=5 BB/100 with a lower two-sided 95% limit above zero.",
+  "code": {
+    "train_flop_opening.py": "9f20d6ba7ee566a7eeee4a63592cbba4e1d0db53fca22bc6131ee88c0d00e935",
+    "flop_opening_model.py": "495e2e5ba989bbecbf5c25f16ac1f17e198c159618664c60109310a58fa18f5d",
+    "flop_opening_pilot.py": "910a3d7d3578afb520095674456d63fcb49ac6227e7747b767d228edc53caad8"
+  }
+}

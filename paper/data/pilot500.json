@@ -1,0 +1,124 @@
+{
+  "design": {
+    "hands": 500,
+    "first_seed": 4800000,
+    "deal_source": "Slumbot new_hand, anonymous server-dealt hands",
+    "played": "Frozen small-pot candidate throughout; ordinary Raise-Control river actions.",
+    "candidate": "c4e9e25c5ec91851cdbd6065dc150ce22cc2f132709cbff139b3bf09cb805b1b",
+    "uncalibrated": "c8e308cfbf596769306962cdf6b721e46b08e23ae97dcf15d564bb38e58a688b",
+    "raise_control": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "code": {
+      "small_pot_turn.py": "be65c51d8a6fb37e1aa17bea7f91ff670a718d4a545605a94c7f809f7b73b38b",
+      "turn_continuation_policy.py": "97c4aaf49fa0c23dc4ecaebf8238b644f8c6a6795d4198fa8592e38f5c8263a5",
+      "evaluate_slumbot.py": "966a34dd07e5dbb74f26ce0f24b77ae9c00fdd5460ed5f5779dbc73b11ecc2cd"
+    },
+    "primary": "Realised net BB and BB/100 across all 500 hands.",
+    "contrasts": "Augmented action-probability contrast versus the uncalibrated continuation and versus Raise-Control, at the one eligible turn decision. All other deals contribute zero. Secondary estimates.",
+    "interval": "Two-sided 95% t9 over ten consecutive 50-hand block rates.",
+    "diagnostics": "Paired old and small forecast errors on observed supported small-pot calls; negative-model-value river calls after a supported turn call. Fixed sample; no promotion."
+  },
+  "summary": {
+    "hands": 500,
+    "verified_decisions": 1681,
+    "seats": {
+      "big_blind": 250,
+      "button_sb": 250
+    },
+    "net_bb": -126.0,
+    "wins": 276,
+    "losses": 219,
+    "ties": 5,
+    "cases": 66,
+    "small_cases": 49,
+    "small_moves": {
+      "call": 8,
+      "raise": 26,
+      "fold": 15
+    },
+    "small_call_errors": {
+      "old_q_call": {
+        "bias": 5.731910971715104,
+        "rmse": 12.949623047596704
+      },
+      "new_q_call": {
+        "bias": 2.7343616582879866,
+        "rmse": 11.929571130828434
+      }
+    },
+    "expected_changed_actions_vs_old": 0.9781051318191746,
+    "metrics": {
+      "net_bb": {
+        "bb100": -25.2,
+        "ci95": [
+          -193.16076429383352,
+          142.76076429383355
+        ],
+        "block_rates": [
+          -310.0,
+          109.00000000000001,
+          136.0,
+          -256.0,
+          195.0,
+          408.0,
+          17.0,
+          -237.0,
+          -168.0,
+          -146.0
+        ]
+      },
+      "vs_old": {
+        "bb100": 0.7726039143873331,
+        "ci95": [
+          -1.4841932337130168,
+          3.029401062487683
+        ],
+        "block_rates": [
+          0.9570575179535428,
+          5.8422419011182445,
+          -4.180481262401056,
+          0.14871040478762798,
+          -0.27503045218138755,
+          1.736534364490615,
+          -2.688444974606275,
+          5.167813318934643,
+          -1.1425243237361973,
+          2.1601626495135737
+        ]
+      },
+      "vs_parent": {
+        "bb100": 5.318240646576228,
+        "ci95": [
+          -23.187012120438034,
+          33.82349341359049
+        ],
+        "block_rates": [
+          -66.04227968178722,
+          -5.9187966513492345,
+          3.55236735022982,
+          -31.494413055174437,
+          45.965777785913566,
+          72.596036957612,
+          -5.189058120368413,
+          4.13514563268065,
+          41.370964695728276,
+          -5.793338447722703
+        ]
+      }
+    },
+    "river": {
+      "opportunities": 4,
+      "observed_calls": 0,
+      "negative_forecast_calls": 0,
+      "negative_call_ids": [],
+      "realised_negative_calls_vs_river_fold_bb": 0
+    },
+    "sha256": {
+      "manifest.json": "e5b2b8e3261c05e974532981e2b4462176b996b35ad432f00bb89a4eb91a2149",
+      "hands.jsonl": "da0b95efce20d00f8efbc7d6b4d9bc119565ef0a326a71337c11b93804cf61a5",
+      "hands.csv": "79e28a581c4cae74f899f75d7b977b3ee3e83d1d5198b675d820b687377cecae",
+      "cases.csv": "4b130c6b29a3604502dec32dc29dba13a971802277a1f64d4dd76e7b7b528cf5",
+      "river-followups.csv": "af21189dd0982b68897417c182da6b91053a6ad5ec7ae0dc87ec3af19d233c45"
+    }
+  }
+}

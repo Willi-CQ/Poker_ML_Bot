@@ -1,0 +1,16 @@
+{
+  "verified_templates": 4111,
+  "excluded_boards": 42537,
+  "nonminimum_first_raises_excluded": 0,
+  "verified_synthetic_cases": 1000000,
+  "practice_sha256": "a658a107af71083153b44f729cfad3966c3b8f96a7437644d0b3fc39559e4914",
+  "verified": [
+    "cards",
+    "all 990 compatible opponents per case",
+    "minimum-raise provenance",
+    "both made-hand tiers",
+    "complete continuation",
+    "repriced chip target",
+    "disjoint boards"
+  ]
+}

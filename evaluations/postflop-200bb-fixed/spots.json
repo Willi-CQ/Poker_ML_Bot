@@ -1,0 +1,31 @@
+{
+  "format": "heads-up no-limit hold'em, 200 BB, blinds 50/100",
+  "range_definition": "Each row is a hypothetical two-card opponent combination and its relative weight. In check-or-bet cases, a third value describes whether the opponent calls the minimum bet. These are controlled reference ranges and response rules.",
+  "spots": [
+    {"id":"flop-call-set","expected":"call","history":"b200c/kb100b700b1300b7900b14500b19800","hero":["Qs","Qh"],"board":["Qd","9s","8c"],"range":[["9h9d",2],["JsTs",1],["AdAc",2]]},
+    {"id":"flop-fold-top-pair","expected":"fold","history":"b200c/kb100b700b1300b7900b14500b19800","hero":["Qd","4c"],"board":["Qs","9s","8c"],"range":[["JsTs",2],["9h9d",2],["AsKs",1]]},
+    {"id":"flop-call-top-set","expected":"call","history":"b300c/kb19700","hero":["Ks","Kd"],"board":["Kh","7s","3d"],"range":[["7h7d",1],["AsAd",1],["9s8s",1]]},
+    {"id":"flop-fold-jack-high","expected":"fold","history":"b300c/kb19700","hero":["Js","2c"],"board":["Kh","7s","3d"],"range":[["KdQs",2],["7h7d",2],["As5s",1]]},
+    {"id":"turn-call-straight","expected":"call","history":"b200b300c/b100c/b100b1400b2700b19600","hero":["5h","6h"],"board":["Ad","7d","3h","4h"],"range":[["As7s",2],["AcAh",2],["KdQd",1]]},
+    {"id":"turn-fold-draw","expected":"fold","history":"b200b300c/b100c/b100b1400b2700b19600","hero":["8c","5h"],"board":["Ad","7d","3h","4h"],"range":[["5d6d",2],["AcAh",2],["KdQd",1]]},
+    {"id":"turn-call-high-straight","expected":"call","history":"b200b300b1800b3300c/b100b3900b7700c/b100b9000","hero":["Js","Ts"],"board":["Ah","9h","7d","8c"],"range":[["Th6h",1],["9c9d",2],["AdAc",2]]},
+    {"id":"turn-fold-middle-pair","expected":"fold","history":"b200b300b1800b3300c/b100b3900b7700c/b100b9000","hero":["Qs","9d"],"board":["Ah","9h","7d","8c"],"range":[["JsTs",2],["8h8d",2],["KhQh",1]]},
+    {"id":"river-fold-value-heavy","expected":"fold","history":"b300c/kk/kk/b19700","hero":["As","9d"],"board":["Ad","7c","5h","2s","Kh"],"range":[["KcKd",3],["QdJd",1]]},
+    {"id":"river-call-bluff-heavy","expected":"call","history":"b200b300c/kk/kk/b19700","hero":["As","9d"],"board":["Ad","7c","5h","2s","Kh"],"range":[["KcKd",1],["QdJd",3]]},
+    {"id":"river-call-straight","expected":"call","history":"b200b300b1800b3300c/b100c/b100c/b100b16500","hero":["8d","5d"],"board":["Ks","6s","4d","7c","9h"],"range":[["6d6c",2],["Kc9d",2],["8sTd",1]]},
+    {"id":"river-fold-low-pair","expected":"fold","history":"b200b300b1800b3300c/b100c/b100c/b100b16500","hero":["6d","3c"],"board":["Ks","6s","4d","7c","9h"],"range":[["8d5d",2],["Kc9d",2],["QsJd",1]]},
+    {"id":"river-check-pair-aces","expected":"check","history":"b200c/kk/kk/k","hero":["As","9d"],"board":["Ad","7c","5h","2s","Kh"],"range":[["KcKd",1,true],["8c8d",1,false],["Ac9c",1,true]]},
+    {"id":"river-bet-set-aces","expected":"bet","history":"b200c/kk/kk/k","hero":["As","Ac"],"board":["Ad","7c","5h","2s","Kh"],"range":[["KcKd",1,true],["8c8d",1,true],["4d3d",1,true]]},
+    {"id":"river-check-pair-sixes","expected":"check","history":"b200c/kb100c/kb100c/k","hero":["6d","3c"],"board":["Ks","6s","4d","7c","9h"],"range":[["8d5d",1,true],["QsJd",1,false]]},
+    {"id":"river-bet-high-straight","expected":"bet","history":"b200c/kb100c/kb100c/k","hero":["8d","Td"],"board":["Ks","6s","4d","7c","9h"],"range":[["8s5s",1,true],["9d9c",1,true]]},
+    {"id":"river-check-two-pair","expected":"check","history":"b300c/kk/kk/k","hero":["Ad","8s"],"board":["Tc","9d","7c","8h","9s"],"range":[["JdTh",1,true],["As5s",1,false]]},
+    {"id":"river-bet-full-house","expected":"bet","history":"b300c/kk/kk/k","hero":["9c","Td"],"board":["Tc","9d","7c","8h","9s"],"range":[["JdTh",1,true],["8d8s",1,true],["TsJh",1,true]]},
+    {"id":"river-check-kicker","expected":"check","history":"b200c/kk/kb100c/k","hero":["Qd","4c"],"board":["5d","5c","3s","Ts","Ac"],"range":[["AdAh",1,true],["Jd8d",1,false]]},
+    {"id":"river-bet-aces-full","expected":"bet","history":"b200c/kk/kb100c/k","hero":["Ad","Ah"],"board":["5d","5c","3s","Ts","Ac"],"range":[["TcTd",1,true],["Qs5s",1,true]]},
+    {"id":"river-check-pair-eights","expected":"check","history":"b200c/kb100c/kb100c/k","hero":["9h","8d"],"board":["8c","5c","2d","6c","Ks"],"range":[["AcJc",1,true],["QdJd",1,false],["Kc7d",1,true]]},
+    {"id":"river-bet-ace-high-flush","expected":"bet","history":"b200c/kb100c/kb100c/k","hero":["Ac","Jc"],"board":["8c","5c","2d","6c","Ks"],"range":[["QcTc",1,true],["KcKd",1,true],["7c4c",1,true]]},
+    {"id":"river-check-board-two-pair","expected":"check","history":"b300c/kk/kk/k","hero":["Js","6s"],"board":["Ad","Qc","2c","Qd","As"],"range":[["Td9d",1,false],["AhKh",1,true]]},
+    {"id":"river-bet-aces-over-queens","expected":"bet","history":"b300c/kk/kk/k","hero":["Ah","Kh"],"board":["Ad","Qc","2c","Qd","As"],"range":[["QsJd",1,true],["Td9d",1,false],["KcKs",1,true]]}
+  ],
+  "history_probe": ["river-fold-value-heavy", "river-call-bluff-heavy"]
+}

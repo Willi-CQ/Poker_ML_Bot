@@ -1,0 +1,19 @@
+\series{XIX \enspace Learning from Slumbot's observed flop responses}
+\parthead{sec:flopresponse}{What is a value bet worth after a button min-open?}
+The previous simulator expected the button to fold to a 2.67 BB flop bet about 28\% of the time. Slumbot folded 27 times in 56 randomized trials. Candidate B also increased check frequency among high-equity hands. Candidate D estimates the opponent's response to each price, then prices the results of those responses in terminal net big blinds. Its only intervention is the big blind's first flop action after a call of the 2 BB button open.
+
+The training set contains 3,079 decisions from 9,600 historical live hands and 1,152 matched simulated deals with branch payoffs. The 547 checks elicited 230 checks and 317 bets. The 2,476 small bets elicited 515 folds, 1,326 calls and 635 raises. The randomized sizing pilot supplies all 56 larger bets. D conditions on one of five equity groups calculated from the visible cards and frozen preflop range. The response fit borrows data from the other four equity groups at the same price and shrinks sparse observations toward the simulator using 24 prior cases. It weights observed actions by inverse sampling probability and uses effective sample counts to scale the contribution of noisy cells. Conditional payoff estimates include later play, including payments after a raise.
+
+\chart{flop-response-folds}{.80}{Model-implied fold probability at each price, averaged over the equity distribution of all training decisions.}
+
+In the strongest group there were 48 checks, 208 small bets and three larger bets. Their fitted continuation values were respectively +4.05, +2.25 and +3.10 BB. The tenth percentile of the block-bootstrap check-minus-small contrast was $-0.13$ BB. D therefore caps its check probability at A's probability in this group. On training hands the resulting mean check probability was 17.2\%.
+
+At each eligible state the model mixes the reference policy with a 30\% learned component. Its action scores subtract one bootstrap standard error from the estimated advantage over the small bet. For the prospective validation only, the collector takes 75\% of its probability from D and distributes the remainder equally over the three legal actions. This guarantees an observation probability of at least one twelfth for each choice. The model and the analysis were fixed before the server dealt the 1,000 validation hands.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Fresh difference (BB/100) & Estimate & Lower & Upper\\\midrule
+\ResponseRows\bottomrule\end{tabular}\end{center}
+
+There were \ResponseN{} eligible decisions, including \ResponseStrongN{} in the highest equity group. The first row estimates D's chip gain over A per 100 hands dealt. It combines the frozen action values with the observed terminal residual weighted by the policy difference and inverse collector probability. Hands outside the intervention contribute zero. The next rows compare D with the same fit using simulator response rates or with the high-equity check limit removed. These two contrasts are exploratory. Intervals use ten consecutive 100-deal blocks. The mean multiclass Brier score on actual replies changed from \ResponseOldBrier{} to \ResponseNewBrier{}. \ResponseDisposition{}
+
+Facing the larger bet, Slumbot folded 13 of 39 times (33.3\%). The original predictor expected 28.2\% on those hands and D expected 44.9\%. The strongest 23 hands received a mean check probability of 17.1\% under both A and D. The exploratory check-minus-small estimate on these hands was $-1.65$ BB per opportunity, with a block interval from $-12.62$ to $+9.32$. Additional observations of strong hands would narrow this decision-specific uncertainty.

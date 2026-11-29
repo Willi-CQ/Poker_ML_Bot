@@ -1,0 +1,41 @@
+\series{X \enspace Calibrating the turn call}
+\parthead{sec:callfit}{How far to move the call price}
+The preceding 2,000-deal experiment found that calls earned 8.53 BB more, on average, than the frozen model predicted. Each observed outcome $Y_i$ includes the hand's remaining bets and settlement, measured relative to folding on the turn. A forecast of a strong hand can still imply an unprofitable call when the price is high. Calibration here concerns this chip return.
+
+We used the chronological split announced in Part IX. The first 1,200 hands supplied 58 observed calls. The following two sets of 400 hands supplied 24 and 22 calls. The aggregate result from all three sets had motivated the experiment, so genuinely independent confirmation required new deals. For the global correction we used a single fitted intercept with a fixed penalty equivalent to twelve zero-residual calls:
+\[
+ b=\arg\min_u\left\{\sum_{i:A_i=C}(Y_i-\widehat Q_C(x_i)-u)^2+12u^2\right\}
+   =\frac{\sum_{i:A_i=C}(Y_i-\widehat Q_C(x_i))}{n_C+12}.
+\]
+The training residual averaged 12.33 BB, giving $b=\CalGlobalOffset$ BB. The deployed candidate adds $b$ to the original call intercept before clipping the result to the feasible stack bounds. The raise forecast is inherited. Call and minimum-raise probabilities then follow the bounded transfer in Section~\ref{sec:conttrial}.
+
+\chart{turn-call-calibration}{.91}{Global forecast residuals from four consecutive samples. A point above zero means a call returned more than predicted. The training pair includes the observations used to fit the adjustment.}
+On the two later archive splits the original call bias was 2.53 and 5.06 BB. In pots of 20 to below 100 BB, the 19 training calls exceeded their forecasts by 30.03 BB on average. Six validation calls fell short by 5.37 BB. Below 20 BB the mean residual was 3.94, 5.17 and 4.93 BB across the three splits. Applying the same shrinkage to the 38 small-pot training calls gave a second candidate with a \CalSmallOffset{} BB adjustment only below 20 BB. We registered it after \CalRegistered{} hands had settled, reserving hands 501--2,000 for its test. The synthetic bank includes \CalSmallFixtures{} small-pot examples among \CalEligibleFixtures{} eligible cases. These fixtures carry zero weight in live results.
+
+\parthead{sec:callconfirm}{Forecast accuracy and the value of acting on it}
+Both forecasts face the same realised return on each sampled call. Let $L_i=(Y_i-\widehat Q_{C,i})^2-(Y_i-\widehat Q'_{C,i})^2$. A positive value favours the correction. The average weights each observed call equally under the registered exploration policy. For an unclipped constant change $b$, the gain is $L_i=2b(Y_i-\widehat Q_{C,i})-b^2$. Even a correctly identified positive bias can therefore be overcorrected.
+
+For block $j$ of 100 deals, let $S_j$ sum the call-level gains and $n_j$ count the calls. The paired estimate, its standard error and the two-sided interval use
+\[
+ \widehat L=\frac{\sum_j S_j}{\sum_j n_j},\qquad
+ \widehat{\mathrm{se}}=\frac{\sqrt{\frac{J}{J-1}\sum_j(S_j-n_j\widehat L)^2}}{\sum_j n_j},
+ \qquad \widehat L\ \pm\ t_{J-1,\,1-\alpha/2}\widehat{\mathrm{se}} .
+\]
+The global analysis covered \CalCases{} eligible decisions, including \CallCount{} calls, over 20 blocks. The mean reduction in squared error was \CalGain{} $\mathrm{BB}^2$ per call, with a 95\% interval of $[\CalLo,\CalHi]$. The table gives signed residuals and root mean squared errors in BB. The first four rows use the global rule. The last two use the small-pot rule on the full sample for context and on the reserved suffix for inference.
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Decision pot (BB) & Calls & Bias, old & Bias, new & RMSE, old & RMSE, new\\\midrule
+\CalRegions\bottomrule\end{tabular}\end{center}
+For the registered supplementary comparison, \CalSmallCount{} small-pot calls qualified.
+\ifdefined\CalSmallGain The gain was \CalSmallGain{} $\mathrm{BB}^2$ per call. The stricter two-sided 97.5\% interval was $[\CalSmallLo,\CalSmallHi]$ over 15 blocks.\fi
+
+The global candidate's estimated difference from Raise-Control was \CalParent{} bb/100 with a 95\% interval of $[\CalParentLo,\CalParentHi]$. Its estimated change relative to the original continuation candidate was \CalOldPolicy{} bb/100. The global forecast missed its promotion threshold. The small-pot forecast reduced the mean error on its reserved calls, with an interval spanning both benefit and harm. Raise-Control remains the playing reference. The exploration policy earned \CalCash{} bb/100. Replay verified \CalDecisions{} decisions. The archive now covers 52,300 distinct server deals.
+
+\parthead{sec:callriver}{Where the turn call spent its chips}
+The turn outcome includes every subsequent bet. Hand 149 illustrates how a modest price on fourth street can lead to a much larger decision on fifth street. The big blind held six-three of hearts on a jack, seven, six and ace board with three diamonds. Calling cost 3 BB into 9 BB. The river six made trips. After a bet and two raises, Slumbot moved all-in. Calling required a further 171 BB into 229 BB.
+\[
+ e_{\rm break\text{-}even}=\frac{171}{229+171}=42.75\%,\qquad
+ Q_C^{\rm river}=0.30682(229+171)-171=-48.27\ \mathrm{BB}.
+\]
+The action-conditioned equity forecast available before acting was 30.68\%. Raise-Control called with 97.62\% probability. Slumbot then showed pocket aces for a full house. The hand lost 200 BB from the start, 197 BB relative to folding on the turn, and 171 BB relative to folding to the final river raise. These are three measurements of the same hand at different decision points.
+
+Across the 93 sampled turn calls, the bot later made \CalRiverCalls{} closing river calls. The public range model assigned a negative incremental value to \CalRiverNegative{} of these calls. Together they returned \CalRiverTotal{} BB relative to folding at the corresponding river decisions. The other ten calls returned a combined positive 327 BB. This post-hoc trace identifies three instances of disagreement between the policy and the equity forecast. Establishing whether a lower call frequency improves returns requires prospective observations, including winning calls against bluffs.

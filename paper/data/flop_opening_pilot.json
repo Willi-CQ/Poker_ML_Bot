@@ -1,0 +1,59 @@
+{
+  "pilot_hands": 600,
+  "decisions": 1946,
+  "cases": 194,
+  "response_counts": {
+    "0": {
+      "bet": 41,
+      "check": 29
+    },
+    "100": {
+      "call": 41,
+      "fold": 10,
+      "raise": 17
+    },
+    "267": {
+      "call": 24,
+      "fold": 27,
+      "raise": 5
+    }
+  },
+  "predicted_response_counts": {
+    "0": {
+      "check": 30.47883783656094,
+      "bet": 39.52116216343766
+    },
+    "100": {
+      "fold": 16.40790734767714,
+      "call": 38.52245076689561,
+      "raise": 13.069641885425668
+    },
+    "267": {
+      "fold": 15.790709842183182,
+      "call": 33.68165937700182,
+      "raise": 6.5276307808148255
+    }
+  },
+  "pilot_net_bb": -154.52,
+  "sd_per_deal_bb100": 232.909498564538,
+  "main_hands": 17100,
+  "looks": [
+    1000,
+    4000,
+    4300,
+    8600,
+    12900
+  ],
+  "selected": "B",
+  "protocol": {
+    "assignment": "Randomly permuted A/candidate pairs separately within actual seat and 100-deal block.",
+    "primary": "All-dealt net BB/100 policy difference. Marginalize randomized arm over its known action mixture at the only changed node, using frozen local action values as control variates. Zero elsewhere. Two-sided t interval over chronological 100-hand block sums. Also display unadjusted actual arm P&L.",
+    "planning": "Use the pilot action probabilities to project the mixture second moment of the primary score. Plan for 80% power to distinguish +5 from zero at two-sided 5%, rounded up to 100 hands, at least 1000.",
+    "futility": "At 1000, 4000 and 25/50/75 percent of planned deals (rounded up to 100, minimum 1000) stop for futility if conditional probability of final adoption assuming current trend <10%. Interim intervals are descriptive. Success can only be declared at the full planned sample.",
+    "adopt": "Final estimate >=5 BB/100 and lower 95% limit >0. Pilot hands excluded. No outcome-driven extensions."
+  },
+  "ledger": "226d2424981b07f351c88a85e6c86a31d292c53980ebbdae4b49f695c5fb66ef",
+  "selection": "824066a24e1ed8d833f1f25676f80ca337e27c891cb97fc7a753cb50858ca5d5",
+  "runner": "2cedd109696600a05c3890c11731e547674c7a9e6e1ecbeccd5d6145d0420633",
+  "seed": 6200000
+}

@@ -1,0 +1,85 @@
+\series{VII \enspace Training against costly turn continuations}
+\parthead{sec:turncensus}{Where the turn stakes accumulated}
+The first response to a turn wager offers a well-defined choice. The player can fold at a known cost, and the ledger records what followed sampled calls and raises. To train this choice we traced 42,300 settled hands to 53 server ledgers from 17 runs. The earlier studies used 34,500 of these hands. The additional 7,800 include smaller pilots. Six duplicated ledger files in a training directory contribute no further hands.
+
+\subhead{A hand belongs to exactly one row}
+The first wager faced fixes the category even when play continues to another turn decision. A hand with only free turn actions can still incur turn stakes if the player bets and the opponent calls. The turn column assigns the matched increment on that street the sign of the final settlement. The hand column includes all four streets. Both columns exclude uncalled chips.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+First turn response & Hands & Turn (BB) & Hand (BB)\\\midrule
+\PriorityCategories\midrule
+Total & 42,300 & $-20,223$ & $-47,554$\\\bottomrule
+\end{tabular}\end{center}
+
+The 1,436 re-raise hands account for 39.3\% of the net turn deficit. The opening contribution on hands later folded to a raise also matters. The player had already wagered chips before facing the raise. Treating the eventual fold as the cause of the earlier loss would train the wrong action.
+
+\subhead{Preflop in comparable hands}
+The last three columns below use the 5,000 historical hands played by the identical Raise-Control parent. Intervals use 20 chronological groups of 250 parent deals. Each block stays within its source trial. Preflop attribution incorporates how the player ultimately settled hands that went postflop. Establishing a preflop policy change caused a gain would require a comparison that changes preflop play.
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{All historical policies} & \multicolumn{3}{c}{Exact parent (bb/100)}\\
+Street & Net BB & bb/100 & Estimate & 95\% low & 95\% high\\\midrule
+\PriorityArchive\bottomrule\end{tabular}\end{center}
+The historical parent earned $+993$ BB of preflop allocation. Its 1,029 hands whose last betting action was preflop contributed $-370$ BB. The other 3,971 contributed $+1,363$ BB. On the fresh 5,000 deals those two contributions were \PriorityEarlyBB{} BB and \PriorityLaterBB{} BB. They sum to the fresh preflop allocation in Section~\ref{sec:prioritytrial}.
+
+\parthead{sec:priorityloss}{A symmetric price for folding the wrong hand}
+The catalogue retains 27,430 turn decisions. On 6,171 hands the first wager faced costs at least 2 BB. The player must have continued to supply the label $g_i=-s_i-X_i$, where $s_i$ is the player's sunk stake and $X_i$ is the final net payoff. Positive $g_i$ rewards a fold. Negative $g_i$ rewards keeping the action. For a hand already folded the continuation is unobserved. It can establish frequency but cannot supply $g_i$. For a closed turn all-in, fitting averages over all 44 legal rivers given the revealed holdings. The confirmation uses the actual river.
+
+Each run is split in chronological order, with 60\% for fitting, 20\% for validation and 20\% for an internal check. The fitting portion contains 25,380 hands. In the table, a better fold or continuation is determined from the signed training label.
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Observed continuation at first price & Weight & Fit rows & Fold better & Continue better\\\midrule
+\PriorityTraining\bottomrule
+\end{tabular}\end{center}
+
+The focal cell has uniform equity $0.35\le e<0.60$ and price $c/(P+c)\ge0.25$, where $P$ includes the outstanding wager. The opponent raised and the parent plans a re-raise. The fit assigns the action pair the relative scores $(wg_i,-wg_i)$ for folding and continuing. For example, 12 BB already invested and a realised loss of 60 BB give $g=48$ BB and a focal fold score of $+192$. A realised win of 36 BB at the same price gives $g=-48$ and a focal fold score of $-192$. These scores express training preferences. The economically relevant amount in either example is 48 BB.
+
+Let $j$ index equity band, price band, opponent action and planned action. On earlier policies, features $x_j$ encode these factors, their raise interaction and 24 cell indicators. With $H$ indexing historical non-parent continuations and $I_j$ the exact parent's continuations in cell $j$, the two fit stages are
+\[
+ \hat\beta=\arg\min_\beta\sum_{i\in H}w_i(g_i-x_{j(i)}^\top\beta)^2
+                         +32\|\beta\|_2^2,\qquad
+ \hat g_j=\frac{16 x_j^\top\hat\beta+w_j\sum_{i\in I_j}g_i}
+                        {16+w_j|I_j|}.
+\]
+Of the 286 focal examples, 29 came from the exact parent. Transferred evidence supplies a prior for that small sample. With at least four parent continuations against a raise we use $q_j=\frac12\min(1,\max(0,\hat g_j/25))$ as the fraction of planned continuations redirected to a fold. Other cells use zero. Repeating the entire fit with $w_i=1$ isolates the weighting choice. In the focal cell the two fractions are 16.39\% and 13.09\%, respectively.
+
+Across the three historical splits, always folding the focal re-raise would have saved 8,190 BB and surrendered 7,295.5 BB. The resulting $+894.5$ BB masks a sign reversal. On the 96 validation cases a fold would have cost 638.5 BB in aggregate. On the 90 final historical cases it would have saved 1,103.5 BB. These use realised outcomes across mixed policies. The prospective test below fixes the policy and measures both sides of this trade.
+
+\parthead{sec:prioritytrial}{A paired price on 5,000 fresh deals}
+All 5,000 new server hands were played by the same frozen Raise-Control parent. Both fold rules were frozen before collection. A parent continuation draws its own real return $X_i$. The intervention keeps that continuation with probability $1-q_{j(i)}$ and otherwise terminates at $-s_i$. For deals with no eligible continuation define $D_i=0$. Then the per-deal signed difference and the estimated gain in bb/100 are
+\[
+ D_i=q_{j(i)}(-s_i-X_i),\qquad
+ \widehat\Delta=\frac{100}{5{,}000}\sum_iD_i.
+\]
+This calculation conditions on the sampled parent action and averages the candidate's extra fold draw. It avoids simulating an opponent response after a fold. The parent trajectory is valid until this single change. The estimand assumes the opponent's play on a deal is unaffected by hypothetical earlier deals. A strategy that changes future betting after a call requires additional continuation evidence.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Outcome (bb/100 over all deals) & Estimate & 95\% low & 95\% high\\\midrule
+\PriorityResults\bottomrule\end{tabular}\end{center}
+\PriorityInterpretation{}
+The primary comparison is weighted minus parent. The within-deal weighted minus unit-weight comparison measures the extra value of prioritising the targeted errors. The focal row measures one cell's contribution over all deals. The parent absolute return was played live. The weighted absolute return is its paired policy estimate. Intervals use the variation among ten consecutive blocks of 500, with a two-sided $t_9$ critical value. The secondary comparisons have nominal coverage.
+
+\chart{priority-path}{.89}{Accumulated paired gain for both fold rules on the same parent trajectories. The separation at the right edge measures the effect of changing the training weights.}
+
+\parthead{sec:prioritycases}{The tail behind 49 expensive turn re-raises}
+The fresh parent re-raised in the focal cell 49 times. A full fold would have saved 773 BB across 29 hands and surrendered 924 BB across 20. The mean amounts per affected hand were $773/29=26.66$ BB saved and $924/20=46.20$ BB surrendered. The weighted rule suppresses the same 16.39\% fraction throughout this cell. Its estimated contribution on all 5,000 deals is therefore
+\[
+ \frac{100}{5{,}000}\,(0.163944)\,(773-924)=-0.495\unitrate.
+\]
+The two types of expensive turn calls where the model also acts contributed approximately $+0.181\unitrate$ together. These terms reconcile to the primary paired result.
+
+\subhead{Dependence on the amount already at risk}
+The table uses the public pot immediately before the decision, including the opponent's wager. The BB columns sum the realised advantage of folding every focal re-raise in that pot band. This descriptive split was examined after the trial. The fresh 100-BB-and-above group consists of only three hands. Its historical counterpart had the opposite aggregate sign.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& \multicolumn{2}{c}{Archive} & \multicolumn{4}{c}{Fresh confirmation}\\
+Pot (BB) & Cases & Net BB & Cases & Saved BB & Given up BB & Net BB\\\midrule
+\PriorityFocus\bottomrule\end{tabular}\end{center}
+
+\casehand{Deal 781}{The parent held J$\heartsuit$4$\heartsuit$ on
+9$\heartsuit$5$\spadesuit$3$\spadesuit$A$\heartsuit$. The call cost 5 BB into 13 BB. With 4 BB invested, a fold would have settled at $-4$ BB. The observed re-raise line lost 200 BB, so the realised advantage of folding was $+196$ BB.}
+
+\casehand{Deal 4,227}{The parent held A$\spadesuit$T$\heartsuit$ on
+6$\heartsuit$3$\clubsuit$2$\heartsuit$8$\heartsuit$. The call cost 62 BB into 100 BB. With 19 BB invested, a fold would have settled at $-19$ BB. Continuing won 143 BB, a realised fold cost of 162 BB.}
+
+The two hands give the largest realised saving and cost of a full fold in the fresh focal cell. Both had a four-heart draw available on the turn. Neither outcome by itself establishes that its action had positive or negative expected value at the time.
+
+Across the full trial, the weighted rule would change an expected \PrioritySwitch{} actions. The audit reproduced \PriorityVerified{} parent decisions. The portable file \path{data/priority_focus.csv} contains all 472 historical and 49 fresh cases, their public boards, both payoffs, original source rows and fit membership. These records make it possible to test whether absolute exposure adds predictive value to relative price using subsequent deals.

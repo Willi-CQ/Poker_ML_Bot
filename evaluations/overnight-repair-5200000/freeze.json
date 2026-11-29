@@ -1,0 +1,464 @@
+{
+  "design_sha256": "bd6d569dd990c82bb9c8d502ae7f7d50f6869f72e416ea652a9734aca4c6a14f",
+  "discovery_cases_sha256": "9a55dbadcdff2dc5426a3ed9c6768f741d804cfd94e3af30303eef0733a81d0d",
+  "validation_sha256": "64eac38473da080b5e30826b15e5473119e259a7e1a1869c3a8262ce830c8690",
+  "synthetic_train_sha256": "9726908759a9af2a432ec9a22234c07a0009dd5ea0a189977cf53cb5c25d629d",
+  "training_deals": 7000,
+  "validation_deals": 2000,
+  "training_spots": 991,
+  "validation_spots": 291,
+  "models": {
+    "penalty": "ba85f10e15b662e2980df953dc1d89e56a8ffc0a5aecb94b8b846d6fc0de5fda",
+    "supervised": "ea3e0bffc4cc27075d84eef245a6af86758287ad2e229d34f01264fe9a72d9a8",
+    "unit": "99481a7857bcb53c096cfcfe293274dacd26382c29396df4ac5c4995909cc965"
+  },
+  "code_sha256": {
+    "overnight_math.py": "fc8a4163ac075082a7712a6bc2e3fc999fe509c12650549745388bcd6a520716",
+    "overnight_policy.py": "4f4bdf5d278c4b6c448bf4885fde98b770b5a6162ead607b2d4744c6c750008f",
+    "overnight_diagnostics.py": "ae535198000402a3572390a17b8dccf2c7329dc4a8d7324b331d36af69d777aa",
+    "train_overnight_repair.py": "12bd63728401dcdd203f47ecf453530bc9d661bbb582f76475ac4c78253e5939"
+  },
+  "validation_trials": [
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.012,
+      "scale": 0.5,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.020460391652953724,
+        "weak_call_shift": -0.005583586402164953,
+        "bb_per_spot": 0.08693065988316198,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -0.5686403054089127,
+          "ci95": [
+            -2.7200164023301356,
+            1.5827357915123104
+          ]
+        },
+        "expected_added_calls": 3.5289528487544954,
+        "expected_removed_calls": 1.0638656058330351,
+        "helped_bb": 36.3833388356161,
+        "hurt_bb": 47.75614494379436
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.06,
+      "scale": 0.5,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.012963862793223473,
+        "weak_call_shift": -0.005048039513160571,
+        "bb_per_spot": 0.06872608112890613,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": 0.013221644008686695,
+          "ci95": [
+            -0.8415409286231872,
+            0.8679842166405605
+          ]
+        },
+        "expected_added_calls": 2.3520521660773515,
+        "expected_removed_calls": 0.7390853979509909,
+        "helped_bb": 21.459440142737,
+        "hurt_bb": 21.195007262563266
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.012,
+      "scale": 2.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.036621010420189136,
+        "weak_call_shift": -0.007280658379764387,
+        "bb_per_spot": 0.24003617762240173,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -1.6583379247018424,
+          "ci95": [
+            -7.864649524267793,
+            4.5479736748641075
+          ]
+        },
+        "expected_added_calls": 7.567456667154776,
+        "expected_removed_calls": 0.7597375114055555,
+        "helped_bb": 103.55946099456031,
+        "hurt_bb": 136.72621948859717
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.06,
+      "scale": 2.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.029090778263846,
+        "weak_call_shift": -0.006689670151352773,
+        "bb_per_spot": 0.20416627541887145,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -1.3767139143356184,
+          "ci95": [
+            -7.435462015972681,
+            4.682034187301444
+          ]
+        },
+        "expected_added_calls": 6.278727729552716,
+        "expected_removed_calls": 0.6655786765778586,
+        "helped_bb": 97.86265291017122,
+        "hurt_bb": 125.39693119688361
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.012,
+      "scale": 8.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.059723262907942574,
+        "weak_call_shift": -0.008915004391596508,
+        "bb_per_spot": 0.5509591018182192,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -4.024682490111482,
+          "ci95": [
+            -15.911292725549956,
+            7.861927745326991
+          ]
+        },
+        "expected_added_calls": 12.583662166107612,
+        "expected_removed_calls": 0.9493116114919598,
+        "helped_bb": 196.18240630222692,
+        "hurt_bb": 276.6760561044565
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.06,
+      "scale": 8.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.05311208316172619,
+        "weak_call_shift": -0.008355102793184969,
+        "bb_per_spot": 0.47780017849829254,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -3.5440080597904897,
+          "ci95": [
+            -14.999721013108832,
+            7.911704893527854
+          ]
+        },
+        "expected_added_calls": 11.406479159196508,
+        "expected_removed_calls": 0.7897809131011599,
+        "helped_bb": 182.86401786711912,
+        "hurt_bb": 253.74417906292888
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.012,
+      "scale": 32.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.10342396604285554,
+        "weak_call_shift": -0.009285546211761057,
+        "bb_per_spot": 1.112989644353843,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -9.71796955886683,
+          "ci95": [
+            -27.774946369714478,
+            8.339007251980817
+          ]
+        },
+        "expected_added_calls": 20.74765757042083,
+        "expected_removed_calls": 0.8470828512558777,
+        "helped_bb": 276.2015978847753,
+        "hurt_bb": 470.56098906211196
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.06,
+      "scale": 32.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.08955419871938711,
+        "weak_call_shift": -0.009356252638042689,
+        "bb_per_spot": 0.9884019100707703,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -7.8996797244819295,
+          "ci95": [
+            -24.519336067061026,
+            8.719976618097165
+          ]
+        },
+        "expected_added_calls": 17.93828663455374,
+        "expected_removed_calls": 0.8559319769217227,
+        "helped_bb": 259.1687313640054,
+        "hurt_bb": 417.16232585364395
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.012,
+      "scale": 128.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.13122254687859827,
+        "weak_call_shift": -0.007275882080165746,
+        "bb_per_spot": 1.545409951567966,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -14.954803108735074,
+          "ci95": [
+            -39.28503462498574,
+            9.375428407515596
+          ]
+        },
+        "expected_added_calls": 27.161243128119608,
+        "expected_removed_calls": 0.8537257986197817,
+        "helped_bb": 340.0396432290219,
+        "hurt_bb": 639.1357054037235
+      }
+    },
+    {
+      "attempt": 1,
+      "kind": "penalty",
+      "ridge": 0.06,
+      "scale": 128.0,
+      "development": {
+        "n": 256,
+        "strong": 159,
+        "weak": 44,
+        "strong_call_shift": 0.1284824947861716,
+        "weak_call_shift": -0.010813441276990209,
+        "bb_per_spot": 1.4782075669192762,
+        "direction_pass": true
+      },
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": -14.89315943193725,
+          "ci95": [
+            -37.937108053847844,
+            8.150789189973345
+          ]
+        },
+        "expected_added_calls": 25.259264565888483,
+        "expected_removed_calls": 0.8705361672787068,
+        "helped_bb": 312.3669007963968,
+        "hurt_bb": 610.2300894351417
+      }
+    },
+    {
+      "kind": "supervised",
+      "ridge": 0.003,
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": 5.985664079984335,
+          "ci95": [
+            -6.140009757171316,
+            18.111337917139984
+          ]
+        },
+        "expected_added_calls": 4.140256427049252,
+        "expected_removed_calls": 6.641822426138441,
+        "helped_bb": 256.12044963853396,
+        "hurt_bb": 136.4071680388472,
+        "brier_parent": 0.40200016408958333,
+        "brier_candidate": 0.3535794198790187,
+        "brier_reduction": {
+          "mean": 0.048420744210564616,
+          "ci95": [
+            0.02578097468194193,
+            0.0710605137391873
+          ]
+        }
+      }
+    },
+    {
+      "kind": "supervised",
+      "ridge": 0.03,
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": 6.560513727280894,
+          "ci95": [
+            -5.561653981294765,
+            18.682681435856555
+          ]
+        },
+        "expected_added_calls": 4.408612823973705,
+        "expected_removed_calls": 6.304801336658005,
+        "helped_bb": 256.3769319451418,
+        "hurt_bb": 125.16665739952393,
+        "brier_parent": 0.40200016408958333,
+        "brier_candidate": 0.35520117940095675,
+        "brier_reduction": {
+          "mean": 0.04679898468862656,
+          "ci95": [
+            0.027175516637491057,
+            0.06642245273976206
+          ]
+        }
+      }
+    },
+    {
+      "kind": "supervised",
+      "ridge": 0.15,
+      "validation": {
+        "deals": 2000,
+        "spots": 291,
+        "hands_with_spots": 279,
+        "vs_parent_bb100": {
+          "mean": 6.103562029319113,
+          "ci95": [
+            -5.4314959532326945,
+            17.63862001187092
+          ]
+        },
+        "expected_added_calls": 5.294964102361728,
+        "expected_removed_calls": 5.580857197608769,
+        "helped_bb": 243.0126207140158,
+        "hurt_bb": 120.94138012763355,
+        "brier_parent": 0.40200016408958333,
+        "brier_candidate": 0.36156709540264154,
+        "brier_reduction": {
+          "mean": 0.04043306868694174,
+          "ci95": [
+            0.025322947363831887,
+            0.0555431900100516
+          ]
+        }
+      }
+    }
+  ],
+  "synthetic_checks": [
+    {
+      "attempt": 1,
+      "test_seed": 5200003,
+      "result": {
+        "n": 512,
+        "strong": 308,
+        "weak": 94,
+        "strong_call_shift": 0.011211410725996055,
+        "weak_call_shift": -0.006183618858608566,
+        "bb_per_spot": 0.0595647450343082,
+        "direction_pass": true
+      }
+    }
+  ],
+  "synthetic_test": {
+    "penalty": {
+      "n": 512,
+      "strong": 308,
+      "weak": 94,
+      "strong_call_shift": 0.011211410725996055,
+      "weak_call_shift": -0.006183618858608566,
+      "bb_per_spot": 0.0595647450343082,
+      "direction_pass": true
+    },
+    "supervised": {
+      "n": 512,
+      "strong": 308,
+      "weak": 94,
+      "strong_call_shift": 0.002354951371481786,
+      "weak_call_shift": -0.01605218165616033,
+      "bb_per_spot": -0.45704865603279865,
+      "direction_pass": false
+    },
+    "unit": {
+      "n": 512,
+      "strong": 308,
+      "weak": 94,
+      "strong_call_shift": 0.01938979021602809,
+      "weak_call_shift": -0.007233567177430417,
+      "bb_per_spot": 0.20393510615261404,
+      "direction_pass": true
+    }
+  }
+}

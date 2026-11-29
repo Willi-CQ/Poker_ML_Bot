@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "train": {
+      "deals": 10000,
+      "first_raises": 574,
+      "archive_sha256": "66194b14714bde34f9b1fc6a8426f92f244778c38a7e5ce16f869870a1af860c"
+    },
+    "validation": {
+      "deals": 6000,
+      "first_raises": 388,
+      "archive_sha256": "bd000540f1daf7c75d92e109b3efd78aa4f4d639d6665571413fb39d5183a3b8"
+    },
+    "test": {
+      "deals": 5000,
+      "first_raises": 289,
+      "archive_sha256": "3c1a0fcfe42655647d7e57963fa50eb0d19d927d83106054bdc0b711b12d7f6a"
+    }
+  },
+  "unique_policy_seeds": 21000,
+  "distinct_exposed_archive_boards": 8755,
+  "synthetic_train_verified": 1000000,
+  "synthetic_test_verified": 100000,
+  "synthetic_checks": [
+    "legal cards",
+    "unique boards and hero holdings",
+    "all 990 opposing holdings per case",
+    "both template strength tiers",
+    "chip targets",
+    "archive board exclusion"
+  ],
+  "files": {
+    "candidate.json": "2ef2d8f64629eb83f3408ce89aaac582156ff9a2dc79a4640637d1c0c44c1abf",
+    "train.csv": "d205fdb8ba0f973be8d63c3e40ad79d59d5d79457f4952b02d428d1782a957f9",
+    "validation.csv": "7f79ed0a0eb4ea30fbfb55aff550c3a4b3231f47cb8db7b7f2d98a67939ec583",
+    "test.csv": "c52859a1800a8ed3243fe7231b00f4e89ba65dfee8fb79d4fc34fd628b77aab5",
+    "synthetic-train.npz": "d0a0258cf55c61c931493768d8e141a7020081fbacbae0dda119e979b937fc7b",
+    "synthetic-test.npz": "5287b15dea447731bc6530fc9c291ac6c702fbafd9a7cec0ca3c4ec18ce09b5d"
+  }
+}

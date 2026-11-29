@@ -1,0 +1,87 @@
+{
+  "hands": 1000,
+  "decisions": 3151,
+  "net_bb": -65.0,
+  "wins": 572,
+  "losses": 413,
+  "ties": 15,
+  "observed_bb100": {
+    "mean": -6.5,
+    "ci": [
+      -146.701335768986,
+      133.701335768986
+    ],
+    "confidence": 0.95,
+    "df": 9.0
+  },
+  "eligible": 123,
+  "actual_first_raises": 58,
+  "expensive_eligible": 3,
+  "expensive_raises": 1,
+  "max_action_probability_error": 1.1920928955078125e-07,
+  "expected_raise_mass_shifted": 4.909802694385194,
+  "fresh": {
+    "previous": {
+      "mean": 0.10310294238479897,
+      "ci": [
+        -2.869365510640189,
+        3.0755713954097867
+      ],
+      "confidence": 0.975,
+      "df": 9.0
+    },
+    "raw": {
+      "mean": -1.1285554945125003,
+      "ci": [
+        -5.499484583237422,
+        3.2423735942124217
+      ],
+      "confidence": 0.975,
+      "df": 9.0
+    },
+    "minimum": {
+      "mean": -1.274309989223066,
+      "ci": [
+        -4.811915214304414,
+        2.2632952358582816
+      ],
+      "confidence": 0.95,
+      "df": 9.0
+    }
+  },
+  "pooled": {
+    "previous": {
+      "mean": -0.13249394607609385,
+      "ci": [
+        -1.0425616171201781,
+        0.7775737249679904
+      ],
+      "confidence": 0.975,
+      "df": 26.15395735231613
+    },
+    "raw": {
+      "mean": -0.7908508408624837,
+      "ci": [
+        -2.3932809865815035,
+        0.8115793048565363
+      ],
+      "confidence": 0.975,
+      "df": 35.34002386976463
+    },
+    "minimum": {
+      "mean": -0.7851197028739172,
+      "ci": [
+        -2.1659489445373223,
+        0.5957095387894882
+      ],
+      "confidence": 0.95,
+      "df": 36.27509776716329
+    }
+  },
+  "sha256": {
+    "hands-00001.jsonl.gz": "817ad0b66b22558a5b1d5daebd45bd8440d7acf8d664c46a6b0d09c0f16dd374",
+    "hands.csv": "0ddbc04ed86b257e52efc8e394f587cee378e0079e3e9bb40a28b3e23e4307f8",
+    "manifest.json": "84bfbb41647ff8de41d0e598e2ed1666ec8463ac3a0f27e7d4c9ce43cc1f130b",
+    "opportunities.csv": "5bafcbe6874e92cd52123355760d3d55c69b059f1495148f33e2944dc7906bc6"
+  }
+}

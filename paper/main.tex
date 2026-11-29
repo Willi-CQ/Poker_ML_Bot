@@ -1,0 +1,125 @@
+% !TeX program = pdflatex
+% !BIB program = bibtex
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\newcommand{\DoNotLoadEpstopdf}{} % All supplied exhibits are native vector PDFs.
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,graphicx,xcolor}
+\usepackage[left=25mm,right=23mm,top=24mm,bottom=24mm,headheight=16pt,headsep=9mm]{geometry}
+\definecolor{ink}{HTML}{18373A}
+\definecolor{mint}{HTML}{B2E5CF}
+\definecolor{rust}{HTML}{984024}
+\definecolor{teal}{HTML}{126D64}
+\definecolor{pale}{HTML}{E4EFE8}
+\definecolor{slate}{HTML}{41595B}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Heads-Up Poker Research | Ten thousand hands},pdfauthor={Willi Leonard Horn},pdfsubject={Consistency and prospective correction of river decisions against Slumbot}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em plus .06em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ind}{\mathbf 1}
+\newcommand{\unitrate}{\,\text{bb/100}}
+\newcommand{\seriesname}{Research notes}
+\newcommand{\series}[1]{\clearpage\renewcommand{\seriesname}{#1}}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\parthead}[2]{\clearpage{\color{rust}\small\sffamily\bfseries\MakeUppercase{\seriesname}}\hfill{\color{slate}\small\ttfamily HUNL / 200 BB}\par\vspace{1.5mm}{\color{ink}\hrule height .65pt}\vspace{4mm}\section{#2}\label{#1}}
+\newcounter{exhibit}
+\newcommand{\chart}[3]{\par\smallskip\begingroup\centering\includegraphics[width=#2\linewidth]{figures/#1.pdf}\par\endgroup
+ \refstepcounter{exhibit}{\small\color{slate}\textcolor{rust}{\sffamily\bfseries Fig.~\theexhibit}\enspace #3\par}\smallskip}
+\newcommand{\casehand}[2]{\par\smallskip\noindent\colorbox{pale}{\strut\hspace{.35em}\sffamily\bfseries\color{ink}#1\hspace{.35em}}\enspace #2\par}
+\makeatletter
+\newcommand{\reportcontents}{\begingroup\footnotesize\setlength{\parskip}{0pt}%
+ \renewcommand*\l@section{\vskip .08em\@dottedtocline{1}{0pt}{2.2em}}%
+ \@starttoc{toc}\endgroup}
+\renewcommand\section{\@startsection{section}{1}{0pt}{.1ex}{.7ex}{\normalfont\LARGE\bfseries\raggedright\color{ink}}}
+\def\ps@study{\def\@oddhead{{\small\sffamily\color{slate}Heads-Up Poker Research}\hfill{\small\itshape\color{slate}Ten thousand hands}}
+ \let\@evenhead\@oddhead\def\@oddfoot{{\footnotesize\sffamily\color{slate}29 NOV 2026 \enspace/\enspace \seriesname}\hfill\colorbox{ink}{\color{white}\strut\hspace{.45em}\sffamily\bfseries\thepage\hspace{.45em}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{study}
+\input{generated/zahlen}
+\input{generated/neusitze}
+\input{generated/neurisiko}
+\input{generated/sensitivitaet}
+\input{generated/riverwert}
+\input{generated/kapital}
+\IfFileExists{generated/raise-trial.tex}{\input{generated/raise-trial}}{}
+\input{generated/raise-coefficients}
+\input{generated/raise-fit}
+\ifdefined\TrialDelta
+  \input{generated/raise-arms}
+  \input{generated/raise-replay}
+  \input{generated/raise-streets}
+  \input{generated/raise-cases}
+  \input{generated/raise-coverage}
+  \input{generated/raise-outside}
+\fi
+\input{generated/turn-splits}
+\IfFileExists{generated/turn-numbers.tex}{\input{generated/turn-numbers}\input{generated/turn-arms}\input{generated/turn-results}\input{generated/turn-cases}}{}
+\IfFileExists{generated/priority-numbers.tex}{\input{generated/priority-numbers}\input{generated/priority-results}\input{generated/priority-archive}}{}
+\IfFileExists{generated/priority-categories.tex}{\input{generated/priority-categories}\input{generated/priority-training}}{}
+\IfFileExists{generated/priority-focus.tex}{\input{generated/priority-focus}}{}
+\IfFileExists{generated/equity-numbers.tex}{\input{generated/equity-numbers}\input{generated/equity-streets}}{}
+\IfFileExists{generated/continuation-numbers.tex}{\input{generated/continuation-numbers}\input{generated/continuation-branches}\input{generated/continuation-replies}}{}
+\IfFileExists{generated/call-calibration.tex}{\input{generated/call-calibration}\input{generated/call-regions}}{}
+\IfFileExists{generated/pilot500.tex}{\input{generated/pilot500}\input{generated/pilot500-rates}}{}
+\IfFileExists{generated/river-consistency.tex}{\input{generated/river-consistency}\input{generated/river-consistency-table}}{}
+\IfFileExists{generated/a-consistency.tex}{\input{generated/a-consistency}}{}
+\begin{document}
+\thispagestyle{empty}\pagecolor{ink}\color{white}\hypersetup{linkcolor=mint}
+{\sffamily\bfseries Heads-Up Poker Research}\hfill{\small\ttfamily 29 NOVEMBER 2026}\par
+\vspace{3mm}{\color{mint}\hrule height .8pt}\vspace{11mm}
+{\sffamily\small\color{mint}\bfseries HEADS-UP NO-LIMIT HOLD'EM\quad / \quad POLICY EVALUATION}\par\vspace{4mm}
+{\fontsize{50}{53}\selectfont Ten thousand\\[-1mm]\emph{hands.}\par}
+\vspace{3mm}{\sffamily\large Testing consistency and learning from river calls against Slumbot}\par
+\vspace{7mm}
+\ifdefined\RefRate
+{\setlength{\fboxsep}{2.5mm}\colorbox{white}{\includegraphics[width=.80\linewidth]{figures/a-consistency.pdf}}}\par
+{\footnotesize\sffamily\color{mint}Reference A on 10,000 newly dealt hands. Each settlement starts with fresh 200 BB stacks.}\par
+\vfill
+{\small\sffamily\bfseries\color{mint}REALISED RETURN OF REFERENCE A}\par
+{\fontsize{29}{32}\selectfont\bfseries \RefRate{}}\enspace{\large\sffamily BB/100}\par
+95\% block interval $[\RefLo,\ \RefHi]$. Section~\ref{sec:aconsistency} reports the five decision tests and the \hyperref[sec:researchconclusion]{research conclusion}.
+\else\ifdefined\ConsRate
+{\setlength{\fboxsep}{2.5mm}\colorbox{white}{\includegraphics[width=.96\linewidth]{figures/river-consistency.pdf}}}\par
+{\footnotesize\sffamily\color{mint}Net big blinds through 10,000 consecutive settlements with fresh 200-BB stacks.}\par
+\vfill
+{\small\sffamily\bfseries\color{mint}REALISED RETURN OF THE FROZEN AGENT}\par
+{\fontsize{29}{32}\selectfont\bfseries \ConsRate{}}\enspace{\large\sffamily bb/100}\par
+95\% block interval $[\ConsLo,\ \ConsHi]$.\IfFileExists{generated/overnight.tex}{ Section~\ref{sec:overnightfresh} compares the agents on 6,000 randomised hands.\IfFileExists{data/overnight_fallback_hands.csv}{ Section~\ref{sec:supervisedlive} follows the supervised agent on 5,000 further deals.}{}}{}
+\else
+A prospective test of a frozen policy and two corrections to its river decisions.
+\fi\fi
+\vfill{\color{mint}\hrule height .8pt}\vspace{2mm}
+{\small\sffamily 200 BB per player \hfill Native 50/100 chip blinds \hfill One hand per observation}
+\clearpage\nopagecolor\color{black}\hypersetup{linkcolor=teal}
+\series{Study overview}
+{\small\sffamily\bfseries\color{rust}READER'S GUIDE}\par
+{\LARGE\bfseries\color{ink}Experiments and exhibits}\par
+\vspace{3mm}\reportcontents
+\input{sections/spiel}
+\input{sections/lernen}
+\input{sections/messung}
+\input{sections/raise-control}
+\input{sections/reproduktion}
+\ifdefined\TurnPrimary\input{sections/turn-study}\fi
+\ifdefined\PriorityLift\input{sections/priority-study}\fi
+\ifdefined\ForecastPrimary\input{sections/equity-study}\fi
+\ifdefined\ContinuationEffect\input{sections/continuation-study}\fi
+\ifdefined\CalGain\input{sections/call-calibration}\fi
+\ifdefined\PilotNet\input{sections/small-pot-pilot}\fi
+\IfFileExists{generated/river-reward.tex}{\input{generated/river-reward}\input{sections/river-reward}}{}
+\ifdefined\ConsRate\input{sections/river-consistency}\fi
+\IfFileExists{generated/overnight.tex}{\input{generated/overnight}\input{generated/overnight-holdout}\input{generated/overnight-rates}\input{generated/overnight-upstream}\input{generated/overnight-attribution}\input{sections/overnight}}{}
+\IfFileExists{generated/curriculum.tex}{\input{generated/curriculum}\input{generated/curriculum-fits}\input{generated/curriculum-prices}\input{generated/curriculum-live}\input{sections/raise-curriculum}}{}
+\IfFileExists{generated/frequency.tex}{\input{generated/frequency}\input{generated/frequency-prices}\input{generated/frequency-comparison}\input{generated/frequency-examples}\input{sections/river-frequency}}{}
+\IfFileExists{generated/regression1000.tex}{\input{generated/regression1000}\input{generated/regression1000-comparison}\input{sections/regression1000}}{}
+\IfFileExists{generated/flop-opening.tex}{\input{generated/flop-opening}\input{generated/flop-opening-local}\input{generated/flop-opening-live}\input{sections/flop-opening}}{}
+\IfFileExists{generated/flop-response.tex}{\input{generated/flop-response}\input{generated/flop-response-live}\input{sections/flop-response}}{}
+\ifdefined\RefRate\input{generated/a-consistency-pots}\input{generated/a-consistency-probes}\input{sections/a-consistency}\fi
+\clearpage\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}\bibliography{references}
+\end{document}

@@ -1,0 +1,16 @@
+\series{XII \enspace River probability calibration}
+\parthead{sec:riverreward}{Pricing the river after a turn call}
+The bot faces a river wager after calling on the turn. At this point the server's later reveal determines exactly how much a closing call would earn over folding, including on hands the bot folded or raised. We trained on all such decisions in two archived runs. The estimator sees the public range forecast and call price. The revealed cards supply the win, tie or loss target.
+
+For a price $c$ in BB, set $x=\min(c/50,1)$. Multiply the frozen win, tie and loss probabilities by $\exp(t/2),1,\exp(-t/2)$ respectively and renormalise, with $t=b_0+b_1x$. The reward is $(1+3x)(2-\lVert p-y\rVert^2)$ for predicted probabilities $p$ and observed outcome vector $y$. Maximising its mean with a $0.01\lVert b\rVert^2$ penalty assigns up to four times the reward to accuracy on expensive calls. A second fit uses unit weights. Impossible outcomes retain zero probability.
+
+For calibrated equity $e$ and pot odds $d$, the candidate moves a fraction $\frac12\max(0,1-e/d)$ of the parent's call probability to fold. Both actions settle immediately. An earlier river decision reaches a later one only through check or raise, whose probabilities the candidate preserves. Multiplying each shift by the revealed fold-minus-call payoff therefore prices the change on the logged upstream strategy.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& & & \multicolumn{3}{c}{Mean Brier score} & Replay gain\\
+Split & Deals & Spots & Range & Unit & Weighted & bb/100\\\midrule
+\RiverRewardRows\bottomrule\end{tabular}\end{center}
+The validation run includes the three calls that motivated the experiment. In hand 149, facing 171 BB, call probability falls from 97.6\% to 77.0\%. Validation saves an estimated 49.87 BB on losing calls and gives up 0.06 BB on profitable calls. The final 500 deals contain just four eligible decisions and zero actual calls. Their revealed holdings still allow a forecast comparison.
+
+\chart{river-reward}{.79}{Sensitivity to the choice of run. Each dot comes from refitting on the other three runs. Bars show paired percentile intervals from 4,000 resamples of contiguous 50-deal blocks.}
+Results vary across runs. Four test decisions give little information about calibration. Raise-Control remains the playing reference. The archive still contains 52,800 distinct deals.

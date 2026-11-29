@@ -1,0 +1,9 @@
+# The preregistered manifests identify source files and datasets by their exact bytes.
+* -text
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.pdf binary
+*.npz binary
+*.pt binary
+*.gz binary

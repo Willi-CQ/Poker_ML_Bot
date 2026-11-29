@@ -1,0 +1,57 @@
+\series{IX \enspace The value of continuing on the turn}
+\parthead{sec:contfit}{Pricing the river still to come}
+The preceding study priced calls that end betting. At an ordinary turn wager, calling buys a river card and leaves a further round of betting. A minimum raise can also win the pot immediately. We estimate both actions at the first turn wager faced, when the call costs at least 2 BB, the minimum raise leaves chips behind and the reference has assigned each continuation at least 5\% probability. The reference plays the rest of the hand.
+
+Let $s$ be the bot's sunk investment, $X$ its terminal net and $Y=X+s$ its return relative to folding at the turn. A fold has $Y=0$. If the opponent folds directly to our raise, $Y$ equals the pot immediately before the raise. The record supplies one realised $Y$ for the sampled action. Write $P$ for the pot including the outstanding wager, $C$ for the call price, $D$ for the additional chips invested by the minimum raise and $e$ for the action-range showdown equity. Our benchmark assumes both players check through to showdown after the current wager and that the opponent always calls a raise:
+\[
+      B_C=e(P+C)-C,\qquad B_R=e(P+2D-C)-D .
+\]
+After the raise the opponent must add $D-C$ to match it. For each action $a$ we estimate the amount by which real behaviour departs from its benchmark:
+\[
+ \hat Q_a(x)=B_a+x^\top\hat\beta_a,\qquad
+ \hat\beta_a=\arg\min_\beta
+  \sum_{i:A_i=a}\tilde w_i(Y_i-B_{a,i}-x_i^\top\beta)^2+32\|\beta\|_2^2 .
+\]
+Weights are inverse logged action probabilities, normalised to mean one within action. Predictors describe equity, absolute pot, their interaction, relative price, an opponent raise, position and the difference between range and uniform equity. Estimated action values are clipped to the attainable chip-return range given $s$.
+
+\subhead{Historical support}
+Three previous experiments supply 10,000 deals actually played by the identical Raise-Control parent. Of 1,254 eligible opportunities, 220 continued with a call and 746 with a raise. Effective sample sizes after weighting were 173.1 and 657.3. Each historical source's selected hands were removed from the opponent action counts before computing features for that source. The previous 1,000-hand observer run supplied 119 further eligible decisions for an internal check, with 19 calls and 68 raises. Its all-deal estimated gain was $+2.91\unitrate$. The prospective comparison below uses newly dealt hands.
+
+\parthead{sec:conttrial}{Randomising one turn decision}
+The fitted candidate moves an absolute probability $d$ from call to raise at the opportunity:
+\[
+ d=\tfrac12\min(p_C,p_R)\tanh\big((\hat Q_R-\hat Q_C)/10\big).
+\]
+A negative $d$ moves probability in the opposite direction. Before collecting the 2,000 new server deals, we froze the fit and evaluation design. The actual logging policy preserved $p_F$ and used $b_C=b_R=(p_C+p_R)/2$. Both continuations therefore had the same chance at the same public state. All later decisions followed the parent.
+
+For a reached opportunity let $A$ be the sampled action. The primary score is an augmented inverse-probability estimate for a one-decision intervention \cite{dudik2011context}:
+\[
+ D=d\left[\hat Q_R-\hat Q_C
+    +\frac{\mathbf 1_{\{A=R\}}}{b_R}(Y-\hat Q_R)
+    -\frac{\mathbf 1_{\{A=C\}}}{b_C}(Y-\hat Q_C)\right].
+\]
+Averaging the weighted residuals over the randomised actions corrects the fitted contrast. This relies on known sampling probabilities and common behaviour after the selected action. The estimate assumes the opponent does not adapt across hands to policies it has only hypothetically faced. Unreached states contribute zero. The estimate is $100\sum_i D_i/2000$ bb/100. Twenty consecutive blocks of 100 deals yield a two-sided $t_{19}$ interval. An unadjusted inverse-probability estimate provides a check.
+
+Of \ContinuationEligible{} eligible opportunities, \ContinuationFolds{} ended in a fold. The candidate would move an expected \ContinuationSwitches{} actions relative to the parent. Its estimated gain is \ContinuationEffect{} bb/100, interval $[\ContinuationLo,\ContinuationHi]$. The unadjusted estimate is \ContinuationIPW{} bb/100. The actual exploratory policy earned \ContinuationCash{} bb/100. Replay checked \ContinuationVerified{} sampled decisions.
+\chart{continuation-outcomes}{.92}{Left: observed returns relative to folding on the randomised continuations. Right: estimated cumulative difference between candidate and parent on the same 2,000 deals.}
+
+\parthead{sec:contbranches}{What Slumbot did after the raise}
+A call and a raise can have the same showdown equity and different chip values. A raise may win the current pot immediately or expose more capital to further betting. The table uses observed chip returns relative to folding. The River column counts hands with a river betting action. The last two columns give root mean squared prediction error in BB for the simplified checkdown benchmark and the historical continuation model.
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Action & Cases & Mean $Y$ (BB) & River & Benchmark RMSE & Fitted RMSE\\\midrule
+\ContinuationBranches\bottomrule\end{tabular}\end{center}
+
+On sampled calls the mean fitted return was \ContinuationCallPred{} BB. The observed return exceeded this forecast by \ContinuationCallBias{} BB on average, with an exploratory block-bootstrap interval of $[\ContinuationCallBiasLo,\ContinuationCallBiasHi]$ BB. The earlier 19 held-out calls also exceeded their forecasts, by 4.81 BB on average. The primary interval spans both harm and gain; Raise-Control remains the reference. Call calibration is the next hypothesis to test on independent deals.
+
+The observed minimum-raise mean minus the call mean was \ContinuationContrast{} BB per played continuation. Its exploratory 95\% interval, resampling 100-deal blocks, spans $[\ContinuationContrastLo,\ContinuationContrastHi]$. Both continuations had equal conditional probability. The all-deal candidate effect also depends on where and how much the candidate changes the action mix.
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Slumbot reply to our raise & Cases & River & Total $Y$ (BB) & Mean $Y$ (BB)\\\midrule
+\ContinuationReplies\bottomrule\end{tabular}\end{center}
+An immediate fold locks in the current pot. The return conditional on a further raise includes all subsequent actions. These branches describe the opponent's selected responses, so the means cannot be interpreted as the value of forcing the opponent to choose that response.
+
+\subhead{Using the previous synthetic bank}
+The preceding study had 256 open turn re-raise situations with no terminal-call reward. The new model supplied conditional action values in \ContinuationFixtureN{} supported cases. In \ContinuationFixtureRaise{} it increased the probability of raising. Both continuations had negative predicted values in \ContinuationBelowFold{} cases. On the fresh deals, \ContinuationNegativeN{} states met this same criterion. The \ContinuationNegativePlayed{} actual continuations returned a combined \ContinuationNegativeChips{} BB relative to folding. This is a descriptive sign check on a subset. The candidate kept the fold probability fixed.
+
+\subhead{Reading the case table}
+Each trial case records estimates for both actions. The observed-return field is populated for the one sampled continuation. The raw ledger links it to the opponent's response and the final settlement. A single expensive loss shows how that line played out. Its alternative remains unobserved on that deal. Future training splits use the first 1,200 fresh deals, the next 400 and the last 400. All 2,000 deals were reserved for evaluating the present frozen rule.

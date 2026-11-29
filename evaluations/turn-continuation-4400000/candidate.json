@@ -1,0 +1,78 @@
+{
+  "format": "open-turn-continuation-v1",
+  "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+  "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+  "features": [
+    "intercept",
+    "range_equity_centered",
+    "log_pot",
+    "equity_log_pot",
+    "price_fraction",
+    "opponent_raise",
+    "button",
+    "range_minus_uniform"
+  ],
+  "coef": {
+    "call": [
+      2.454474159600138,
+      -0.021213069446101032,
+      -7.109742957582012,
+      -0.9392465621876436,
+      -0.025197815754178888,
+      -1.6496494139514373,
+      -0.7021356669868907,
+      1.1003455283441659
+    ],
+    "raise": [
+      -7.184710628020565,
+      4.44718572324745,
+      11.608022032392075,
+      -15.942639939432901,
+      -1.4189351246688438,
+      -4.2115109757667675,
+      -1.867492767365666,
+      4.171813638128232
+    ]
+  },
+  "ridge": 32.0,
+  "min_probability": 0.05,
+  "cap": 0.5,
+  "temperature_bb": 10.0,
+  "fits": {
+    "call": {
+      "rows": 220,
+      "ess": 173.1196210028652
+    },
+    "raise": {
+      "rows": 746,
+      "ess": 657.3106140914396
+    }
+  },
+  "sources": {
+    "slumbot-raise-control-3700000": {
+      "hands": 2500,
+      "split": "train",
+      "sha256": "e5edbb2c49748f002c52a8324bc3ac36f9e2eb8f8ceae7fac713b9d2dc801e71",
+      "arm": "continued"
+    },
+    "slumbot-turn-fold-3900000": {
+      "hands": 2500,
+      "split": "train",
+      "sha256": "89c521e1725fe2cd2329152ded93a42027ee08ce5c0c89667cfd4e0153007ef0",
+      "arm": "starting"
+    },
+    "slumbot-turn-priority-4100000": {
+      "hands": 5000,
+      "split": "train",
+      "sha256": "d0f33bd8b87120d44d7acba768a5c8d756fcda55a0a6c0af7e84e6b5a5abf4a2",
+      "arm": null
+    },
+    "equity-observer-4300000": {
+      "hands": 1000,
+      "split": "validation",
+      "sha256": "6a8a4bb7b1c456ce5e6abb137530109951f53ae6f63e62cc496aa785f41b8a79",
+      "arm": null
+    }
+  },
+  "historical_cases_sha256": "0eff7c63e8592b3c26ab0a28bb329e15999c9f60c9e965159b486777811acf0e"
+}

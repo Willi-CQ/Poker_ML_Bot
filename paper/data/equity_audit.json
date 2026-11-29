@@ -1,0 +1,205 @@
+{
+  "protocol": {
+    "hands": 1000,
+    "policy_seed_start": 4300000,
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "engine_sha256": "9e9267abc3adf251e84c4da74dbd3a489a3685dc302c32199c6a3093e391f034",
+    "design": "Server-assigned deals, frozen Raise-Control behaviour. Forecasts logged before acting on all streets.",
+    "primary": "Range minus uniform three-class expected Brier score, decision-weighted across all streets; negative favours range.",
+    "labels": "Revealed opponent holding, current board only. Exact remaining boards on flop/turn/river, 1024 independent simulated boards preflop.",
+    "uncertainty": "Paired bootstrap of ten contiguous 100-deal blocks, 4000 draws, fixed seed 4300000; keep all decisions of a hand together.",
+    "secondary": "Per-street errors, reliability, actual showdown-only subset, starting-hand and situation coverage.",
+    "rewards": "Fold-relative chip EV for a call that closes betting. Open turn actions unlabelled. No changes to live policy.",
+    "samples_per_opponent_pair_before_river": 2,
+    "shrinkage": 24
+  },
+  "audit": {
+    "hands": 1000,
+    "seats": {
+      "big_blind": 500,
+      "button_sb": 500
+    },
+    "verified_decisions": 3253,
+    "unique_classes": 164,
+    "focal_reraises": 9,
+    "showdowns": 309,
+    "closing_rows": 143,
+    "closing_by_street": {
+      "river": 141,
+      "flop": 1,
+      "turn": 1
+    },
+    "actual_bb100": -46.15,
+    "brier": {
+      "all": {
+        "decisions": 3253,
+        "hands": 953,
+        "uniform": {
+          "mean": 0.45313638091807956,
+          "ci95": [
+            0.437740164994129,
+            0.4695732602002531
+          ]
+        },
+        "slumbot": {
+          "mean": 0.4412292435766237,
+          "ci95": [
+            0.42716156214972045,
+            0.45572263965355353
+          ]
+        },
+        "difference": {
+          "mean": -0.011907137341456,
+          "ci95": [
+            -0.016946094287694568,
+            -0.006879927296263072
+          ]
+        }
+      },
+      "preflop": {
+        "decisions": 1096,
+        "hands": 953,
+        "uniform": {
+          "mean": 0.5182188429123349,
+          "ci95": [
+            0.5148625298789651,
+            0.5212215304562043
+          ]
+        },
+        "slumbot": {
+          "mean": 0.515076529788978,
+          "ci95": [
+            0.5114225209084735,
+            0.518343499212643
+          ]
+        },
+        "difference": {
+          "mean": -0.0031423131233568086,
+          "ci95": [
+            -0.0041632499698904665,
+            -0.0019396581137743852
+          ]
+        }
+      },
+      "flop": {
+        "decisions": 981,
+        "hands": 800,
+        "uniform": {
+          "mean": 0.45884663386393687,
+          "ci95": [
+            0.4454996102496374,
+            0.47370556323132146
+          ]
+        },
+        "slumbot": {
+          "mean": 0.45388014264124643,
+          "ci95": [
+            0.44004933755047076,
+            0.4690263434191667
+          ]
+        },
+        "difference": {
+          "mean": -0.004966491222690505,
+          "ci95": [
+            -0.007647316556675567,
+            -0.0025885016599197235
+          ]
+        }
+      },
+      "turn": {
+        "decisions": 656,
+        "hands": 570,
+        "uniform": {
+          "mean": 0.4054028741301572,
+          "ci95": [
+            0.3837565425239029,
+            0.429847443763313
+          ]
+        },
+        "slumbot": {
+          "mean": 0.3938796265156713,
+          "ci95": [
+            0.3744780559331616,
+            0.4147954985249795
+          ]
+        },
+        "difference": {
+          "mean": -0.011523247614485782,
+          "ci95": [
+            -0.021229728413983455,
+            -0.0015089439935416333
+          ]
+        }
+      },
+      "river": {
+        "decisions": 520,
+        "hands": 424,
+        "uniform": {
+          "mean": 0.3654076193167103,
+          "ci95": [
+            0.3090185122411729,
+            0.4192426623734835
+          ]
+        },
+        "slumbot": {
+          "mean": 0.32144884188595013,
+          "ci95": [
+            0.2725466127611189,
+            0.3704871496343794
+          ]
+        },
+        "difference": {
+          "mean": -0.043958777430760085,
+          "ci95": [
+            -0.06311415631817914,
+            -0.02293812806875855
+          ]
+        }
+      }
+    },
+    "sha256": {
+      "manifest.json": "11cd0bca28b69e6d3976029904e3069df77b5af405f896eb8298b6fa5ff50a38",
+      "hands.jsonl": "6a8a4bb7b1c456ce5e6abb137530109951f53ae6f63e62cc496aa785f41b8a79",
+      "hands.csv": "8afbb5c527e3b7f39bd8478170a6d3defdb8a03de5fb45d11d0ea90dc7a2b89e",
+      "decisions.csv": "6d7afec11405e0e69af1e2030e7eb980c500fb5242672d9bb9ea56be30412862",
+      "engine-rewards.csv": "af098634db6ea4608b80eb21b230d82f28cca955129bbb734887e07830fa4db9"
+    }
+  },
+  "reward_head": {
+    "format": "closing-call-reward-v1",
+    "coef": [
+      0.4213900521093816,
+      1.3069887753046279,
+      5.6698004728687375
+    ],
+    "temperature_bb": 10.0,
+    "l2": 0.01,
+    "fitted_nonzero_support": 770,
+    "parent_sha256": "c449b13f05440610eadfe8149599f790028815e59df5a16a350da56dd0ac2dbd",
+    "range_sha256": "d3301b7e00cda925cddd537e6abfac6e059e2ef9f01c7a514a0712d2ae96dc10",
+    "synthetic_sha256": "0403f68419a1dd90b4929fb0e281af5ec7815f37bae3b146d8561a4a6431d26c",
+    "groups": {
+      "preflop_close": 256,
+      "flop_close": 256,
+      "turn_close": 256,
+      "river_close": 256,
+      "turn_focus_shove": 256,
+      "turn_focus_open": 256
+    },
+    "splits": {
+      "train": {
+        "closing_examples": 770,
+        "teacher_gain_bb_per_example": 5.817081942624826
+      },
+      "validation": {
+        "closing_examples": 255,
+        "teacher_gain_bb_per_example": 3.6601763755181747
+      },
+      "test": {
+        "closing_examples": 255,
+        "teacher_gain_bb_per_example": 7.108065225545378
+      }
+    }
+  }
+}
